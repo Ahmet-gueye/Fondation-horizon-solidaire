@@ -26,6 +26,10 @@ function Item({ item, locale, t }: { item: GalleryItem; locale: Locale; t: T }) 
     <figure className="reveal">
       {item.src && item.type === "photo" ? (
         <Picture image={{ src: item.src, alt: item.alt, isIllustration: item.isIllustration }} ratio="4 / 3" caption={false} />
+      ) : item.src && item.type === "video" && item.src.endsWith(".mp4") ? (
+        <video controls preload="none" playsInline poster={item.poster} aria-label={item.alt} style={{ aspectRatio: "16 / 9", width: "100%", background: "#0b4228" }}>
+          <source src={item.src} type="video/mp4" />
+        </video>
       ) : item.src && item.type === "video" ? (
         <iframe src={item.src} title={item.alt} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen style={{ aspectRatio: "16 / 9", width: "100%", border: 0 }} />
       ) : (

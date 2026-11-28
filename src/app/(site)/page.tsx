@@ -105,6 +105,34 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Vidéo de présentation */}
+      <section className="section section-warm" aria-labelledby="video-title">
+        <div className="container container-narrow">
+          <SectionHead
+            eyebrow={t("En vidéo", "On video")}
+            title={t("Découvrez la fondation en moins de deux minutes", "Discover the foundation in under two minutes")}
+            id="video-title"
+            center
+            lead={t(
+              "Notre mission, nos valeurs, nos six programmes et les façons de nous rejoindre, en images animées.",
+              "Our mission, our values, our six programmes and how to join us, in animated pictures (in French).",
+            )}
+          />
+          <div className="video-frame reveal">
+            <video
+              controls
+              preload="none"
+              playsInline
+              poster="/videos/presentation-fondation-poster.jpg"
+              aria-label={t("Vidéo de présentation de la Fondation Horizon Solidaire", "Presentation video of Fondation Horizon Solidaire")}
+            >
+              <source src="/videos/presentation-fondation.mp4" type="video/mp4" />
+              <a href="/videos/presentation-fondation.mp4">{t("Télécharger la vidéo de présentation", "Download the presentation video")}</a>
+            </video>
+          </div>
+        </div>
+      </section>
+
       {/* Impact */}
       {showImpact() ? (
         <section className="section section-green" aria-labelledby="impact-title">

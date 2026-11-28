@@ -20,7 +20,7 @@ export type GalleryCategory = "Éducation" | "Santé" | "Solidarité" | "Événe
 export type GalleryItem = {
   id: string;
   type: "photo" | "video";
-  /** Photo : chemin dans /public. Vidéo : URL d'intégration (ex. YouTube « embed » sans cookies). */
+  /** Photo : chemin dans /public. Vidéo : fichier .mp4 dans /public, ou URL d'intégration (ex. YouTube « embed » sans cookies). */
   src: string | null;
   /** Vignette pour les vidéos. */
   poster?: string;
@@ -54,7 +54,7 @@ const items: GalleryItem[] = [
   ill("ill-7", stock.celebration, "Événements"),
   ill("ill-8", stock.pecheurs, "Événements"),
   ill("ill-9", stock.goree, "Événements"),
-  { id: "ex-video", type: "video", src: null, alt: "Emplacement de vidéo à fournir", caption: "Emplacement : vidéo de présentation de la fondation", category: "Événements", place: null, date: null, consent: false, isIllustration: true, isExample: true },
+  { id: "video-presentation", type: "video", src: "/videos/presentation-fondation.mp4", poster: "/videos/presentation-fondation-poster.jpg", alt: "Vidéo de présentation de la Fondation Horizon Solidaire", caption: "Vidéo de présentation de la fondation : mission, valeurs, programmes et engagement (animation)", category: "Événements", place: null, date: null, consent: true, isIllustration: true, isExample: false },
 ];
 
 export const galleryCategories: GalleryCategory[] = ["Éducation", "Santé", "Solidarité", "Événements"];
@@ -70,7 +70,10 @@ export function getGalleryItems(locale: Locale = "fr") {
     .map((i) => {
       if (locale !== "en") return i;
       const alt = localizeImage({ alt: i.alt }, locale).alt;
-      const caption = i.id === "ex-video" ? "Placeholder: presentation video of the foundation" : i.caption === i.alt ? alt : i.caption;
-      return { ...i, alt: i.id === "ex-video" ? "Video placeholder" : alt, caption };
+      if (i.id === "video-presentation") {
+        return { ...i, alt: "Presentation video of Fondation Horizon Solidaire", caption: "Presentation video of the foundation: mission, values, programmes and how to get involved (animation, in French)" };
+      }
+      const caption = i.caption === i.alt ? alt : i.caption;
+      return { ...i, alt, caption };
     });
 }
