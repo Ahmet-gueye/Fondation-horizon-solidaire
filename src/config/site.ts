@@ -21,6 +21,14 @@ export type ImpactIndicator = {
   source?: string;
 };
 
+function publicUrl() {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) return explicit.replace(/\/$/, "");
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercel) return `https://${vercel.replace(/^https?:\/\//, "").replace(/\/$/, "")}`;
+  return "http://localhost:3000";
+}
+
 export const site = {
   name: "Fondation Horizon Solidaire",
   shortName: "Horizon Solidaire",
@@ -36,8 +44,15 @@ export const site = {
       "Fondation Horizon Solidaire works in Senegal for education, health, humanitarian aid, solidarity and the sustainable development of communities.",
   },
 
-  /** URL publique du site, utilisée pour le SEO et le sitemap. Surchargée par NEXT_PUBLIC_SITE_URL. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /** Nom de domaine officiel de la fondation (à relier au projet dans Vercel, voir README « Nom de domaine »). */
+  domain: "fondationhorizonsolidaire.com",
+
+  /**
+   * URL publique du site (SEO, sitemap, liens de partage, retours PayTech). Ordre de priorité :
+   * NEXT_PUBLIC_SITE_URL, puis le domaine de production déclaré dans Vercel (qui devient
+   * automatiquement fondationhorizonsolidaire.com une fois le domaine relié), puis localhost.
+   */
+  url: publicUrl(),
 
   /**
    * Logo officiel fourni par la fondation (fichiers dans `public/images/logo/`).

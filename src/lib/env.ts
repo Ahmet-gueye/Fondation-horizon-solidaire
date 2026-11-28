@@ -1,4 +1,5 @@
 import "server-only";
+import { site } from "@/config/site";
 
 /**
  * Lecture des variables d'environnement côté serveur UNIQUEMENT.
@@ -6,16 +7,9 @@ import "server-only";
  * (`server-only` provoque une erreur de build si c'est le cas).
  */
 
-/**
- * Adresse publique du site. Ordre : NEXT_PUBLIC_SITE_URL, puis le domaine de production
- * fourni automatiquement par Vercel (VERCEL_PROJECT_PRODUCTION_URL), puis localhost.
- */
+/** Adresse publique du site (voir `site.url` dans src/config/site.ts pour l'ordre de priorité). */
 export function getSiteUrl() {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (explicit) return explicit.replace(/\/$/, "");
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (vercel) return `https://${vercel.replace(/^https?:\/\//, "").replace(/\/$/, "")}`;
-  return "http://localhost:3000";
+  return site.url;
 }
 
 /** Hébergement sans disque persistant (Vercel) : le stockage local n'y est pas utilisable. */

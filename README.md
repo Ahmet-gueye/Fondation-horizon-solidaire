@@ -235,7 +235,31 @@ fichiers et des requêtes non autorisées) avec une vraie base PostgreSQL 16 et 
   service d'e-mail transactionnel.
 - Les actualités, la galerie et les rapports restent dans le code (`src/content/`).
 
-## Dons : état actuel et activation future de PayTech
+## Nom de domaine : fondationhorizonsolidaire.com
+
+Le site est prévu pour être servi à l'adresse **https://fondationhorizonsolidaire.com** (déclarée dans
+`site.domain`, `src/config/site.ts`). L'hébergement reste Vercel ; le domaine pointe simplement vers lui.
+
+1. **Vercel** > projet > *Settings* > *Domains* > *Add Domain* : saisir `fondationhorizonsolidaire.com`,
+   accepter la proposition d'ajouter aussi `www.fondationhorizonsolidaire.com` redirigé vers l'adresse principale.
+2. **Chez le fournisseur du nom de domaine** (zone DNS) : créer exactement les enregistrements que Vercel affiche
+   à l'étape 1. En général :
+   - type **A**, nom `@` (domaine nu), valeur indiquée par Vercel (souvent `76.76.21.21`) ;
+   - type **CNAME**, nom `www`, valeur indiquée par Vercel (souvent `cname.vercel-dns.com`).
+   Supprimer les anciens enregistrements A / AAAA / CNAME qui pointent ailleurs pour `@` et `www` (page de
+   parking du fournisseur). Ne pas toucher aux enregistrements **MX** si une messagerie utilise ce domaine.
+   Variante : remplacer les serveurs DNS du domaine par ceux de Vercel (`ns1.vercel-dns.com`, `ns2.vercel-dns.com`).
+3. Attendre que Vercel affiche **Valid Configuration** (quelques minutes à 48 h). Le certificat HTTPS est créé
+   automatiquement.
+4. Ajouter la variable `NEXT_PUBLIC_SITE_URL=https://fondationhorizonsolidaire.com` (Production), puis
+   **Redeploy** sans cache. Sans elle, le site utilise déjà le domaine de production choisi dans Vercel.
+5. Facultatif : dans *Domains*, rediriger `fondation-horizon-solidaire.vercel.app` vers le nouveau domaine.
+
+Le domaine sert alors : liens canoniques et de partage, `sitemap.xml`, `robots.txt`, contrôle d'origine des
+formulaires, et adresses de retour et de notification transmises à PayTech (`/api/paytech/ipn`). Vérification :
+la page `/admin/configuration` affiche l'adresse utilisée par le site.
+
+## Dons en ligne
 
 ### Aujourd'hui
 
