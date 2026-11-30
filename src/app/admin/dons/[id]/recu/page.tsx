@@ -37,6 +37,7 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
           <Logo />
           <div>
             <strong>{site.name}</strong>
+            {legal.inCreation ? <div className="small">Fondation en cours de création</div> : null}
             {legal.legalForm ? <div className="small">{legal.legalForm}</div> : null}
             {legal.registrationNumber ? <div className="small">N° d&apos;enregistrement : {legal.registrationNumber}</div> : null}
             {legal.ninea ? <div className="small">NINEA : {legal.ninea}</div> : null}

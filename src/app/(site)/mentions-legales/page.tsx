@@ -21,6 +21,18 @@ export default async function LegalPage() {
           <Notice tone="warn" title={t("Page à compléter", "Page to be completed")}>
             <p>{t("Les informations ci-dessous doivent être renseignées à partir des documents officiels de la fondation et relues par un conseil juridique.", "The information below must be filled in from the foundation's official documents and reviewed by a legal adviser.")}</p>
           </Notice>
+          {legal.inCreation ? (
+            <div style={{ marginBottom: 16 }}>
+            <Notice tone="info" title={t("Fondation en cours de création", "Foundation being set up")}>
+              <p>
+                {t(
+                  "La Fondation Horizon Solidaire est en cours de création. Ses démarches d'enregistrement ne sont pas encore terminées : les informations légales ci-dessous seront publiées dès réception des documents officiels.",
+                  "Fondation Horizon Solidaire is currently being set up. Its registration process is not yet complete: the legal information below will be published once the official documents are received.",
+                )}
+              </p>
+            </Notice>
+            </div>
+          ) : null}
           <h2>{t("Éditeur du site", "Website publisher")}</h2>
           <dl className="info-list">
             <div><dt>{t("Dénomination", "Name")}</dt><dd>{site.name}</dd></div>

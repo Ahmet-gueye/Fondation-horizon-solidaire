@@ -145,6 +145,18 @@ export default async function AboutPage() {
       <section className="section section-warm" aria-labelledby="statut">
         <div className="container container-narrow">
           <SectionHead eyebrow={t("Informations légales", "Legal information")} title={t("Statut juridique et enregistrement", "Legal status and registration")} id="statut" />
+          {legal.inCreation ? (
+            <div style={{ marginBottom: 16 }}>
+            <Notice tone="info" title={t("Fondation en cours de création", "Foundation being set up")}>
+              <p>
+                {t(
+                  "La Fondation Horizon Solidaire est en cours de création. Ses démarches d'enregistrement ne sont pas encore terminées : les informations légales ci-dessous seront publiées dès réception des documents officiels.",
+                  "Fondation Horizon Solidaire is currently being set up. Its registration process is not yet complete: the legal information below will be published once the official documents are received.",
+                )}
+              </p>
+            </Notice>
+            </div>
+          ) : null}
           <dl className="info-list reveal">
             <div><dt>{t("Forme juridique", "Legal form")}</dt><dd><ValueOr value={legal.legalForm} label={tc} /></dd></div>
             <div><dt>{t("N° d'enregistrement", "Registration number")}</dt><dd><ValueOr value={legal.registrationNumber} label={tc} /></dd></div>

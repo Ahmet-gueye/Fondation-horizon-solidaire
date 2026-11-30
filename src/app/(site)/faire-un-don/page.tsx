@@ -109,8 +109,8 @@ export default async function DonatePage({ searchParams }: { searchParams: Promi
                 <h2 style={{ fontSize: "1.35rem" }}>{t("Les coordonnées bancaires arrivent bientôt", "Bank details coming soon")}</h2>
                 <p>
                   {t(
-                    "Le compte bancaire de la fondation sera publié sur cette page très prochainement. En attendant, contactez-nous : l'équipe vous indiquera comment faire votre don.",
-                    "The foundation's bank account will be published on this page very soon. In the meantime, contact us: the team will tell you how to make your donation.",
+                    "La fondation est en cours de création : son compte bancaire sera publié sur cette page dès son ouverture. En attendant, écrivez-nous pour nous faire part de votre souhait de soutien, et nous vous recontacterons.",
+                    "The foundation is currently being set up: its bank account will be published on this page as soon as it is opened. In the meantime, write to us to let us know you would like to help, and we will get back to you.",
                   )}
                 </p>
                 <Link href={`/contact?type=projet${target ? `&sujet=${encodeURIComponent(target)}` : ""}`} className="btn"><Icon name="mail" />{t("Écrire à la fondation", "Write to the foundation")}</Link>
