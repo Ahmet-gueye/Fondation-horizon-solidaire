@@ -18,11 +18,8 @@ export const bankAccount = {
   branch: "Dakar" as string | null,
   /** RIB complet au format de la banque (code banque, guichet, numéro de compte, clé). */
   rib: "SN213 01023 009924524101 88" as string | null,
-  /**
-   * IBAN (pour les virements depuis l'étranger). Laissé vide : l'« IBAN » imprimé sur le RIB
-   * (SN21 3010 2300 9924 5241 0188) ne passe pas le contrôle IBAN ; IBAN complet à confirmer par la banque.
-   */
-  iban: null as string | null,
+  /** IBAN (pour les virements depuis l'étranger), confirmé par la fondation le 2026-11-30. */
+  iban: "SN08 SN21 3010 2300 9924 5241 0188" as string | null,
   /** Code BIC / SWIFT (pour les virements depuis l'étranger). */
   bic: "CORISNDA" as string | null,
   /**
