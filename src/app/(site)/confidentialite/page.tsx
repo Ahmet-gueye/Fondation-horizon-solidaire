@@ -57,8 +57,8 @@ export default async function PrivacyPage() {
           <h2>{t("Destinataires", "Recipients")}</h2>
           <p>
             {t(
-              "Les personnes habilitées de la fondation, la banque de la fondation pour les dons par virement et, techniquement, les hébergeurs du site (site, base de données, stockage des fichiers).",
-              "Authorised people at the foundation, the foundation's bank for donations by transfer and, technically, the website's hosting providers (website, database, file storage).",
+              "Les personnes habilitées de la fondation, la banque qui tient le compte de réception des dons et, techniquement, les hébergeurs du site (site, base de données, stockage des fichiers).",
+              "Authorised people at the foundation, the bank holding the account that receives donations and, technically, the website's hosting providers (website, database, file storage).",
             )}
           </p>
           <h2>{t("Durée de conservation", "Retention period")}</h2>

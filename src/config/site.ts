@@ -91,6 +91,11 @@ export const site = {
 
   /** Statut juridique : à remplir UNIQUEMENT à partir de documents officiels. */
   legal: {
+    /**
+     * true tant que la fondation n'est pas légalement constituée : le site l'indique (« fondation en cours
+     * de création ») et n'affiche aucun numéro. Passer à false seulement avec les documents officiels.
+     */
+    inCreation: true,
     legalForm: null as string | null, // ex. forme juridique exacte
     registrationNumber: null as string | null, // n° d'enregistrement / récépissé
     registrationAuthority: null as string | null,

@@ -276,12 +276,38 @@ remis par la banque :
 | `iban` | IBAN, pour les virements depuis l'étranger (facultatif) |
 | `bic` | code BIC / SWIFT (facultatif, utile depuis l'étranger) |
 
+`foundersAccount: true` indique que le compte n'est pas encore au nom de la fondation (fondation en cours de
+création, compte de l'entreprise du fondateur) : la page « Nous soutenir » et les conditions de don le disent
+clairement. Le passer à `false` en changeant les coordonnées dès l'ouverture d'un compte au nom de la fondation.
+
 Tant que `holder`, `bank` et le RIB ou l'IBAN ne sont pas remplis, la page affiche « Les coordonnées bancaires
 arrivent bientôt » et invite à contacter la fondation. `/admin/configuration` indique si elles sont renseignées.
 Ces coordonnées sont publiques par nature (elles servent à recevoir de l'argent) ; ne jamais y mettre de code
 d'accès à la banque en ligne ni de numéro de carte.
 
-Un don n'est considéré comme reçu qu'une fois le virement constaté sur le relevé du compte. L'ancienne
+Un don n'est considéré comme reçu qu'une fois le virement constaté sur le relevé du compte.
+
+### Registre des dons reçus (`/admin/dons`)
+
+Chaque virement arrivé sur le compte s'enregistre comme un don, pour pouvoir justifier plus tard l'origine des
+fonds (retraits, contrôles, rapports) :
+
+1. **Enregistrer** (« Enregistrer un virement reçu », administrateurs et éditeurs) : date de crédit, montant,
+   devise (et montant crédité en FCFA pour une devise étrangère), donateur ou « anonyme », libellé du virement
+   recopié du relevé, affectation (programme, campagne ou besoins prioritaires), note, **justificatif** (avis de
+   crédit ou extrait de relevé en PDF, JPEG ou PNG, jamais publié). Un numéro est attribué : `FHS-2026-0001`.
+2. **Vérifier** (administrateurs) : après avoir vu le virement sur le relevé, bouton « Vérifié sur le relevé ».
+   Un don vérifié n'est plus modifiable.
+3. **Corriger** : avant vérification, la saisie peut être corrigée ; chaque correction est tracée. Après, seule
+   une **annulation motivée** est possible ; le don reste visible, barré, et n'entre plus dans les totaux.
+4. **Reçu de don** : page imprimable (ou « Enregistrer au format PDF ») pour un don vérifié. Il atteste la
+   réception et précise qu'il ne vaut pas reçu fiscal ; les mentions légales (`site.legal`) s'y ajoutent dès
+   qu'elles sont renseignées.
+5. **Totaux et export** : totaux par mois et par affectation, filtre par période, export CSV (Excel) du
+   registre complet, dons annulés compris avec leur motif.
+
+Rien n'est supprimable ; chaque étape figure dans l'historique du don et dans `/admin/historique`. Aucune
+donnée du registre n'est affichée sur le site public. L'ancienne
 intégration PayTech a été retirée ; si vous l'aviez configurée, supprimez les variables `PAYTECH_API_KEY`,
 `PAYTECH_API_SECRET` et `PAYTECH_ENV` dans Vercel (Settings > Environment Variables). Le code reste
 consultable dans l'historique git (commit `fd5ca73`) si la fondation souhaite y revenir.

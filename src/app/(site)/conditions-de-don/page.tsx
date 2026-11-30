@@ -27,10 +27,16 @@ export default async function DonationTermsPage() {
           <h2>{t("Mode de don", "How to give")}</h2>
           <p>
             {t(
-              `Les dons se font par virement bancaire sur le compte de la fondation (devise : ${bankAccount.currency}), dont les coordonnées figurent sur la page « Nous soutenir ». Le site ne propose aucun paiement en ligne. Un don n'est considéré comme reçu qu'une fois le virement constaté sur le relevé du compte de la fondation.`,
-              `Donations are made by bank transfer to the foundation's account (currency: ${bankAccount.currency}), whose details are shown on the “Support us” page. The website offers no online payment. A donation is only considered received once the transfer appears on the foundation's account statement.`,
+              `Les dons se font par virement bancaire sur le compte indiqué (devise : ${bankAccount.currency}), dont les coordonnées figurent sur la page « Nous soutenir ». Le site ne propose aucun paiement en ligne. Un don n'est considéré comme reçu qu'une fois le virement constaté sur le relevé du compte.`,
+              `Donations are made by bank transfer to the account given (currency: ${bankAccount.currency}), whose details are shown on the “Support us” page. The website offers no online payment. A donation is only considered received once the transfer appears on the account statement.`,
             )}
             {ready ? null : t(" Les coordonnées bancaires seront publiées prochainement.", " The bank details will be published soon.")}
+            {ready && bankAccount.foundersAccount
+              ? t(
+                  ` La fondation étant en cours de création, ce compte est celui de l'entreprise de son fondateur (${bankAccount.holder}). Chaque don reçu y est enregistré individuellement dans le registre des dons de la fondation.`,
+                  ` As the foundation is still being set up, this account belongs to its founder's company (${bankAccount.holder}). Every donation received is recorded individually in the foundation's donation register.`,
+                )
+              : null}
           </p>
           <h2>{t("Affectation", "Allocation")}</h2>
           <p>

@@ -11,17 +11,23 @@
  */
 export const bankAccount = {
   /** Titulaire exact du compte, tel qu'il figure sur le RIB. */
-  holder: null as string | null, // ex. "FONDATION HORIZON SOLIDAIRE"
+  holder: "1782 AGRO BUSINESS" as string | null,
   /** Nom de la banque. */
-  bank: null as string | null,
+  bank: "Coris Bank International" as string | null,
   /** Agence (facultatif). */
-  branch: null as string | null,
+  branch: "Dakar" as string | null,
   /** RIB complet au format de la banque (code banque, guichet, numéro de compte, clé). */
-  rib: null as string | null,
-  /** IBAN (pour les virements depuis l'étranger). */
-  iban: null as string | null,
+  rib: "SN213 01023 009924524101 88" as string | null,
+  /** IBAN (pour les virements depuis l'étranger), confirmé par la fondation le 2026-11-30. */
+  iban: "SN08 SN21 3010 2300 9924 5241 0188" as string | null,
   /** Code BIC / SWIFT (pour les virements depuis l'étranger). */
-  bic: null as string | null,
+  bic: "CORISNDA" as string | null,
+  /**
+   * true : le compte n'est pas au nom de la fondation (fondation en cours de création) mais à celui de
+   * l'entreprise de son fondateur. La page « Nous soutenir » le dit clairement. Passer à false et changer
+   * les coordonnées dès qu'un compte au nom de la fondation est ouvert.
+   */
+  foundersAccount: true,
   /** Devise du compte. */
   currency: "XOF (FCFA)",
 };

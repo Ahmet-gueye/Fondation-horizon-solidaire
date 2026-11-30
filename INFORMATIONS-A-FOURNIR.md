@@ -58,11 +58,13 @@ et le fichier où le renseigner.
 
 ## 8. Dons par virement bancaire
 
+- **La fondation est en cours de création** (`site.legal.inCreation: true` dans `src/config/site.ts`) : le site l'indique et n'affiche aucun numéro. Une fois les documents officiels reçus, remplir `site.legal` et passer `inCreation` à `false`. Le compte bancaire à publier doit être **au nom de la fondation** (pas celui d'une personne ou d'une entreprise individuelle).
 - **Coordonnées bancaires de la fondation**, recopiées du RIB officiel remis par la banque → `src/config/donations.ts` :
   titulaire du compte, banque, agence, RIB complet, IBAN et code BIC/SWIFT (pour les dons depuis l'étranger)
 - Confirmation que le compte accepte les virements internationaux, et dans quelles devises
 - Politique de dons : affectation et réaffectation, dons anonymes autorisés ou non, remboursements
 - Reçus et fiscalité : possibilité légale d'émettre des reçus, mentions obligatoires
+- Qui vérifie les dons sur le relevé (de préférence une autre personne que celle qui les enregistre) et qui signe les reçus
 
 ## 8 bis. Hébergement et administration
 

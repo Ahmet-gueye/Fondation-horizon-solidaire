@@ -80,7 +80,7 @@ export async function Footer() {
 
         <div className="footer-bottom">
           <p className="mb-0">
-            © {year} {site.name}. {t("Tous droits réservés.", "All rights reserved.")}{" "}
+            © {year} {site.name}{site.legal.inCreation ? t(" (fondation en cours de création)", " (foundation being set up)") : ""}. {t("Tous droits réservés.", "All rights reserved.")}{" "}
             {t("Ce site n'utilise aucun traceur publicitaire ni cookie de mesure d'audience.", "This website uses no advertising trackers and no audience measurement cookies.")}
           </p>
           <ul>
