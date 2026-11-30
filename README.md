@@ -4,8 +4,8 @@ Site francophone de la Fondation Horizon Solidaire (Sénégal) : présentation d
 activités et campagnes, transparence, actualités, galerie, bénévolat, partenariats, et un **espace
 d'administration** pour publier les activités, événements, projets et campagnes sans toucher au code.
 
-> **Dons en ligne : PayTech intégré.** Le paiement s'active avec les variables `PAYTECH_*` (voir « Dons en ligne
-> avec PayTech »). En mode `test`, seul l'administrateur connecté voit le formulaire ; en `prod`, tout le monde.
+> **Dons par virement bancaire.** Le site ne propose aucun paiement en ligne : la page « Nous soutenir » affiche
+> le compte bancaire de la fondation, à renseigner dans `src/config/donations.ts` (voir « Dons par virement »).
 
 > **Important.** Le site n'invente aucune donnée réelle. Tout ce qui manque s'affiche « À compléter par
 > la fondation » ou reste masqué. La liste complète des informations à fournir se trouve dans
@@ -14,7 +14,7 @@ d'administration** pour publier les activités, événements, projets et campagn
 ## Stack technique
 
 - **Next.js 16** (App Router, React 19, TypeScript) : pages rapides et bien référencées, et partie serveur
-  intégrée (administration, formulaires, et plus tard PayTech).
+  intégrée (administration, formulaires).
 - **CSS simple** avec variables de thème (`src/app/globals.css`), sans framework lourd.
 - **Dépendances limitées** : `next`, `react`, `react-dom`, `server-only`, plus `postgres` (base de données),
   `@vercel/blob` (stockage des images) et `sharp` (optimisation des images).
@@ -41,7 +41,7 @@ npm start                       # port 3000 par défaut (PORT=8080 npm start pou
 ```
 
 Autres commandes : `npm run typecheck` (TypeScript) et `npm test` (validation des fiches, mots de passe, sessions,
-droits des rôles, formulaires et signature PayTech).
+droits des rôles et formulaires).
 
 En local, sans aucune variable, le site fonctionne et l'administration enregistre ses données dans `data/`
 (voir « Ce qui fonctionne en local »).
@@ -59,13 +59,12 @@ src/
   components/             Composants partagés ; admin/ pour l'administration
   config/
     site.ts               Identité, logo, coordonnées, statut juridique, chiffres d'impact
-    donations.ts          Dons en ligne (désactivés), devises prévues
+    donations.ts          Coordonnées bancaires affichées sur la page « Nous soutenir »
   content/                Contenus fixes : programmes, actualités, galerie, rapports, équipe, FAQ
   lib/
     auth/                 Mots de passe, sessions, rôles, comptes
     db/                   Base de données (PostgreSQL ou fichiers locaux) et stockage des fichiers
     fiches/               Modèle, validation, enregistrement et images des fiches
-    payments/             PayTech : demande de paiement, vérification des notifications, dons
 public/images/            Logo et images d'illustration
 data/                     Données locales de développement (non versionné)
 tests/                    Tests automatisés
@@ -256,56 +255,36 @@ Le site est prévu pour être servi à l'adresse **https://fondationhorizonsolid
 5. Facultatif : dans *Domains*, rediriger `fondation-horizon-solidaire.vercel.app` vers le nouveau domaine.
 
 Le domaine sert alors : liens canoniques et de partage, `sitemap.xml`, `robots.txt`, contrôle d'origine des
-formulaires, et adresses de retour et de notification transmises à PayTech (`/api/paytech/ipn`). Vérification :
-la page `/admin/configuration` affiche l'adresse utilisée par le site.
+et contrôle d'origine des formulaires.
 
-## Dons en ligne
+## Dons par virement
 
-### Aujourd'hui
+Le site **n'encaisse rien** et ne propose **aucun paiement en ligne**. La page `/faire-un-don` (« Nous soutenir »)
+affiche le compte bancaire de la fondation, avec des boutons pour copier le RIB ou l'IBAN, un **motif de virement**
+à indiquer (par exemple `DON EDUCATION - VOTRE NOM`) et un bouton « J'ai fait un virement » qui ouvre le
+formulaire de contact. Depuis une fiche « Soutenir la campagne » ou un programme, le motif est pré-rempli.
 
-- Aucun paiement n'est intégré ni simulé. La page `/faire-un-don` (« Nous soutenir ») explique que le paiement
-  en ligne sera bientôt disponible, qu'aucun don ne peut être encaissé sur le site, et invite à contacter la
-  fondation. Aucune coordonnée bancaire n'y est publiée.
-- Le site ne demande jamais de coordonnées bancaires, de numéro de carte ni de code Mobile Money.
-- Le code PayTech est **préparé mais non branché** (`src/lib/payments/`) : client de création de paiement
-  (`paytech.ts`) et vérification de la signature des notifications (`paytech-signature.ts`, testée). Aucune
-  route du site ne l'utilise. `donationConfig.onlineDonationsEnabled` vaut `false`.
-- Devises prévues (`donationConfig.plannedCurrencies`) : **XOF/FCFA, EUR, USD, CAD, GBP, MAD**, codes acceptés
-  par PayTech dans le paramètre `currency`. Aucune n'est présentée comme disponible.
+**Renseigner les coordonnées** : ouvrir `src/config/donations.ts` et remplir, en recopiant exactement le RIB
+remis par la banque :
 
-### Dons en ligne avec PayTech
-
-Documentation de référence : <https://docs.intech.sn/doc_paytech.php>. Le code est en place ; le don en ligne
-s'active **uniquement** par les variables d'environnement, à mettre dans Vercel > Settings > Environments >
-Production > Environment Variables (jamais dans le code, jamais dans une variable `NEXT_PUBLIC_*`) :
-
-| Variable | Valeur |
+| Champ | Contenu |
 |---|---|
-| `PAYTECH_API_KEY` | clé API (tableau de bord PayTech) |
-| `PAYTECH_API_SECRET` | clé secrète (tableau de bord PayTech) |
-| `PAYTECH_ENV` | `test` pour les essais, `prod` une fois le compte activé par PayTech |
-| `NEXT_PUBLIC_SITE_URL` | facultatif : adresse publique en `https://` (sinon le domaine de production Vercel) |
+| `holder` | titulaire du compte, tel qu'il apparaît sur le RIB |
+| `bank` | nom de la banque |
+| `branch` | agence (facultatif) |
+| `rib` | RIB complet (code banque, guichet, numéro de compte, clé) |
+| `iban` | IBAN, pour les virements depuis l'étranger (facultatif) |
+| `bic` | code BIC / SWIFT (facultatif, utile depuis l'étranger) |
 
-Fonctionnement :
+Tant que `holder`, `bank` et le RIB ou l'IBAN ne sont pas remplis, la page affiche « Les coordonnées bancaires
+arrivent bientôt » et invite à contacter la fondation. `/admin/configuration` indique si elles sont renseignées.
+Ces coordonnées sont publiques par nature (elles servent à recevoir de l'argent) ; ne jamais y mettre de code
+d'accès à la banque en ligne ni de numéro de carte.
 
-- **Sans ces variables** : la page « Nous soutenir » invite à contacter la fondation (aucun formulaire).
-- **`PAYTECH_ENV=test`** : le formulaire n'est visible **que par les personnes connectées à `/admin`** ; les
-  visiteurs voient toujours « bientôt disponible ». PayTech débite alors un petit montant (100 à 150 FCFA).
-- **`PAYTECH_ENV=prod`** : formulaire ouvert à tous. Nécessite un compte activé par PayTech
-  (contact@paytech.sn, objet « Activation Compte PayTech », NINEA et documents de la fondation).
-
-Parcours : formulaire (montant, devise XOF/EUR/USD/CAD/GBP/MAD, programme ou campagne, nom et e-mail
-facultatifs) → `POST /api/dons` crée le don « en attente » (collection `dons`, référence `FHS-AAAAMMJJ-…`) et
-demande la page de paiement à PayTech → paiement sur paytech.sn → PayTech appelle `POST /api/paytech/ipn`.
-**Seule** cette notification, après vérification de la signature (HMAC ou empreintes SHA-256), de la référence,
-du montant, de la devise et de l'environnement, fait passer le don à « payé ». Les pages
-`/faire-un-don/merci` et `/faire-un-don/annule` affichent l'état lu sur le serveur. Les dons se consultent dans
-`/admin/dons` (administrateurs). Une fiche dont le bouton est « Soutenir la campagne » mène au formulaire avec la
-campagne pré-remplie. Les logos de moyens de paiement ne s'affichent que s'ils sont listés dans
-`confirmedPaymentMethods` (`src/config/donations.ts`), après confirmation écrite de PayTech.
-
-Avant d'ouvrir au public : faire valider par la fondation les « Conditions de don » et la politique de
-confidentialité, puis faire un vrai don de faible montant en `prod` et vérifier qu'il apparaît « Payé ».
+Un don n'est considéré comme reçu qu'une fois le virement constaté sur le relevé du compte. L'ancienne
+intégration PayTech a été retirée ; si vous l'aviez configurée, supprimez les variables `PAYTECH_API_KEY`,
+`PAYTECH_API_SECRET` et `PAYTECH_ENV` dans Vercel (Settings > Environment Variables). Le code reste
+consultable dans l'historique git (commit `fd5ca73`) si la fondation souhaite y revenir.
 
 ## Logo et images
 

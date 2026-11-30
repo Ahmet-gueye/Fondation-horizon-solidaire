@@ -43,8 +43,8 @@ export default async function LegalPage() {
           <h2>{t("Paiements", "Payments")}</h2>
           <p>
             {t(
-              "Les paiements en ligne sont traités par le prestataire PayTech. Le site de la fondation ne collecte ni ne conserve aucune donnée de carte bancaire ou code de paiement mobile.",
-              "Online payments are handled by the provider PayTech. The foundation's website does not collect or store any bank card data or mobile payment code.",
+              "Le site ne propose aucun paiement en ligne et ne collecte aucune donnée de carte bancaire ni code de paiement mobile. Les dons se font par virement sur le compte bancaire de la fondation indiqué sur la page « Nous soutenir ».",
+              "The website offers no online payment and collects no bank card data or mobile payment code. Donations are made by bank transfer to the foundation's account shown on the “Support us” page.",
             )}
           </p>
         </div>

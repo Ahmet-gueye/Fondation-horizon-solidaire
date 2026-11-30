@@ -9,14 +9,14 @@ export const faq: { question: string; answer: string }[] = [
       "Chaque don est enregistré, affecté au projet choisi ou aux besoins prioritaires de la fondation s'il n'est pas affecté, puis suivi jusqu'à son utilisation. La page Transparence détaille ces étapes et regroupe les rapports publiés.",
   },
   {
-    question: "Puis-je faire un don en ligne ?",
+    question: "Comment faire un don ?",
     answer:
-      "Le paiement en ligne n'est pas encore ouvert : aucun don ne peut être encaissé sur le site pour le moment. Il passera par la plateforme sécurisée PayTech. Le site de la fondation ne demande ni ne conserve jamais vos coordonnées bancaires, votre numéro de carte ou vos codes Mobile Money.",
+      "Par virement bancaire, sur le compte de la fondation indiqué sur la page « Nous soutenir ». Indiquez le motif proposé sur cette page pour que votre don soit bien affecté. Le site ne propose pas de paiement en ligne : il ne demande ni ne conserve jamais vos coordonnées bancaires ou votre numéro de carte.",
   },
   {
     question: "Puis-je choisir le projet que je soutiens ?",
     answer:
-      "Les modalités seront précisées à l'ouverture du don en ligne. En attendant, contactez la fondation pour échanger sur le projet que vous souhaitez soutenir.",
+      "Oui. Depuis la page d'un programme ou d'une campagne, le bouton de soutien vous indique le motif à porter sur votre virement. Vous pouvez aussi contacter la fondation pour en parler.",
   },
   {
     question: "Vais-je recevoir un reçu fiscal ?",
@@ -43,14 +43,14 @@ export const faqEn: { question: string; answer: string }[] = [
       "Every donation is recorded, allocated to the chosen project (or to the foundation's priority needs if no project is chosen), and then tracked until it is spent. The Transparency page explains these steps and gathers the published reports.",
   },
   {
-    question: "Can I donate online?",
+    question: "How can I donate?",
     answer:
-      "Online payment is not open yet: no donation can be collected on the website for the moment. It will go through the secure PayTech platform. The foundation's website never asks for or stores your bank details, card number or Mobile Money codes.",
+      "By bank transfer, to the foundation's account shown on the “Support us” page. Use the payment reference suggested on that page so your donation is allocated correctly. The website does not offer online payment: it never asks for or stores your bank details or card number.",
   },
   {
     question: "Can I choose the project I support?",
     answer:
-      "The details will be given when online giving opens. In the meantime, contact the foundation to discuss the project you would like to support.",
+      "Yes. From a programme or campaign page, the support button shows you the reference to put on your transfer. You can also contact the foundation to discuss it.",
   },
   {
     question: "Will I receive a tax receipt?",
@@ -69,14 +69,6 @@ export const faqEn: { question: string; answer: string }[] = [
   },
 ];
 
-/** Réponse à « Puis-je faire un don en ligne ? » une fois le paiement PayTech ouvert au public. */
-const onlineOpen = {
-  fr: "Oui, depuis la page « Nous soutenir ». Le paiement se fait sur la page sécurisée de la plateforme PayTech. Le site de la fondation ne demande ni ne conserve jamais vos coordonnées bancaires, votre numéro de carte ou vos codes Mobile Money.",
-  en: "Yes, from the “Support us” page. Payment is made on the secure page of the PayTech platform. The foundation's website never asks for or stores your bank details, card number or Mobile Money codes.",
-};
-
-export function getFaq(locale: "fr" | "en", donationsOpen = false) {
-  const list = (locale === "en" ? faqEn : faq).map((q) => ({ ...q }));
-  if (donationsOpen) list[1].answer = onlineOpen[locale];
-  return list;
+export function getFaq(locale: "fr" | "en") {
+  return (locale === "en" ? faqEn : faq).map((q) => ({ ...q }));
 }

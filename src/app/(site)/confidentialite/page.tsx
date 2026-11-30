@@ -31,8 +31,8 @@ export default async function PrivacyPage() {
             <li>
               <strong>{t("Dons :", "Donations:")}</strong>{" "}
               {t(
-                "montant, devise, affectation, référence du don, moyen de paiement indiqué par PayTech et, seulement si vous les donnez, votre nom et votre e-mail. Le site ne collecte jamais de donnée de carte bancaire ni de code Mobile Money : ces informations sont saisies uniquement sur la page sécurisée de PayTech.",
-                "amount, currency, allocation, donation reference, payment method reported by PayTech and, only if you provide them, your name and email. The website never collects bank card data or Mobile Money codes: this information is only entered on PayTech's secure page.",
+                "les informations figurant sur le virement reçu (nom de la personne ou de l'organisation, montant, date, motif) et, si vous écrivez à la fondation, votre nom et votre e-mail. Le site ne propose aucun paiement en ligne et ne collecte jamais de donnée de carte bancaire.",
+                "the information shown on the transfer received (name of the person or organisation, amount, date, reference) and, if you write to the foundation, your name and email. The website offers no online payment and never collects bank card data.",
               )}
             </li>
             <li>
@@ -57,8 +57,8 @@ export default async function PrivacyPage() {
           <h2>{t("Destinataires", "Recipients")}</h2>
           <p>
             {t(
-              "Les personnes habilitées de la fondation, le prestataire de paiement PayTech pour les dons en ligne et, techniquement, les hébergeurs du site (site, base de données, stockage des fichiers).",
-              "Authorised people at the foundation, the payment provider PayTech for online donations and, technically, the website's hosting providers (website, database, file storage).",
+              "Les personnes habilitées de la fondation, la banque de la fondation pour les dons par virement et, techniquement, les hébergeurs du site (site, base de données, stockage des fichiers).",
+              "Authorised people at the foundation, the foundation's bank for donations by transfer and, technically, the website's hosting providers (website, database, file storage).",
             )}
           </p>
           <h2>{t("Durée de conservation", "Retention period")}</h2>

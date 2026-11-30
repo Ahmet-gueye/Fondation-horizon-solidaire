@@ -48,7 +48,7 @@ export const site = {
   domain: "fondationhorizonsolidaire.com",
 
   /**
-   * URL publique du site (SEO, sitemap, liens de partage, retours PayTech). Ordre de priorité :
+   * URL publique du site (SEO, sitemap, liens de partage). Ordre de priorité :
    * NEXT_PUBLIC_SITE_URL, puis le domaine de production déclaré dans Vercel (qui devient
    * automatiquement fondationhorizonsolidaire.com une fois le domaine relié), puis localhost.
    */

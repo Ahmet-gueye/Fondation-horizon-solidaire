@@ -56,17 +56,13 @@ et le fichier où le renseigner.
 - Relecture des questions fréquentes → `src/content/faq.ts`
 - Passer `site.showExamples` à `false` pour retirer tous les exemples de démonstration
 
-## 8. Dons et paiement (le don en ligne n'est pas encore ouvert)
+## 8. Dons par virement bancaire
 
-- **Activation du compte PayTech** (PayTech demande notamment NINEA, pièce d'identité, statuts, justificatif
-  d'adresse : à vérifier auprès de PayTech pour une fondation)
-- Clé API et clé secrète, à saisir **uniquement** chez l'hébergeur (jamais dans le code ni par e-mail non chiffré)
-- **Confirmation écrite de PayTech** : moyens de paiement ouverts (Orange Money, Wave, Free Money, carte…),
-  devises acceptées pour votre compte parmi XOF, EUR, USD, CAD, GBP et MAD, frais, don récurrent possible ou non
+- **Coordonnées bancaires de la fondation**, recopiées du RIB officiel remis par la banque → `src/config/donations.ts` :
+  titulaire du compte, banque, agence, RIB complet, IBAN et code BIC/SWIFT (pour les dons depuis l'étranger)
+- Confirmation que le compte accepte les virements internationaux, et dans quelles devises
 - Politique de dons : affectation et réaffectation, dons anonymes autorisés ou non, remboursements
 - Reçus et fiscalité : possibilité légale d'émettre des reçus, mentions obligatoires
-- En attendant : la façon dont la fondation souhaite recevoir les soutiens provisoires (le site invite seulement
-  à la contacter, sans publier de coordonnées bancaires)
 
 ## 8 bis. Hébergement et administration
 
