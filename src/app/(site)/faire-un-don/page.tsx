@@ -26,7 +26,7 @@ export async function generateMetadata() {
 }
 
 /**
- * Don par virement bancaire. Le site n'encaisse rien : il affiche le compte officiel de la fondation
+ * Don par virement bancaire. Le site n'encaisse rien : il affiche le compte de réception des dons
  * (src/config/donations.ts). Aucun numéro n'est affiché tant qu'il n'a pas été renseigné.
  */
 export default async function DonatePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -56,8 +56,8 @@ export default async function DonatePage({ searchParams }: { searchParams: Promi
         title={t("Soutenir la fondation", "Support the foundation")}
         eyebrow={t("Faire un don", "Donate")}
         lead={t(
-          "Merci de soutenir nos actions au Sénégal. Vous pouvez faire un don par virement bancaire, directement sur le compte de la fondation.",
-          "Thank you for supporting our work in Senegal. You can donate by bank transfer, straight to the foundation's account.",
+          "Merci de soutenir nos actions au Sénégal. Vous pouvez faire un don par virement bancaire.",
+          "Thank you for supporting our work in Senegal. You can donate by bank transfer.",
         )}
         crumbs={[{ label: t("Soutenir la fondation", "Support the foundation") }]}
       />
@@ -67,6 +67,17 @@ export default async function DonatePage({ searchParams }: { searchParams: Promi
             {target ? (
               <Notice tone="info" title={t("Vous soutenez", "You are supporting")}>
                 <p className="mb-0">{target}</p>
+              </Notice>
+            ) : null}
+
+            {ready && bankAccount.foundersAccount ? (
+              <Notice tone="info" title={t("Fondation en cours de création", "Foundation being set up")}>
+                <p className="mb-0">
+                  {t(
+                    `En attendant l'ouverture d'un compte au nom de la fondation, les dons sont reçus sur le compte de l'entreprise de son fondateur, ${bankAccount.holder}. Chaque don reçu est enregistré individuellement dans le registre des dons de la fondation, pour en assurer le suivi.`,
+                    `Until an account is opened in the foundation's name, donations are received on the account of its founder's company, ${bankAccount.holder}. Every donation received is recorded individually in the foundation's donation register, so that it can be tracked.`,
+                  )}
+                </p>
               </Notice>
             ) : null}
 
@@ -120,8 +131,8 @@ export default async function DonatePage({ searchParams }: { searchParams: Promi
             <Notice tone="warn" title={t("Pour votre sécurité", "For your safety")}>
               <p className="mb-0">
                 {t(
-                  "Les seules coordonnées bancaires de la fondation sont celles publiées sur cette page. Méfiez-vous de tout autre numéro de compte qui vous serait communiqué par message ou par téléphone, et vérifiez auprès des contacts officiels en cas de doute.",
-                  "The foundation's only bank details are the ones published on this page. Be wary of any other account number sent to you by message or phone, and check with the official contacts if in doubt.",
+                  "Les seules coordonnées bancaires valables pour donner sont celles publiées sur cette page. Méfiez-vous de tout autre numéro de compte qui vous serait communiqué par message ou par téléphone, et vérifiez auprès des contacts officiels en cas de doute.",
+                  "The only valid bank details for giving are the ones published on this page. Be wary of any other account number sent to you by message or phone, and check with the official contacts if in doubt.",
                 )}
               </p>
             </Notice>

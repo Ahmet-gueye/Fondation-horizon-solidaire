@@ -276,6 +276,10 @@ remis par la banque :
 | `iban` | IBAN, pour les virements depuis l'étranger (facultatif) |
 | `bic` | code BIC / SWIFT (facultatif, utile depuis l'étranger) |
 
+`foundersAccount: true` indique que le compte n'est pas encore au nom de la fondation (fondation en cours de
+création, compte de l'entreprise du fondateur) : la page « Nous soutenir » et les conditions de don le disent
+clairement. Le passer à `false` en changeant les coordonnées dès l'ouverture d'un compte au nom de la fondation.
+
 Tant que `holder`, `bank` et le RIB ou l'IBAN ne sont pas remplis, la page affiche « Les coordonnées bancaires
 arrivent bientôt » et invite à contacter la fondation. `/admin/configuration` indique si elles sont renseignées.
 Ces coordonnées sont publiques par nature (elles servent à recevoir de l'argent) ; ne jamais y mettre de code

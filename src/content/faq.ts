@@ -11,7 +11,7 @@ export const faq: { question: string; answer: string }[] = [
   {
     question: "Comment faire un don ?",
     answer:
-      "Par virement bancaire, sur le compte de la fondation indiqué sur la page « Nous soutenir ». Indiquez le motif proposé sur cette page pour que votre don soit bien affecté. Le site ne propose pas de paiement en ligne : il ne demande ni ne conserve jamais vos coordonnées bancaires ou votre numéro de carte.",
+      "Par virement bancaire, sur le compte indiqué sur la page « Nous soutenir ». Indiquez le motif proposé sur cette page pour que votre don soit bien affecté. Le site ne propose pas de paiement en ligne : il ne demande ni ne conserve jamais vos coordonnées bancaires ou votre numéro de carte.",
   },
   {
     question: "Puis-je choisir le projet que je soutiens ?",
@@ -45,7 +45,7 @@ export const faqEn: { question: string; answer: string }[] = [
   {
     question: "How can I donate?",
     answer:
-      "By bank transfer, to the foundation's account shown on the “Support us” page. Use the payment reference suggested on that page so your donation is allocated correctly. The website does not offer online payment: it never asks for or stores your bank details or card number.",
+      "By bank transfer, to the account shown on the “Support us” page. Use the payment reference suggested on that page so your donation is allocated correctly. The website does not offer online payment: it never asks for or stores your bank details or card number.",
   },
   {
     question: "Can I choose the project I support?",

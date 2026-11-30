@@ -193,7 +193,7 @@ export function DonActions({ donId, version, canVerify, canCancel }: { donId: st
             className="btn"
             disabled={busy}
             onClick={() => {
-              if (window.confirm("Confirmez-vous avoir vu ce virement sur le relevé du compte de la fondation, avec ce montant et cette date ? Le don ne pourra plus être modifié.")) void act({ action: "verifier" });
+              if (window.confirm("Confirmez-vous avoir vu ce virement sur le relevé du compte de réception des dons, avec ce montant et cette date ? Le don ne pourra plus être modifié.")) void act({ action: "verifier" });
             }}
           >
             Vérifié sur le relevé

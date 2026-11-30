@@ -33,7 +33,7 @@ export default async function DonsPage({ searchParams }: { searchParams: Promise
         </div>
       </div>
       <p className="muted">
-        Registre de chaque virement reçu sur le compte bancaire de la fondation. Un don est d&apos;abord « enregistré », puis
+        Registre de chaque virement reçu sur le compte de réception des dons (page « Nous soutenir »). Un don est d&apos;abord « enregistré », puis
         « vérifié » par un administrateur qui l&apos;a vu sur le relevé. Un don vérifié ne peut plus être modifié ; une erreur se
         corrige par une annulation motivée, qui reste visible.
       </p>

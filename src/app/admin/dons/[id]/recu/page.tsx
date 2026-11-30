@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { PrintButton } from "@/components/admin/PrintButton";
+import { bankAccount } from "@/config/donations";
 import { site } from "@/config/site";
 import { requireUser } from "@/lib/auth/session";
 import { allocationLabeler, getDon } from "@/lib/dons/repo";
@@ -54,7 +55,7 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
           <div><dt>Affectation</dt><dd>{label(don.allocation)}</dd></div>
         </dl>
         <p>
-          La {site.name} certifie avoir reçu le don ci-dessus sur son compte bancaire. Ce versement a été constaté sur le relevé
+          La {site.name} certifie avoir reçu le don ci-dessus par virement sur le compte de réception de ses dons{bankAccount.holder ? ` (${bankAccount.holder}${bankAccount.bank ? `, ${bankAccount.bank}` : ""})` : ""}. Ce versement a été constaté sur le relevé
           du compte le {day(don.verifiedAt!)} et enregistré dans le registre des dons de la fondation sous le numéro {don.reference}.
         </p>
         <p className="small muted">

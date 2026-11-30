@@ -133,8 +133,8 @@ export async function DonateBand({ title, text }: { title?: string; text?: strin
         <p>
           {text ??
             t(
-              "Faites un don par virement sur le compte bancaire de la fondation, et suivez l'utilisation des fonds sur la page Transparence.",
-              "Give by bank transfer to the foundation's bank account, and follow how funds are used on the Transparency page.",
+              "Faites un don par virement bancaire, et suivez l'utilisation des fonds sur la page Transparence.",
+              "Give by bank transfer, and follow how funds are used on the Transparency page.",
             )}
         </p>
       </div>

@@ -28,8 +28,8 @@ export default async function TransparencyPage() {
       title: t("Réception du don", "Receiving the donation"),
       text:
         t(
-          "Les dons se font par virement sur le compte bancaire de la fondation. Un don n'est enregistré comme reçu qu'une fois le virement constaté sur le relevé du compte.",
-          "Donations are made by bank transfer to the foundation's bank account. A donation is only recorded as received once the transfer appears on the account statement.",
+          "Les dons se font par virement sur le compte bancaire indiqué sur la page « Nous soutenir ». Un don n'est enregistré comme reçu qu'une fois le virement constaté sur le relevé du compte.",
+          "Donations are made by bank transfer to the bank account shown on the “Support us” page. A donation is only recorded as received once the transfer appears on the account statement.",
         ),
     },
     {

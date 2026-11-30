@@ -55,8 +55,8 @@ export default async function LegalPage() {
           <h2>{t("Paiements", "Payments")}</h2>
           <p>
             {t(
-              "Le site ne propose aucun paiement en ligne et ne collecte aucune donnée de carte bancaire ni code de paiement mobile. Les dons se font par virement sur le compte bancaire de la fondation indiqué sur la page « Nous soutenir ».",
-              "The website offers no online payment and collects no bank card data or mobile payment code. Donations are made by bank transfer to the foundation's account shown on the “Support us” page.",
+              "Le site ne propose aucun paiement en ligne et ne collecte aucune donnée de carte bancaire ni code de paiement mobile. Les dons se font par virement sur le compte bancaire indiqué sur la page « Nous soutenir ».",
+              "The website offers no online payment and collects no bank card data or mobile payment code. Donations are made by bank transfer to the bank account shown on the “Support us” page.",
             )}
           </p>
         </div>
