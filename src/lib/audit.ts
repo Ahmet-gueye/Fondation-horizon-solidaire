@@ -20,7 +20,11 @@ export type AuditAction =
   | "compte.creation"
   | "compte.modification"
   | "compte.mot_de_passe"
-  | "installation";
+  | "installation"
+  | "don.enregistrement"
+  | "don.modification"
+  | "don.verification"
+  | "don.annulation";
 
 export const auditLabels: Record<AuditAction, string> = {
   "fiche.creation": "Création de fiche",
@@ -35,6 +39,10 @@ export const auditLabels: Record<AuditAction, string> = {
   "compte.modification": "Modification de compte",
   "compte.mot_de_passe": "Changement de mot de passe",
   installation: "Création du premier administrateur",
+  "don.enregistrement": "Don enregistré",
+  "don.modification": "Don modifié",
+  "don.verification": "Don vérifié sur le relevé",
+  "don.annulation": "Don annulé",
 };
 
 export type AuditEntry = {

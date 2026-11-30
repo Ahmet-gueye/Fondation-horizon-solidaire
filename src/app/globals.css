@@ -656,3 +656,24 @@ fieldset[disabled] { opacity: .75; }
 /* Vidéo de présentation */
 .video-frame { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); background: #0b4228; aspect-ratio: 16 / 9; }
 .video-frame video { width: 100%; height: 100%; display: block; }
+
+/* ---------- Registre des dons (administration) ---------- */
+.don-totals { display: grid; gap: 12px; }
+@media (min-width: 760px) { .don-totals { grid-template-columns: repeat(3, 1fr); } }
+.don-totals .card { display: grid; gap: 4px; padding: 16px 18px; }
+.don-totals strong { font: 700 1.35rem/1.2 var(--font-display); color: var(--green-900); }
+.don-totals strong.small { font-size: 1rem; }
+.admin-table tr.is-cancelled td { color: var(--ink-500); text-decoration: line-through; }
+.admin-table tr.is-cancelled td:last-child { text-decoration: none; }
+.receipt { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; max-width: 760px; display: grid; gap: 18px; }
+.receipt h1 { font-size: 1.6rem !important; }
+.receipt-head { display: flex; gap: 16px; align-items: center; border-bottom: 2px solid var(--green-800); padding-bottom: 14px; }
+.receipt-sign { display: grid; gap: 16px; margin-top: 12px; }
+@media (min-width: 640px) { .receipt-sign { grid-template-columns: 1fr 1fr; } }
+@media print {
+  .admin-bar, .no-print, .skip-link { display: none !important; }
+  .admin, .admin-main { background: #fff; padding: 0; }
+  .receipt { border: 0; padding: 0; max-width: none; }
+}
+.card.don-filters { flex-direction: row; flex-wrap: wrap; gap: 12px 16px; align-items: end; padding: 16px 18px; }
+.don-filters .field { min-width: 170px; }

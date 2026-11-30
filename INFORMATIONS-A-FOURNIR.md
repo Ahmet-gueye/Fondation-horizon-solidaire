@@ -63,6 +63,7 @@ et le fichier où le renseigner.
 - Confirmation que le compte accepte les virements internationaux, et dans quelles devises
 - Politique de dons : affectation et réaffectation, dons anonymes autorisés ou non, remboursements
 - Reçus et fiscalité : possibilité légale d'émettre des reçus, mentions obligatoires
+- Qui vérifie les dons sur le relevé (de préférence une autre personne que celle qui les enregistre) et qui signe les reçus
 
 ## 8 bis. Hébergement et administration
 
