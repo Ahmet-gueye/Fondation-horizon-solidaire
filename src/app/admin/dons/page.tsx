@@ -29,11 +29,12 @@ export default async function DonsPage({ searchParams }: { searchParams: Promise
         <h1>Dons reçus</h1>
         <div className="row-wrap">
           {can(user.role, "dons.enregistrer") ? <Link className="btn" href="/admin/dons/nouveau">Enregistrer un virement reçu</Link> : null}
-          <a className="btn btn-outline" href={exportHref}>Exporter (CSV)</a>
+          <a className="btn btn-outline" href={exportHref}>Exporter pour Excel (CSV)</a>
+          <Link className="btn btn-outline" href={`/admin/dons/rapport${from || to ? `?${new URLSearchParams({ ...(from ? { du: from } : {}), ...(to ? { au: to } : {}) })}` : ""}`}>Rapport financier (PDF)</Link>
         </div>
       </div>
       <p className="muted">
-        Registre de chaque virement reçu sur le compte de réception des dons (page « Nous soutenir »). Un don est d&apos;abord « enregistré », puis
+        Registre de chaque virement reçu sur le compte de réception des dons (page « Faire un don »). Les dons d&apos;Horizon Solidaire sont suivis ici, à part des ventes. Les intentions déclarées sur le site sont dans « Intentions de don ». Un don est d&apos;abord « enregistré », puis
         « vérifié » par un administrateur qui l&apos;a vu sur le relevé. Un don vérifié ne peut plus être modifié ; une erreur se
         corrige par une annulation motivée, qui reste visible.
       </p>

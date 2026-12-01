@@ -3,11 +3,7 @@
  * Placez les fichiers PDF dans `public/documents/` et référencez-les ici.
  */
 
-export type DocumentCategory =
-  | "Rapports annuels"
-  | "Bilans financiers"
-  | "Budgets de projets"
-  | "Politiques et statuts";
+export type DocumentCategory = "Bilans des dons" | "Comptes rendus d'actions";
 
 export type PublicDocument = {
   title: string;
@@ -19,11 +15,10 @@ export type PublicDocument = {
   description?: string;
 };
 
+/** Documents sur les dons et les actions solidaires uniquement (jamais les comptes de l'activité commerciale). */
 export const documentCategories: { name: DocumentCategory; description: string; nameEn: string; descriptionEn: string }[] = [
-  { name: "Rapports annuels", description: "Activités de l'année, résultats et perspectives.", nameEn: "Annual reports", descriptionEn: "The year's activities, results and outlook." },
-  { name: "Bilans financiers", description: "Comptes annuels et, le cas échéant, rapport de vérification.", nameEn: "Financial statements", descriptionEn: "Annual accounts and, where applicable, the audit report." },
-  { name: "Budgets de projets", description: "Budget prévisionnel et dépenses réalisées par projet.", nameEn: "Project budgets", descriptionEn: "Planned budget and actual spending for each project." },
-  { name: "Politiques et statuts", description: "Statuts, politique de dons, charte de protection, gouvernance.", nameEn: "Policies and statutes", descriptionEn: "Statutes, donation policy, safeguarding charter, governance." },
+  { name: "Bilans des dons", description: "Total des dons reçus sur une période et leur utilisation.", nameEn: "Donation reports", descriptionEn: "Total donations received over a period and how they were used." },
+  { name: "Comptes rendus d'actions", description: "Ce qui a été fait, où, quand, et avec quel budget.", nameEn: "Action reports", descriptionEn: "What was done, where, when, and with what budget." },
 ];
 
 export const documents: PublicDocument[] = [];

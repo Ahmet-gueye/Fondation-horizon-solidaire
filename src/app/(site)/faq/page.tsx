@@ -9,8 +9,8 @@ export async function generateMetadata() {
   return pageMetadata({
     title: t("Questions fréquentes", "Frequently asked questions"),
     description: t(
-      "Réponses aux questions fréquentes sur les dons, la transparence et l'engagement auprès de la Fondation Horizon Solidaire.",
-      "Answers to frequently asked questions about donations, transparency and getting involved with Fondation Horizon Solidaire.",
+      "Réponses aux questions fréquentes sur les achats, les actions solidaires et les dons à 1782 Agro Business.",
+      "Answers to frequently asked questions about buying from 1782 Agro Business, its solidarity actions and donations.",
     ),
     path: "/faq",
     locale,

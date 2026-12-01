@@ -1,12 +1,13 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Icon } from "@/components/Icon";
 import { EmptyState } from "@/components/Markers";
+import Image from "next/image";
 import { FicheCard } from "@/components/fiches";
 import { DonateBand, ImpactStats, NewsCard, ProgrammeCard, SectionHead, showImpact } from "@/components/ui";
 import { site } from "@/config/site";
 import { getArticles } from "@/content/actualites";
-import { getPublicProgrammes } from "@/content/programmes";
+import { domainHref, getBusinessActivities, getSolidarityDomains } from "@/content/programmes";
+import { listPublicPartners } from "@/lib/partenaires/repo";
 import { listPublicFiches } from "@/lib/fiches/repo";
 import { testimonials } from "@/content/temoignages";
 import { pageMetadata } from "@/lib/seo";
@@ -21,128 +22,92 @@ export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const { locale, t } = await i18n();
-  const programmes = getPublicProgrammes(locale);
+  const activities = getBusinessActivities(locale);
+  const solidarity = getSolidarityDomains(locale);
+  const partners = await listPublicPartners();
   const fiches = (await listPublicFiches()).slice(0, 3);
   const articles = getArticles(locale).slice(0, 3);
 
   return (
     <>
       {/* Bannière */}
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero hero-home" aria-labelledby="hero-title">
         <div className="container hero-inner">
           <div>
-            <p className="hero-motto">{locale === "en" ? site.en.motto : site.motto}</p>
-            {locale === "en" ? (
-              <h1 id="hero-title">
-                Acting together for a <em>shared horizon</em> in Senegal
-              </h1>
-            ) : (
-              <h1 id="hero-title">
-                Agir ensemble pour un <em>horizon solidaire</em> au Sénégal
-              </h1>
-            )}
+            <p className="hero-motto">{site.officialName}</p>
+            <h1 id="hero-title">{locale === "en" ? site.en.motto : site.motto}</h1>
             <p className="lead">
               {t(
-                "Éducation, santé, aide d'urgence, solidarité et développement local : la Fondation Horizon Solidaire accompagne les communautés avec des actions concrètes, suivies et rendues publiques.",
-                "Education, health, emergency aid, solidarity and local development: Fondation Horizon Solidaire supports communities with concrete actions that are monitored and made public.",
+                "1782 Agro Business est une entreprise sénégalaise engagée dans le développement économique et social. Avec son programme Horizon Solidaire, elle agit aussi aux côtés des populations vulnérables.",
+                "1782 Agro Business is a Senegalese company committed to economic and social development. Through its Horizon Solidaire programme, it also stands alongside vulnerable people.",
               )}
             </p>
             <div className="hero-actions">
-              <Link href="/faire-un-don" className="btn btn-sun"><Icon name="heart" />{t("Soutenir nos actions", "Support our work")}</Link>
-              <Link href="/activites" className="btn btn-outline">{t("Découvrir nos actions", "See our actions")}</Link>
+              <Link href="/nos-activites" className="btn btn-sun">{t("Découvrir nos activités", "Discover what we do")}</Link>
+              <Link href="/faire-un-don" className="btn btn-outline"><Icon name="heart" />{t("Soutenir nos actions", "Support our actions")}</Link>
             </div>
           </div>
-          <figure className="hero-visual">
-            <Image
-              src={site.logo.full.src}
-              alt={t(
-                "Visuel officiel de la Fondation Horizon Solidaire : logo (mains entourant une poignée de main sous un soleil), devise « Ensemble, construisons un avenir durable » et six domaines d'action : éducation pour tous, santé pour tous, aide humanitaire, solidarité communautaire, développement durable, entraide et partage.",
-                "Official visual of Fondation Horizon Solidaire: logo (hands around a handshake under a sun), the motto “Ensemble, construisons un avenir durable” (Together, let's build a sustainable future) and six areas of action: education for all, health for all, humanitarian aid, community solidarity, sustainable development, mutual aid and sharing.",
-              )}
-              width={site.logo.full.width}
-              height={site.logo.full.height}
-              priority
-              sizes="(max-width: 960px) min(92vw, 520px), 520px"
-            />
+          <figure className="hero-logo">
+            <Image src={site.logo.full.src} width={site.logo.full.width} height={site.logo.full.height} priority quality={95} sizes="(max-width: 960px) 92vw, 620px" alt={t("Logo officiel : 1782 Agro Business, « Entreprendre, investir et agir pour le développement », et son programme Horizon Solidaire, « Agir ensemble pour un Sénégal plus solidaire ».", "Official logo: 1782 Agro Business, “Entreprendre, investir et agir pour le développement”, and its Horizon Solidaire programme, “Agir ensemble pour un Sénégal plus solidaire”.")} />
           </figure>
         </div>
       </section>
 
-      {/* Mission */}
-      <section className="section" aria-labelledby="mission-title">
-        <div className="container split">
-          <div className="reveal">
-            <p className="eyebrow">{t("Notre mission", "Our mission")}</p>
-            <h2 id="mission-title">{t("Être aux côtés des communautés, là où le besoin est réel", "Standing with communities, where the need is real")}</h2>
-            <p className="lead">
-              {t(
-                "La fondation agit au Sénégal pour que chaque personne puisse apprendre, se soigner, faire face aux coups durs et construire son avenir.",
-                "The foundation works in Senegal so that everyone can learn, get care, cope with hard times and build their future.",
-              )}
-            </p>
-            <p>
-              {t(
-                "Nous partons des besoins exprimés localement, travaillons avec les acteurs de terrain et rendons compte de l'utilisation de chaque franc reçu. Notre conviction tient en une phrase : on construit plus durablement ensemble que seul.",
-                "We start from needs expressed locally, work with people on the ground and report on how every franc received is used. Our belief fits in one sentence: we build more lastingly together than alone.",
-              )}
-            </p>
-            <Link href="/qui-sommes-nous" className="link-arrow">{t("En savoir plus sur la fondation", "Learn more about the foundation")}</Link>
-          </div>
-          <div className="grid grid-2 reveal">
-            {[
-              { icon: "users", title: t("Proximité", "Closeness"), text: t("Des actions construites avec les habitants et les relais locaux.", "Actions built with residents and local partners.") },
-              { icon: "shield", title: t("Transparence", "Transparency"), text: t("Des rapports et budgets publiés, des informations datées.", "Published reports and budgets, dated information.") },
-              { icon: "handshake", title: t("Entraide", "Mutual aid"), text: t("La solidarité comme moteur, entre voisins comme entre partenaires.", "Solidarity as a driving force, between neighbours and between partners.") },
-              { icon: "developpement", title: t("Durabilité", "Sustainability"), text: t("Des projets pensés pour durer au-delà de notre intervention.", "Projects designed to last beyond our involvement.") },
-            ].map((v) => (
-              <div key={v.title} className="card">
-                <div className="icon-tile accent-green"><Icon name={v.icon} /></div>
-                <h3>{v.title}</h3>
-                <p>{v.text}</p>
-              </div>
+      {/* Activités */}
+      <section className="section" aria-labelledby="activites-title">
+        <div className="container">
+          <SectionHead
+            eyebrow={t("Nos activités", "What we do")}
+            title={t("Une entreprise ancrée dans l'agriculture", "A business rooted in farming")}
+            id="activites-title"
+            lead={t(
+              "Cultures, maraîchage, élevage et vente de bétail : nos secteurs d'activité, ouverts aux partenariats et aux investissements.",
+              "Crops, market gardening, livestock farming and sales: our business sectors, open to partnerships and investment.",
+            )}
+          />
+          <div className="grid grid-2">
+            {activities.map((p) => (
+              <ProgrammeCard key={p.slug} programme={p} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Vidéo de présentation */}
-      <section className="section section-warm" aria-labelledby="video-title">
-        <div className="container container-narrow">
-          <SectionHead
-            eyebrow={t("En vidéo", "On video")}
-            title={t("Découvrez la fondation en moins de deux minutes", "Discover the foundation in under two minutes")}
-            id="video-title"
-            center
-            lead={t(
-              "Notre mission, nos valeurs, nos six programmes et les façons de nous rejoindre, en images animées.",
-              "Our mission, our values, our six programmes and how to join us, in animated pictures (in French).",
-            )}
-          />
-          <div className="video-frame reveal">
-            <video
-              controls
-              preload="none"
-              playsInline
-              poster="/videos/presentation-fondation-poster.jpg"
-              aria-label={t("Vidéo de présentation de la Fondation Horizon Solidaire", "Presentation video of Fondation Horizon Solidaire")}
-            >
-              <source src="/videos/presentation-fondation.mp4" type="video/mp4" />
-              <a href="/videos/presentation-fondation.mp4">{t("Télécharger la vidéo de présentation", "Download the presentation video")}</a>
-            </video>
+      {/* Horizon Solidaire */}
+      <section className="section section-green" aria-labelledby="hs-title">
+        <div className="container split">
+          <div className="reveal">
+            <p className="eyebrow">{t("Notre programme social", "Our social programme")}</p>
+            <h2 id="hs-title">Horizon Solidaire</h2>
+            <p className="lead">{locale === "en" ? site.programme.taglineEn : site.programme.tagline}</p>
+            <p>
+              {t(
+                "Aide aux familles démunies, assistance aux orphelins, distribution de denrées, actions éducatives et sanitaires : Horizon Solidaire est l'initiative sociale de 1782 Agro Business pour soutenir les populations vulnérables au Sénégal.",
+                "Help for families in need, support for orphans, food distribution, education and health actions: Horizon Solidaire is the social initiative of 1782 Agro Business to support vulnerable people in Senegal.",
+              )}
+            </p>
+            <p className="small">{t("Horizon Solidaire est une initiative de l'entreprise, pas une fondation enregistrée.", "Horizon Solidaire is an initiative of the company, not a registered foundation.")}</p>
+            <div className="hero-actions">
+              <Link href="/horizon-solidaire" className="btn btn-sun">{t("Découvrir nos actions sociales", "Discover our social actions")}</Link>
+              <Link href="/faire-un-don" className="btn btn-light"><Icon name="heart" />{t("Faire un don", "Donate")}</Link>
+            </div>
+          </div>
+          <div className="grid grid-2 reveal">
+            {solidarity.slice(0, 4).map((d) => (
+              <Link key={d.slug} href={domainHref(d)} className="hs-tile">
+                <Icon name={d.icon} />
+                <span>{d.title}</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Impact */}
+      {/* Chiffres (affichés seulement une fois vérifiés) */}
       {showImpact() ? (
         <section className="section section-green" aria-labelledby="impact-title">
           <div className="container">
-            <SectionHead
-              eyebrow={t("Notre impact", "Our impact")}
-              title={t("Des résultats vérifiables", "Verifiable results")}
-              id="impact-title"
-              lead={t("Nous ne publions que des chiffres vérifiés et sourcés. Ils seront affichés ici dès leur validation par la fondation.", "We only publish verified figures with their source. They will appear here as soon as the foundation has validated them.")}
-            />
+            <SectionHead eyebrow={t("En chiffres", "In figures")} title={t("L'exploitation en chiffres", "The farm in figures")} id="impact-title" />
             <div className="reveal">
               <ImpactStats items={site.impact} />
             </div>
@@ -150,27 +115,10 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      {/* Programmes */}
-      <section className="section" aria-labelledby="programmes-title">
+      {/* Fiches publiées */}
+      <section className="section" aria-labelledby="terrain-title">
         <div className="container">
-          <SectionHead
-            eyebrow={t("Nos programmes", "Our programmes")}
-            title={t(`${programmes.length} domaines d'action complémentaires`, `${programmes.length} complementary areas of action`)}
-            id="programmes-title"
-            lead={t("Chaque programme réunit des actions concrètes, avec leurs dates, leurs lieux et, une fois validés, leurs budgets.", "Each programme brings together concrete actions, with their dates, places and, once validated, their budgets.")}
-          />
-          <div className="grid grid-3">
-            {programmes.map((p) => (
-              <ProgrammeCard key={p.slug} programme={p} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Activités et campagnes publiées */}
-      <section className="section section-warm" aria-labelledby="projets-title">
-        <div className="container">
-          <SectionHead eyebrow={t("Sur le terrain", "On the ground")} title={t("Activités et campagnes", "Activities and campaigns")} id="projets-title" lead={t("Lieux, dates, calendrier et moyens de participer : chaque fiche est publiée par la fondation.", "Places, dates, schedule and ways to take part: each page is published by the foundation.")} />
+          <SectionHead eyebrow={t("Réalisations", "Achievements")} title={t("Nos dernières réalisations", "Our latest achievements")} id="terrain-title" lead={t("Actions sociales, campagnes, travaux et événements, avec leurs dates et leurs lieux.", "Social actions, campaigns, work and events, with their dates and places.")} />
           {fiches.length > 0 ? (
             <div className="grid grid-3">
               {fiches.map((f) => (
@@ -178,19 +126,34 @@ export default async function HomePage() {
               ))}
             </div>
           ) : (
-            <EmptyState icon="pin" title={t("Les premières activités seront bientôt publiées", "The first activities will be published soon")}>
-              <p>{t("Les activités, événements, projets et campagnes apparaîtront ici dès leur publication par la fondation.", "Activities, events, projects and campaigns will appear here as soon as the foundation publishes them.")}</p>
+            <EmptyState icon="pin" title={t("Les premières nouvelles seront bientôt publiées", "The first updates will be published soon")}>
+              <p>{t("Les travaux, récoltes, événements et actions solidaires apparaîtront ici dès leur publication.", "Work, harvests, events and solidarity actions will appear here as soon as they are published.")}</p>
             </EmptyState>
           )}
-          <p className="center mt-4"><Link href="/activites" className="btn btn-outline">{t("Voir toutes les activités", "See all activities")}</Link></p>
+          <p className="center mt-4"><Link href="/activites" className="btn btn-outline">{t("Tout voir", "See all")}</Link></p>
         </div>
       </section>
 
-      {/* Témoignages */}
-      <section className="section" aria-labelledby="temoignages-title">
-        <div className="container container-narrow">
-          <SectionHead eyebrow={t("Ils en parlent", "In their words")} title={t("Témoignages", "Testimonials")} id="temoignages-title" center />
-          {testimonials.length > 0 ? (
+      {/* Actualités (seulement si des articles réels existent) */}
+      {articles.length > 0 ? (
+        <section className="section section-warm" aria-labelledby="actus-title">
+          <div className="container">
+            <SectionHead eyebrow={t("Actualités", "News")} title={t("Les dernières actualités", "Latest news")} id="actus-title" />
+            <div className="grid grid-3">
+              {articles.map((a) => (
+                <NewsCard key={a.slug} article={a} />
+              ))}
+            </div>
+            <p className="center mt-4"><Link href="/actualites" className="btn btn-outline">{t("Toutes les actualités", "All news")}</Link></p>
+          </div>
+        </section>
+      ) : null}
+
+      {/* Témoignages (uniquement réels, avec consentement écrit) */}
+      {testimonials.length > 0 ? (
+        <section className="section" aria-labelledby="temoignages-title">
+          <div className="container container-narrow">
+            <SectionHead eyebrow={t("Ils en parlent", "In their words")} title={t("Témoignages", "Testimonials")} id="temoignages-title" center />
             <div className="grid grid-2">
               {testimonials.map((tm) => (
                 <figure key={tm.quote} className="card reveal">
@@ -199,61 +162,26 @@ export default async function HomePage() {
                 </figure>
               ))}
             </div>
-          ) : (
-            <div className="quote-call reveal">
-              <Icon name="quote" />
-              <h3>{t("Votre parole compte", "Your voice matters")}</h3>
-              <p className="muted">
-                {t(
-                  "Bénévole, partenaire ou membre d'une communauté accompagnée : vous souhaitez partager votre expérience ? Nous publions uniquement des témoignages recueillis avec votre accord écrit.",
-                  "Volunteer, partner or member of a community we support: would you like to share your experience? We only publish testimonials collected with your written consent.",
-                )}
-              </p>
-              <Link href="/contact?type=general" className="btn btn-outline mt-2">{t("Proposer un témoignage", "Share a testimonial")}</Link>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Actualités */}
-      <section className="section section-warm" aria-labelledby="actus-title">
-        <div className="container">
-          <SectionHead eyebrow={t("Actualités", "News")} title={t("Les dernières nouvelles", "Latest news")} id="actus-title" />
-          {articles.length > 0 ? (
-            <div className="grid grid-3">
-              {articles.map((a) => (
-                <NewsCard key={a.slug} article={a} />
-              ))}
-            </div>
-          ) : (
-            <EmptyState icon="calendar" title={t("Aucune actualité publiée pour le moment", "No news published yet")} />
-          )}
-          <p className="center mt-4"><Link href="/actualites" className="btn btn-outline">{t("Toutes les actualités", "All news")}</Link></p>
-        </div>
-      </section>
-
-      {/* Engagement */}
-      <section className="section" aria-labelledby="engage-title">
-        <div className="container">
-          <SectionHead eyebrow={t("Agir avec nous", "Get involved")} title={t("Donnez de votre temps ou de vos compétences", "Give your time or your skills")} id="engage-title" />
-          <div className="grid grid-2">
-            <div className="engage-card accent-sun reveal">
-              <div className="icon-tile" style={{ background: "#fff" }}><Icon name="users" /></div>
-              <h3>{t("Devenir bénévole", "Become a volunteer")}</h3>
-              <p className="mb-0">{t("Encadrement scolaire, logistique, communication, santé… Chaque compétence peut être utile, ponctuellement ou dans la durée.", "Tutoring, logistics, communication, health… Every skill can help, occasionally or over time.")}</p>
-              <Link href="/engagez-vous#benevolat" className="btn">{t("Je deviens bénévole", "I want to volunteer")}</Link>
-            </div>
-            <div className="engage-card accent-teal reveal">
-              <div className="icon-tile" style={{ background: "#fff" }}><Icon name="handshake" /></div>
-              <h3>{t("Devenir partenaire", "Become a partner")}</h3>
-              <p className="mb-0">{t("Entreprises, associations, institutions : construisons ensemble des projets utiles, suivis et évalués.", "Companies, associations, institutions: let's build useful projects together, monitored and evaluated.")}</p>
-              <Link href="/engagez-vous#partenariat" className="btn">{t("Proposer un partenariat", "Propose a partnership")}</Link>
-            </div>
           </div>
+        </section>
+      ) : null}
+
+      {/* Partenaires */}
+      <section className="section section-warm" aria-labelledby="partenaires-title">
+        <div className="container">
+          <SectionHead eyebrow={t("Ils nous accompagnent", "They work with us")} title={t("Nos partenaires", "Our partners")} id="partenaires-title" center />
+          {partners.length ? (
+            <ul className="partner-strip" role="list">
+              {partners.map((p) => <li key={p.id}>{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a> : p.name}</li>)}
+            </ul>
+          ) : (
+            <p className="center muted">{t("Investisseurs, entreprises, associations, institutions : rejoignez les premiers partenaires de 1782 Agro Business et d'Horizon Solidaire.", "Investors, companies, associations, institutions: become one of the first partners of 1782 Agro Business and Horizon Solidaire.")}</p>
+          )}
+          <p className="center mt-3"><Link href="/partenaires" className="btn btn-outline"><Icon name="handshake" />{t("Devenir partenaire", "Become a partner")}</Link></p>
         </div>
       </section>
 
-      <section className="section-tight" aria-label={t("Appel au don", "Call for donations")}>
+      <section className="section-tight" aria-label={t("Soutenir nos actions", "Support our actions")}>
         <div className="container">
           <DonateBand />
         </div>

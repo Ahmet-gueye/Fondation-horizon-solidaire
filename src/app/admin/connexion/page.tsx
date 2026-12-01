@@ -13,7 +13,7 @@ export default async function LoginPage() {
   return (
     <div className="admin-narrow stack">
       <h1>Connexion</h1>
-      <p className="muted">Espace réservé aux personnes autorisées par la Fondation Horizon Solidaire.</p>
+      <p className="muted">Espace réservé aux personnes autorisées par 1782 Agro Business.</p>
       {noUser ? (
         <div className="notice notice-info"><p className="mb-0">Aucun compte n&apos;existe encore. <Link href="/admin/installation">Créer le premier administrateur</Link>.</p></div>
       ) : null}

@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
+import { DonationForm } from "@/components/DonationForm";
 import { Icon } from "@/components/Icon";
 import { EmailLinks, Notice } from "@/components/Markers";
 import { PageHero } from "@/components/ui";
-import { bankAccount, bankAccountReady } from "@/config/donations";
+import { bankAccount, bankAccountReady, mobileMoney, suggestedAmounts } from "@/config/donations";
 import { site } from "@/config/site";
-import { getPublicProgrammes } from "@/content/programmes";
 import { i18n } from "@/i18n/server";
-import { getPublicFicheBySlug } from "@/lib/fiches/repo";
+import { availableMethods, publicAllocationOptions } from "@/lib/promesses/repo";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -15,10 +15,10 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata() {
   const { locale, t } = await i18n();
   return pageMetadata({
-    title: t("Soutenir la fondation", "Support the foundation"),
+    title: t("Faire un don", "Donate"),
     description: t(
-      "Faites un don à la Fondation Horizon Solidaire par virement bancaire, ou contactez-nous pour d'autres formes de soutien.",
-      "Donate to Fondation Horizon Solidaire by bank transfer, or contact us about other ways to help.",
+      "Soutenez Horizon Solidaire, le programme d'actions sociales de 1782 Agro Business : choisissez un montant et une campagne, puis faites votre don par virement.",
+      "Support Horizon Solidaire, the social action programme of 1782 Agro Business: choose an amount and a campaign, then give by bank transfer.",
     ),
     path: "/faire-un-don",
     locale,
@@ -26,136 +26,107 @@ export async function generateMetadata() {
 }
 
 /**
- * Don par virement bancaire. Le site n'encaisse rien : il affiche le compte de réception des dons
- * (src/config/donations.ts). Aucun numéro n'est affiché tant qu'il n'a pas été renseigné.
+ * Faire un don. Le site n'encaisse rien et ne simule aucun paiement : il enregistre une intention de don et
+ * indique les coordonnées (virement, ou Wave / Orange Money quand un numéro est configuré) et le motif.
  */
 export default async function DonatePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { locale, t } = await i18n();
   const sp = await searchParams;
-  const phone = site.contact.phone;
+  const options = await publicAllocationOptions(locale);
+  const wanted = typeof sp.campagne === "string" ? `campagne:${sp.campagne}` : typeof sp.domaine === "string" ? `programme:${sp.domaine}` : "general";
+  const initialAllocation = options.some((o) => o.value === wanted) ? wanted : "general";
   const ready = bankAccountReady();
-  const programme = typeof sp.programme === "string" ? getPublicProgrammes(locale).find((p) => p.slug === sp.programme) : undefined;
-  const fiche = typeof sp.campagne === "string" && /^[a-z0-9-]{1,80}$/.test(sp.campagne) ? await getPublicFicheBySlug(sp.campagne) : null;
-  const target = fiche?.title ?? programme?.shortTitle ?? null;
-  const motif = `DON${target ? ` ${target.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().slice(0, 40)}` : ""} - ${t("VOTRE NOM", "YOUR NAME")}`;
-  const notifyHref = `/contact?type=projet&sujet=${encodeURIComponent(t("Virement effectué", "Transfer made") + (target ? ` : ${target}` : ""))}`;
-
-  const rows: [string, string | null, boolean][] = [
-    [t("Titulaire du compte", "Account holder"), bankAccount.holder, false],
-    [t("Banque", "Bank"), bankAccount.bank, false],
-    [t("Agence", "Branch"), bankAccount.branch, false],
-    ["RIB", bankAccount.rib, true],
-    ["IBAN", bankAccount.iban, true],
-    ["BIC / SWIFT", bankAccount.bic, true],
-    [t("Devise du compte", "Account currency"), bankAccount.currency, false],
-  ];
+  const available = availableMethods();
+  const methods = (["virement", "wave", "orange_money"] as const).map((key) => ({
+    key,
+    available: available.includes(key) && (key !== "virement" || ready),
+    number: key === "virement" ? null : mobileMoney[key].number,
+    accountName: key === "virement" ? null : mobileMoney[key].accountName,
+  }));
+  const bank = [
+    { label: t("Titulaire du compte", "Account holder"), value: bankAccount.holder, copy: false },
+    { label: t("Banque", "Bank"), value: bankAccount.bank, copy: false },
+    { label: t("Agence", "Branch"), value: bankAccount.branch, copy: false },
+    { label: "RIB", value: bankAccount.rib, copy: true },
+    { label: "IBAN", value: bankAccount.iban, copy: true },
+    { label: "BIC / SWIFT", value: bankAccount.bic, copy: true },
+  ].filter((r): r is { label: string; value: string; copy: boolean } => Boolean(r.value));
+  const phone = site.contact.phone;
 
   return (
     <>
       <PageHero
-        title={t("Soutenir la fondation", "Support the foundation")}
-        eyebrow={t("Faire un don", "Donate")}
+        title={t("Faire un don", "Donate")}
+        eyebrow="Horizon Solidaire"
         lead={t(
-          "Merci de soutenir nos actions au Sénégal. Vous pouvez faire un don par virement bancaire.",
-          "Thank you for supporting our work in Senegal. You can donate by bank transfer.",
+          "Votre don finance les actions sociales d'Horizon Solidaire, le programme de 1782 Agro Business. Choisissez un montant et la campagne à soutenir.",
+          "Your donation funds the social actions of Horizon Solidaire, the programme run by 1782 Agro Business. Choose an amount and the campaign to support.",
         )}
-        crumbs={[{ label: t("Soutenir la fondation", "Support the foundation") }]}
+        crumbs={[{ href: "/horizon-solidaire", label: "Horizon Solidaire" }, { label: t("Faire un don", "Donate") }]}
       />
       <section className="section">
         <div className="container split" style={{ alignItems: "start" }}>
           <div className="stack">
-            {target ? (
-              <Notice tone="info" title={t("Vous soutenez", "You are supporting")}>
-                <p className="mb-0">{target}</p>
-              </Notice>
-            ) : null}
-
-            {ready && bankAccount.foundersAccount ? (
-              <Notice tone="info" title={t("Fondation en cours de création", "Foundation being set up")}>
-                <p className="mb-0">
-                  {t(
-                    `En attendant l'ouverture d'un compte au nom de la fondation, les dons sont reçus sur le compte de l'entreprise de son fondateur, ${bankAccount.holder}. Chaque don reçu est enregistré individuellement dans le registre des dons de la fondation, pour en assurer le suivi.`,
-                    `Until an account is opened in the foundation's name, donations are received on the account of its founder's company, ${bankAccount.holder}. Every donation received is recorded individually in the foundation's donation register, so that it can be tracked.`,
-                  )}
-                </p>
-              </Notice>
-            ) : null}
-
             {ready ? (
-              <div className="card">
-                <div className="row-wrap" style={{ marginBottom: 12 }}>
-                  <div className="icon-tile accent-green"><Icon name="shield" /></div>
-                  <h2 style={{ fontSize: "1.35rem", margin: 0 }}>{t("Faire un virement", "Make a bank transfer")}</h2>
-                </div>
-                <dl className="info-list">
-                  {rows.filter(([, v]) => v).map(([label, value, copy]) => (
-                    <div key={label}>
-                      <dt>{label}</dt>
-                      <dd className="row-wrap" style={{ justifyContent: "space-between" }}>
-                        <span style={{ fontFamily: copy ? "ui-monospace, monospace" : undefined, overflowWrap: "anywhere", fontWeight: copy ? 700 : undefined }}>{value}</span>
-                        {copy ? <CopyButton value={value!.replace(/\s/g, "")} label={t("Copier", "Copy")} copiedLabel={t("Copié", "Copied")} /> : null}
-                      </dd>
-                    </div>
-                  ))}
-                  <div>
-                    <dt>{t("Motif à indiquer", "Reference to give")}</dt>
-                    <dd className="row-wrap" style={{ justifyContent: "space-between" }}>
-                      <span style={{ fontFamily: "ui-monospace, monospace", fontWeight: 700 }}>{motif}</span>
-                      <CopyButton value={motif} label={t("Copier", "Copy")} copiedLabel={t("Copié", "Copied")} />
-                    </dd>
-                  </div>
-                </dl>
-                <ol className="small mt-3" style={{ paddingLeft: 20 }}>
-                  <li>{t("Faites le virement depuis votre banque (application, site ou guichet).", "Make the transfer from your bank (app, website or branch).")}</li>
-                  <li>{t("Indiquez le motif ci-dessus pour que nous puissions identifier votre don.", "Use the reference above so we can identify your donation.")}</li>
-                  <li>{t("Prévenez-nous si vous souhaitez un remerciement ou un justificatif.", "Let us know if you would like a thank-you or a receipt.")}</li>
-                </ol>
-                <div className="row-wrap">
-                  <Link href={notifyHref} className="btn btn-sun"><Icon name="mail" />{t("J'ai fait un virement", "I have made a transfer")}</Link>
-                </div>
-              </div>
+              <DonationForm
+                locale={locale}
+                amounts={suggestedAmounts}
+                options={options}
+                initialAllocation={initialAllocation}
+                methods={methods}
+                bank={bank}
+                beneficiary={`${site.officialName} (${t("entreprise individuelle", "sole proprietorship")})`}
+              />
             ) : (
               <div className="card">
-                <div className="icon-tile accent-green"><Icon name="mail" /></div>
-                <h2 style={{ fontSize: "1.35rem" }}>{t("Les coordonnées bancaires arrivent bientôt", "Bank details coming soon")}</h2>
-                <p>
-                  {t(
-                    "La fondation est en cours de création : son compte bancaire sera publié sur cette page dès son ouverture. En attendant, écrivez-nous pour nous faire part de votre souhait de soutien, et nous vous recontacterons.",
-                    "The foundation is currently being set up: its bank account will be published on this page as soon as it is opened. In the meantime, write to us to let us know you would like to help, and we will get back to you.",
-                  )}
-                </p>
-                <Link href={`/contact?type=projet${target ? `&sujet=${encodeURIComponent(target)}` : ""}`} className="btn"><Icon name="mail" />{t("Écrire à la fondation", "Write to the foundation")}</Link>
+                <h2 style={{ fontSize: "1.35rem" }}>{t("Les coordonnées de paiement arrivent bientôt", "Payment details coming soon")}</h2>
+                <p>{t("Écrivez-nous pour nous faire part de votre souhait de soutien, et nous vous recontacterons.", "Write to us to let us know you would like to help, and we will get back to you.")}</p>
+                <Link href="/contact?type=projet" className="btn"><Icon name="mail" />{t("Nous écrire", "Write to us")}</Link>
               </div>
             )}
-
-            <Notice tone="warn" title={t("Pour votre sécurité", "For your safety")}>
-              <p className="mb-0">
-                {t(
-                  "Les seules coordonnées bancaires valables pour donner sont celles publiées sur cette page. Méfiez-vous de tout autre numéro de compte qui vous serait communiqué par message ou par téléphone, et vérifiez auprès des contacts officiels en cas de doute.",
-                  "The only valid bank details for giving are the ones published on this page. Be wary of any other account number sent to you by message or phone, and check with the official contacts if in doubt.",
-                )}
-              </p>
-            </Notice>
           </div>
 
           <aside className="stack">
             <div className="summary">
-              <h2 style={{ fontSize: "1.2rem" }}>{t("Autres façons d'aider", "Other ways to help")}</h2>
-              <ul className="checklist">
-                <li>{t("Dons en nature", "In-kind donations")}</li>
-                <li>{t("Mécénat de compétences", "Skills sponsorship")}</li>
-                <li>{t("Bénévolat", "Volunteering")}</li>
-                <li>{t("Partenariat d'entreprise ou d'association", "Partnership with a company or association")}</li>
-              </ul>
-              <Link href="/engagez-vous" className="link-arrow">{t("Donner de son temps", "Give your time")}</Link>
+              <h2 style={{ fontSize: "1.2rem" }}>{t("Bénéficiaire des dons", "Who receives donations")}</h2>
+              <p className="small">
+                {t(
+                  `Les contributions sont reçues par ${site.officialName}, entreprise individuelle, qui porte le programme Horizon Solidaire. Horizon Solidaire n'est pas une fondation enregistrée.`,
+                  `Contributions are received by ${site.officialName}, a sole proprietorship, which runs the Horizon Solidaire programme. Horizon Solidaire is not a registered foundation.`,
+                )}
+              </p>
+              {ready ? (
+                <dl className="info-list">
+                  {bank.map((r) => (
+                    <div key={r.label}>
+                      <dt>{r.label}</dt>
+                      <dd className="row-wrap" style={{ justifyContent: "space-between" }}>
+                        <span style={{ fontFamily: r.copy ? "ui-monospace, monospace" : undefined, overflowWrap: "anywhere", fontWeight: r.copy ? 700 : undefined }}>{r.value}</span>
+                        {r.copy ? <CopyButton value={r.value.replace(/\s/g, "")} label={t("Copier", "Copy")} copiedLabel={t("Copié", "Copied")} /> : null}
+                      </dd>
+                    </div>
+                  ))}
+                  <div><dt>{t("Devise", "Currency")}</dt><dd>{bankAccount.currency}</dd></div>
+                </dl>
+              ) : null}
             </div>
+
+            <Notice tone="info" title={t("Dons et ventes : séparés", "Donations and sales are kept apart")}>
+              <p className="mb-0">{t("Les dons arrivent sur le compte de l'entreprise, mais chacun est enregistré à part dans le registre des dons et sert uniquement à Horizon Solidaire.", "Donations arrive in the business account, but each one is recorded separately in the donation register and is used only for Horizon Solidaire.")}</p>
+            </Notice>
+            <Notice tone="warn" title={t("Pas de reçu fiscal", "No tax receipt")}>
+              <p className="mb-0">{t("Un don à une entreprise individuelle ne donne droit à aucun reçu fiscal ni avantage fiscal. Sur demande, une attestation de réception vous est remise.", "A donation to a sole proprietorship does not entitle you to a tax receipt or any tax benefit. On request, you receive a confirmation of receipt.")}</p>
+            </Notice>
+            <Notice tone="warn" title={t("Pour votre sécurité", "For your safety")}>
+              <p className="mb-0">{t("Les seules coordonnées valables pour donner sont celles de cette page. Ce site ne vous demandera jamais de code secret ni de numéro de carte.", "The only valid details for giving are those on this page. This website will never ask for a PIN or a card number.")}</p>
+            </Notice>
             <div className="summary">
               <h2 style={{ fontSize: "1.1rem" }}>{t("Une question ?", "A question?")}</h2>
               <ul className="contact-list">
                 {phone ? <li><Icon name="phone" /><a href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</a></li> : null}
                 <li><Icon name="mail" /><EmailLinks emails={site.contact.emails} /></li>
               </ul>
-              <Link href="/transparence" className="link-arrow mt-2">{t("Comment les dons sont utilisés", "How donations are used")}</Link>
+              <Link href="/conditions-de-don" className="link-arrow mt-2">{t("Conditions de don", "Donation terms")}</Link>
             </div>
           </aside>
         </div>

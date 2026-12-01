@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata() {
   const { locale, t } = await i18n();
-  return pageMetadata({ title: t("Politique de confidentialité", "Privacy policy"), description: t("Comment la Fondation Horizon Solidaire protège vos données personnelles.", "How Fondation Horizon Solidaire protects your personal data."), path: "/confidentialite", locale });
+  return pageMetadata({ title: t("Politique de confidentialité", "Privacy policy"), description: t("Comment 1782 Agro Business protège vos données personnelles.", "How 1782 Agro Business protects your personal data."), path: "/confidentialite", locale });
 }
 
 export default async function PrivacyPage() {
@@ -19,8 +19,8 @@ export default async function PrivacyPage() {
           <Notice tone="warn" title={t("Projet à valider", "Draft to be approved")}>
             <p>
               {t(
-                "Ce texte est une base de travail. Il doit être validé par la fondation au regard de la loi sénégalaise n° 2008-12 sur la protection des données à caractère personnel et, le cas échéant, des formalités auprès de la Commission de protection des données personnelles (CDP).",
-                "This text is a working draft. It must be approved by the foundation in the light of Senegalese Law No. 2008-12 on the protection of personal data and, where applicable, the formalities with the Personal Data Protection Commission (CDP).",
+                "Ce texte est une base de travail. Il doit être validé par l'entreprise au regard de la loi sénégalaise n° 2008-12 sur la protection des données à caractère personnel et, le cas échéant, des formalités auprès de la Commission de protection des données personnelles (CDP).",
+                "This text is a working draft. It must be approved by the business in the light of Senegalese Law No. 2008-12 on the protection of personal data and, where applicable, the formalities with the Personal Data Protection Commission (CDP).",
               )}
             </p>
           </Notice>
@@ -31,8 +31,8 @@ export default async function PrivacyPage() {
             <li>
               <strong>{t("Dons :", "Donations:")}</strong>{" "}
               {t(
-                "les informations figurant sur le virement reçu (nom de la personne ou de l'organisation, montant, date, motif) et, si vous écrivez à la fondation, votre nom et votre e-mail. Le site ne propose aucun paiement en ligne et ne collecte jamais de donnée de carte bancaire.",
-                "the information shown on the transfer received (name of the person or organisation, amount, date, reference) and, if you write to the foundation, your name and email. The website offers no online payment and never collects bank card data.",
+                "si vous remplissez le formulaire « Faire un don » : prénom, nom, e-mail, téléphone, montant, moyen de versement, campagne choisie et message éventuel ; puis les informations figurant sur le versement reçu (nom, montant, date, motif). Le site n'effectue aucun paiement et ne collecte jamais de donnée de carte bancaire ni de code de paiement mobile.",
+                "if you fill in the “Donate” form: first name, last name, email, phone, amount, payment method, chosen campaign and optional message; then the information shown on the payment received (name, amount, date, reference). The website makes no payment and never collects bank card data or mobile payment codes.",
               )}
             </li>
             <li>
@@ -43,7 +43,7 @@ export default async function PrivacyPage() {
               )}
             </li>
             <li>
-              <strong>{t("Formulaires de contact, bénévolat et partenariat :", "Contact, volunteering and partnership forms:")}</strong>{" "}
+              <strong>{t("Formulaires de contact, commande, partenariat et bénévolat :", "Contact, order, partnership and volunteering forms:")}</strong>{" "}
               {t("nom, e-mail, téléphone facultatif, organisation, message.", "name, email, optional phone number, organisation, message.")}
             </li>
           </ul>
@@ -57,12 +57,12 @@ export default async function PrivacyPage() {
           <h2>{t("Destinataires", "Recipients")}</h2>
           <p>
             {t(
-              "Les personnes habilitées de la fondation, la banque qui tient le compte de réception des dons et, techniquement, les hébergeurs du site (site, base de données, stockage des fichiers).",
-              "Authorised people at the foundation, the bank holding the account that receives donations and, technically, the website's hosting providers (website, database, file storage).",
+              "Les personnes habilitées de l'entreprise, la banque qui tient le compte de réception des dons et, techniquement, les hébergeurs du site (site, base de données, stockage des fichiers).",
+              "Authorised people at the business, the bank holding the account that receives donations and, technically, the website's hosting providers (website, database, file storage).",
             )}
           </p>
           <h2>{t("Durée de conservation", "Retention period")}</h2>
-          <p><ValueOr value={null} label={t("Durées de conservation à définir par la fondation", "Retention periods to be set by the foundation")} /></p>
+          <p><ValueOr value={null} label={t("Durées de conservation à définir", "Retention periods to be defined")} /></p>
           <h2>{t("Cookies et mesure d'audience", "Cookies and audience measurement")}</h2>
           <p>
             {t(
@@ -73,8 +73,8 @@ export default async function PrivacyPage() {
           <h2>{t("Vos droits", "Your rights")}</h2>
           <p>
             {t(
-              "Vous pouvez demander l'accès, la rectification ou la suppression de vos données, ou vous opposer à leur traitement, en écrivant à la fondation.",
-              "You can ask to access, correct or delete your data, or object to its processing, by writing to the foundation.",
+              "Vous pouvez demander l'accès, la rectification ou la suppression de vos données, ou vous opposer à leur traitement, en nous écrivant.",
+              "You can ask to access, correct or delete your data, or object to its processing, by writing to us.",
             )}
           </p>
         </div>

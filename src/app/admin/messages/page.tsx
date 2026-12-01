@@ -12,7 +12,7 @@ export default async function MessagesPage() {
   return (
     <div className="stack">
       <h1>Messages reçus</h1>
-      <p className="muted">Formulaires de contact, bénévolat et partenariat (200 derniers). Données personnelles : à ne pas copier hors de cet espace sans nécessité.</p>
+      <p className="muted">Formulaires de contact, commandes, partenariats et bénévolat (200 derniers). Données personnelles : à ne pas copier hors de cet espace sans nécessité.</p>
       {rows.length === 0 ? <p>Aucun message.</p> : rows.map((m) => (
         <article key={m.id} className="card">
           <p className="meta"><time dateTime={m.receivedAt}>{fmt.format(new Date(m.receivedAt))}</time> · {contactTypes[m.type] ?? m.type}</p>

@@ -21,8 +21,8 @@ export default async function NotFound() {
             <p>{t("Le lien est peut-être erroné, ou la page a été déplacée. Voici quelques pistes :", "The link may be wrong, or the page may have moved. Here are a few suggestions:")}</p>
             <ul style={{ listStyle: "none", padding: 0 }} className="stack">
               <li><Link href="/">{t("Revenir à l'accueil", "Back to the home page")}</Link></li>
-              <li><Link href="/programmes">{t("Découvrir nos programmes", "Discover our programmes")}</Link></li>
-              <li><Link href="/activites">{t("Voir nos activités et campagnes", "See our activities and campaigns")}</Link></li>
+              <li><Link href="/nos-activites">{t("Découvrir nos activités", "Discover what we do")}</Link></li>
+              <li><Link href="/horizon-solidaire">{t("Horizon Solidaire, nos actions sociales", "Horizon Solidaire, our social actions")}</Link></li>
               <li><Link href="/contact">{t("Nous contacter", "Contact us")}</Link></li>
             </ul>
           </div>

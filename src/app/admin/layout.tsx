@@ -27,6 +27,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <nav aria-label="Administration" className="admin-nav">
               <Link href="/admin">Fiches</Link>
               {can(user.role, "dons.voir") ? <Link href="/admin/dons">Dons reçus</Link> : null}
+              {can(user.role, "dons.voir") ? <Link href="/admin/promesses">Intentions de don</Link> : null}
+              {can(user.role, "partenaires.gerer") ? <Link href="/admin/partenaires">Partenaires</Link> : null}
+              {can(user.role, "dons.voir") ? <Link href="/admin/statistiques">Statistiques</Link> : null}
               {can(user.role, "comptes.gerer") ? <Link href="/admin/comptes">Comptes</Link> : null}
               {can(user.role, "historique.voir") ? <Link href="/admin/historique">Historique</Link> : null}
               {can(user.role, "messages.voir") ? <Link href="/admin/messages">Messages</Link> : null}

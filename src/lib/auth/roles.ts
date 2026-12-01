@@ -21,7 +21,8 @@ export type Permission =
   | "messages.voir"
   | "dons.voir"
   | "dons.enregistrer"
-  | "dons.verifier";
+  | "dons.verifier"
+  | "partenaires.gerer";
 
 const rights: Record<Role, Permission[]> = {
   editeur: ["fiche.creer", "fiche.modifier_non_publiee", "dons.voir", "dons.enregistrer"],
@@ -39,6 +40,7 @@ const rights: Record<Role, Permission[]> = {
     "dons.voir",
     "dons.enregistrer",
     "dons.verifier",
+    "partenaires.gerer",
   ],
 };
 

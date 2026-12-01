@@ -2,7 +2,7 @@ import { i18n } from "@/i18n/server";
 
 /**
  * Image avec mention obligatoire « Image d'illustration » et crédit photo
- * lorsqu'il ne s'agit pas d'une photo authentique de la fondation.
+ * lorsqu'il ne s'agit pas d'une photo authentique de l'exploitation.
  */
 export async function Picture({
   image,
@@ -27,7 +27,7 @@ export async function Picture({
       {caption && ill && image.author ? (
         <figcaption className="picture-credit">
           {t("Photo :", "Photo:")} {image.page ? <a href={image.page} target="_blank" rel="noopener noreferrer">{image.author}{image.source ? ` / ${image.source}` : ""}<span className="visually-hidden"> {t("(nouvel onglet)", "(new tab)")}</span></a> : image.author}.{" "}
-          {t("Ne représente pas une action de la fondation.", "Does not show an action of the foundation.")}
+          {t("Ne représente pas l'exploitation.", "Does not show the farm.")}
         </figcaption>
       ) : null}
     </figure>

@@ -1,7 +1,7 @@
 import { Icon } from "./Icon";
 
-/** Mention visible pour toute information que la fondation doit encore fournir. */
-export function ToComplete({ label = "À compléter par la fondation", block = false }: { label?: string; block?: boolean }) {
+/** Mention visible pour toute information que l'exploitant doit encore fournir. */
+export function ToComplete({ label = "À compléter", block = false }: { label?: string; block?: boolean }) {
   return (
     <span className={`to-complete${block ? " to-complete-block" : ""}`}>
       <Icon name="info" />
@@ -35,7 +35,7 @@ export function Notice({ tone = "info", title, children }: { tone?: "info" | "wa
   );
 }
 
-export function MediaSlot({ label = "Photo à fournir par la fondation", kind = "image", ratio }: { label?: string; kind?: "image" | "video"; ratio?: string }) {
+export function MediaSlot({ label = "Photo à fournir", kind = "image", ratio }: { label?: string; kind?: "image" | "video"; ratio?: string }) {
   return (
     <div className="media-slot" role="img" aria-label={label} style={ratio ? { aspectRatio: ratio } : undefined}>
       <div>

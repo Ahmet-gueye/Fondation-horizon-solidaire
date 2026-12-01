@@ -1,4 +1,29 @@
-# Site web de la Fondation Horizon Solidaire
+# Site web de 1782 Agro Business
+
+> **Refonte de décembre 2026** : ce site était celui de la Fondation Horizon Solidaire. Il présente désormais
+> **1782 AGRO BUSINESS**, entreprise individuelle agricole (cultures, maraîchage, élevage et vente de bétail),
+> devise « Entreprendre, investir et agir pour le développement », et son programme d'actions sociales
+> **Horizon Solidaire** (initiative de l'entreprise, **pas une fondation enregistrée**).
+>
+> Pages : `/` accueil, `/qui-sommes-nous` à propos, `/nos-activites` (+ projets et opportunités),
+> `/horizon-solidaire` (8 domaines dans `src/content/programmes.ts`, campagnes), `/faire-un-don`, `/activites`
+> (réalisations), `/partenaires`, `/transparence`, `/contact`. Anciennes adresses redirigées dans `next.config.ts`.
+>
+> **Dons** : le formulaire `/faire-un-don` enregistre une **intention de don** (montant, campagne, moyen, nom,
+> e-mail, téléphone) et affiche la référence et les coordonnées de versement. **Aucun paiement n'est effectué ni
+> simulé.** Virement Coris Bank actif ; Wave et Orange Money s'affichent « Bientôt disponible » tant que
+> `mobileMoney.*.number` est vide dans `src/config/donations.ts` (aucune API de paiement branchée : à faire
+> seulement avec des identifiants marchands). Les intentions se traitent dans `/admin/promesses` et les dons
+> réellement reçus s'inscrivent au registre `/admin/dons`, à part des ventes, sans reçu fiscal.
+>
+> **Administration** ajoutée : intentions de don, partenaires (affichés seulement avec accord écrit),
+> statistiques, rapport financier imprimable en PDF (`/admin/dons/rapport`) et export CSV pour Excel.
+>
+> **Stack conservée** (Next.js + PostgreSQL Neon + Vercel Blob + CSS simple) plutôt que Tailwind et Supabase :
+> un changement demanderait de migrer les données, les comptes et les fichiers.
+>
+> Le reste de ce document peut encore parler de « la fondation » : lisez « l'entreprise ».
+
 
 Site francophone de la Fondation Horizon Solidaire (Sénégal) : présentation de la fondation, programmes,
 activités et campagnes, transparence, actualités, galerie, bénévolat, partenariats, et un **espace
@@ -315,8 +340,9 @@ consultable dans l'historique git (commit `fd5ca73`) si la fondation souhaite y 
 ## Logo et images
 
 - **Logo officiel** : fourni par la fondation, recadré (sans bandes noires, sans retouche ni déformation) dans
-  `public/images/logo/` : `logo-embleme.png` (en-tête, pied de page, icône du site) et `logo-fondation-complet.png` (visuel officiel, aussi utilisé en bannière d'accueil)
-  (page « Qui sommes-nous ? », image de partage). L'icône d'onglet est `src/app/icon.png` / `apple-icon.png`.
+  `public/images/logo/` : `logo-1782-agro-business.png` (visuel officiel : bannière d'accueil, À propos,
+  image de partage), `embleme-1782.png` (en-tête, pied de page) et `embleme-horizon-solidaire.png` (page Horizon Solidaire),
+  recadrés depuis le logo officiel sans retouche. L'icône d'onglet est `src/app/icon.png` / `apple-icon.png`.
 - **Images d'illustration** : photos libres de droits sous [licence Unsplash](https://unsplash.com/license) ou
   [licence Pexels](https://www.pexels.com/license/) (usage gratuit, sans autorisation préalable), **hébergées sur le
   site** dans `public/images/illustrations/` (aucune requête vers un service tiers). Elles sont déclarées dans

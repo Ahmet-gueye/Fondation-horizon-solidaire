@@ -126,7 +126,7 @@ export function Header({ locale }: { locale: Locale }) {
           <LanguageSwitcher locale={locale} t={t} />
           <Link href="/faire-un-don" className="btn btn-sun btn-sm header-donate">
             <Icon name="heart" />
-            {t("Nous soutenir", "Support us")}
+            {t("Faire un don", "Donate")}
           </Link>
           <button
             ref={toggleRef}
@@ -154,14 +154,18 @@ export function Header({ locale }: { locale: Locale }) {
             ))}
             <li>
               <Link href="/engagez-vous" aria-current={isActive(pathname, "/engagez-vous") ? "page" : undefined}>
-                {t("Bénévolat et partenariats", "Volunteering and partnerships")}
+                {t("Partenariats et bénévolat", "Partnerships and volunteering")}
               </Link>
             </li>
           </ul>
         </nav>
         <Link href="/faire-un-don" className="btn btn-sun btn-block">
           <Icon name="heart" />
-          {t("Nous soutenir", "Support us")}
+          {t("Faire un don", "Donate")}
+        </Link>
+        <Link href="/contact?type=commande" className="btn btn-outline btn-block mt-2">
+          <Icon name="mail" />
+          {t("Commander ou demander un prix", "Order or ask for a price")}
         </Link>
       </div>
     </header>

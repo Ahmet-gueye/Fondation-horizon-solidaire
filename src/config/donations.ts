@@ -1,10 +1,13 @@
 /**
- * Dons par virement bancaire.
+ * Dons pour les actions solidaires, par virement bancaire.
  *
  * Le site n'encaisse rien et ne propose aucun paiement en ligne : il affiche le compte bancaire
- * de la fondation. Renseignez ici UNIQUEMENT les coordonnées officielles, recopiées depuis le
- * RIB fourni par la banque. Tant que `iban` ET `rib` sont vides (null), la page « Nous soutenir »
- * invite à contacter la fondation et n'affiche aucun numéro de compte.
+ * de 1782 Agro Business. Renseignez ici UNIQUEMENT les coordonnées officielles, recopiées depuis le
+ * RIB fourni par la banque. Tant que `iban` ET `rib` sont vides (null), la page « Actions solidaires »
+ * invite à prendre contact et n'affiche aucun numéro de compte.
+ *
+ * Les dons arrivent sur le même compte que les ventes : ils sont donc enregistrés un par un dans le
+ * registre « Dons reçus » de l'administration et affectés uniquement aux actions solidaires.
  *
  * Attention : ces informations sont publiques. Ne mettez jamais de code secret, de mot de passe
  * de banque en ligne ou de numéro de carte.
@@ -18,16 +21,10 @@ export const bankAccount = {
   branch: "Dakar" as string | null,
   /** RIB complet au format de la banque (code banque, guichet, numéro de compte, clé). */
   rib: "SN213 01023 009924524101 88" as string | null,
-  /** IBAN (pour les virements depuis l'étranger), confirmé par la fondation le 2026-11-30. */
+  /** IBAN (pour les virements depuis l'étranger), confirmé par l'exploitant le 2026-11-30. */
   iban: "SN08 SN21 3010 2300 9924 5241 0188" as string | null,
   /** Code BIC / SWIFT (pour les virements depuis l'étranger). */
   bic: "CORISNDA" as string | null,
-  /**
-   * true : le compte n'est pas au nom de la fondation (fondation en cours de création) mais à celui de
-   * l'entreprise de son fondateur. La page « Nous soutenir » le dit clairement. Passer à false et changer
-   * les coordonnées dès qu'un compte au nom de la fondation est ouvert.
-   */
-  foundersAccount: true,
   /** Devise du compte. */
   currency: "XOF (FCFA)",
 };
@@ -36,3 +33,18 @@ export const bankAccount = {
 export function bankAccountReady() {
   return Boolean(bankAccount.holder && bankAccount.bank && (bankAccount.rib || bankAccount.iban));
 }
+
+/**
+ * Paiement mobile (Wave, Orange Money). AUCUNE intégration d'API n'est faite et aucun paiement n'est simulé.
+ * Tant que `number` vaut null, le moyen apparaît « bientôt disponible » et ne peut pas être choisi.
+ * Renseignez seulement un numéro (ou compte marchand) au nom de 1782 Agro Business, confirmé par l'exploitant :
+ * le site affichera alors ce numéro et le motif à indiquer, le donateur fait l'envoi depuis son application.
+ * L'intégration automatique (API Wave Business, Orange Money Web Payment) se fera après obtention des identifiants.
+ */
+export const mobileMoney = {
+  wave: { label: "Wave", number: null as string | null, accountName: "1782 Agro Business" },
+  orange_money: { label: "Orange Money", number: null as string | null, accountName: "1782 Agro Business" },
+};
+
+/** Montants proposés sur la page « Faire un don » (FCFA). */
+export const suggestedAmounts = [1000, 2500, 5000, 10000, 25000];

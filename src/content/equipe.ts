@@ -1,7 +1,7 @@
 /**
  * Responsables et membres de l'équipe : uniquement avec nom, rôle et accord de publication.
  * Photo facultative (dans `public/images/equipe/`).
- * Tant que la liste est vide, la section affiche « À compléter par la fondation ».
+ * Tant que la liste est vide, la section est masquée.
  */
 export type TeamMember = {
   name: string;

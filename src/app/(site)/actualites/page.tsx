@@ -11,8 +11,8 @@ export async function generateMetadata() {
   return pageMetadata({
     title: t("Actualités", "News"),
     description: t(
-      "Les nouvelles de la Fondation Horizon Solidaire : vie de la fondation, projets, appels et rapports.",
-      "News from Fondation Horizon Solidaire: life of the foundation, projects, calls for support and reports.",
+      "Les nouvelles de 1782 Agro Business : vie de l'exploitation, actions solidaires et annonces.",
+      "News from 1782 Agro Business: life on the farm, solidarity actions and announcements.",
     ),
     path: "/actualites",
     locale,
@@ -27,7 +27,7 @@ export default async function NewsPage() {
       <PageHero
         title={t("Actualités", "News")}
         eyebrow={t("Nouvelles", "Updates")}
-        lead={t("Suivez la vie de la fondation, l'avancement des projets et nos appels à mobilisation.", "Follow the life of the foundation, the progress of projects and our calls for support.")}
+        lead={t("Suivez la vie de l'exploitation et de nos actions solidaires.", "Follow life on the farm and our solidarity actions.")}
         crumbs={[{ label: t("Actualités", "News") }]}
       />
       <section className="section">

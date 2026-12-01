@@ -4,21 +4,20 @@ import { Icon } from "@/components/Icon";
 import { Picture } from "@/components/Picture";
 import { FicheCard, ProgrammeVisual, scheduleLabel } from "@/components/fiches";
 import { PageHero } from "@/components/ui";
-import { getProgramme } from "@/content/programmes";
+import { domainHref, getProgramme } from "@/content/programmes";
 import { listPublicFiches } from "@/lib/fiches/repo";
 import { publishedBudget, startDay, timing, type Fiche } from "@/lib/fiches/model";
 import { formatFCFA } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 import { i18n } from "@/i18n/server";
 
-export const dynamic = "force-dynamic";
+type Kind = "metier" | "solidaire";
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export async function domainMetadata(slug: string, kind: Kind) {
   const { locale } = await i18n();
   const p = getProgramme(slug, locale);
-  if (!p) return {};
-  return pageMetadata({ title: p.title, description: p.summary, path: `/programmes/${p.slug}`, locale });
+  if (!p || p.kind !== kind) return {};
+  return pageMetadata({ title: p.title, description: p.summary, path: domainHref(p), locale });
 }
 
 /**
@@ -36,11 +35,16 @@ function overview(fiches: Fiche[]) {
   return { active: active.length, regions, next, planned };
 }
 
-export default async function ProgrammePage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+/** Page d'un domaine : activité de l'entreprise ou domaine d'intervention d'Horizon Solidaire. */
+export async function DomainPage({ slug, kind }: { slug: string; kind: Kind }) {
   const { locale, t } = await i18n();
   const p = getProgramme(slug, locale);
-  if (!p) notFound();
+  if (!p || p.kind !== kind) notFound();
+  const social = kind === "solidaire";
+  const parent = social ? { href: "/horizon-solidaire", label: "Horizon Solidaire" } : { href: "/nos-activites", label: t("Nos activités", "What we do") };
+  const primary = social
+    ? { href: `/faire-un-don?domaine=${p.slug}`, icon: "heart", label: t("Soutenir ce domaine", "Support this area") }
+    : { href: `/contact?type=commande&sujet=${encodeURIComponent(p.title)}`, icon: "mail", label: t("Demander les disponibilités", "Ask what is available") };
   const fiches = (await listPublicFiches()).filter((f) => f.domain === p.slug);
   const o = overview(fiches);
   const zones = p.zones.length ? p.zones : o.regions;
@@ -48,16 +52,16 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
 
   return (
     <>
-      <PageHero title={p.title} eyebrow={t("Programme", "Programme")} lead={p.summary} crumbs={[{ href: "/programmes", label: t("Nos programmes", "Our programmes") }, { label: p.shortTitle }]}>
+      <PageHero title={p.title} eyebrow={parent.label} lead={p.summary} crumbs={[parent, { label: p.shortTitle }]}>
         <div className="hero-actions">
-          <Link href="/faire-un-don" className="btn btn-sun"><Icon name="heart" />{t("Soutenir ce programme", "Support this programme")}</Link>
+          <Link href={primary.href} className="btn btn-sun"><Icon name={primary.icon} />{primary.label}</Link>
         </div>
       </PageHero>
 
       <section className="section">
         <div className="container split" style={{ alignItems: "start" }}>
           <div className="prose">
-            <h2>{t("Objectif", "Goal")}</h2>
+            <h2>{social ? t("Notre objectif", "Our goal") : t("Ce que nous faisons", "What we do")}</h2>
             <p>{p.objective}</p>
             {p.audiences.length ? (
               <>
@@ -66,7 +70,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
               </>
             ) : null}
 
-            <h2>{t("Nos actions", "Our actions")}</h2>
+            <h2>{t("Réalisations", "Achievements")}</h2>
             {p.activities.length ? (
               <ul lang="fr">{p.activities.map((a) => <li key={a}>{a}</li>)}</ul>
             ) : fiches.length ? (
@@ -81,8 +85,8 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
             ) : (
               <p>
                 {t(
-                  "Chaque action de ce programme (atelier, distribution, campagne, événement…) est présentée sur ce site avec ses dates, son lieu, ses photos et, une fois validé, son budget. Vous la retrouverez ci-dessous dès sa publication.",
-                  "Each action in this programme (workshop, distribution, campaign, event…) is presented on this website with its dates, place, photos and, once validated, its budget. You will find it below as soon as it is published.",
+                  social ? "Les actions et campagnes de ce domaine seront présentées ici avec leurs dates, leur lieu, leurs photos et, une fois validés, leurs objectifs de collecte et leurs résultats." : "Les travaux, récoltes et événements de cette activité seront présentés ici avec leurs dates, leur lieu et leurs photos, dès leur publication.",
+                  social ? "The actions and campaigns in this area will be shown here with their dates, place, photos and, once validated, their fundraising goals and results." : "The work, harvests and events of this activity will be shown here with their dates, place and photos, as soon as they are published.",
                 )}
               </p>
             )}
@@ -113,11 +117,11 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
             <div className="summary">
               <div className="row-wrap" style={{ gap: 12, marginBottom: 14, flexWrap: "nowrap" }}>
                 <div className={`icon-tile accent-${p.accent}`}><Icon name={p.icon} /></div>
-                <h2 style={{ fontSize: "1.2rem", margin: 0 }}>{fiches.length ? t("Le programme en bref", "Programme at a glance") : t("Agir avec nous", "Get involved")}</h2>
+                <h2 style={{ fontSize: "1.2rem", margin: 0 }}>{fiches.length ? t("En bref", "At a glance") : social ? t("Agir avec nous", "Get involved") : t("Acheter ou s'informer", "Buy or ask")}</h2>
               </div>
               {fiches.length ? (
                 <dl>
-                  <div><dt>{t("Actions publiées", "Published actions")}</dt><dd>{fiches.length}</dd></div>
+                  <div><dt>{t("Fiches publiées", "Published pages")}</dt><dd>{fiches.length}</dd></div>
                   {o.active ? <div><dt>{t("En cours ou à venir", "In progress or upcoming")}</dt><dd>{o.active}</dd></div> : null}
                   {zones.length ? <div><dt>{zones.length > 1 ? t("Régions", "Regions") : t("Région", "Region")}</dt><dd>{zones.join(", ")}</dd></div> : null}
                   {o.next ? <div><dt>{t("Prochaine date", "Next date")}</dt><dd>{scheduleLabel(o.next.schedule, locale)}</dd></div> : null}
@@ -127,14 +131,18 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
               ) : (
                 <p className="small">
                   {t(
-                    "Vous souhaitez proposer une action, rejoindre l'équipe ou soutenir ce programme ? Écrivez-nous ou appelez-nous.",
-                    "Would you like to suggest an action, join the team or support this programme? Write to us or call us.",
+                    social ? "Vous souhaitez soutenir ce domaine, signaler un besoin ou proposer un partenariat ? Écrivez-nous ou appelez-nous." : "Vous souhaitez connaître les disponibilités, passer commande ou proposer un partenariat ? Écrivez-nous ou appelez-nous.",
+                    social ? "Would you like to support this area, report a need or suggest a partnership? Write to us or call us." : "Would you like to know what is available, place an order or suggest a partnership? Write to us or call us.",
                   )}
                 </p>
               )}
               <div className="stack" style={{ gap: 8 }}>
-                <Link href={`/contact?type=general&sujet=${encodeURIComponent(`Programme ${p.shortTitle}`)}`} className="btn btn-outline btn-block"><Icon name="mail" />{t("Nous contacter", "Contact us")}</Link>
-                <Link href={`/contact?type=benevolat&sujet=${encodeURIComponent(`Programme ${p.shortTitle}`)}`} className="btn btn-outline btn-block"><Icon name="handshake" />{t("Devenir bénévole", "Become a volunteer")}</Link>
+                {social ? (
+                  <Link href={`/faire-un-don?domaine=${p.slug}`} className="btn btn-outline btn-block"><Icon name="heart" />{t("Faire un don", "Donate")}</Link>
+                ) : (
+                  <Link href={`/contact?type=commande&sujet=${encodeURIComponent(p.title)}`} className="btn btn-outline btn-block"><Icon name="mail" />{t("Commande ou demande de prix", "Order or price request")}</Link>
+                )}
+                <Link href={`/contact?type=partenariat&sujet=${encodeURIComponent(p.title)}`} className="btn btn-outline btn-block"><Icon name="handshake" />{t("Proposer un partenariat", "Suggest a partnership")}</Link>
               </div>
             </div>
           </aside>
@@ -144,13 +152,12 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
       {fiches.length > 0 ? (
         <section className="section section-warm" aria-labelledby="projets-programme">
           <div className="container">
-            <h2 id="projets-programme">{t("Activités et campagnes de ce programme", "Activities and campaigns in this programme")}</h2>
+            <h2 id="projets-programme">{social ? t("Actions et campagnes", "Actions and campaigns") : t("Réalisations de cette activité", "Achievements in this activity")}</h2>
             <div className="grid grid-3 mt-3">
               {fiches.map((f) => <FicheCard key={f.id} fiche={f} />)}
             </div>
             <p className="mt-4 row-wrap">
-              <Link href={`/activites?domaine=${p.slug}`} className="btn btn-outline">{t("Voir toutes les activités", "See all activities")}</Link>
-              <Link href="/faire-un-don" className="btn"><Icon name="heart" />{t("Soutenir ce programme", "Support this programme")}</Link>
+              <Link href={`/activites?domaine=${p.slug}`} className="btn btn-outline">{t("Tout voir", "See all")}</Link>
             </p>
           </div>
         </section>

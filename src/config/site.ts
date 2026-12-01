@@ -1,12 +1,15 @@
 /**
- * Configuration générale de la Fondation Horizon Solidaire.
+ * Configuration générale du site de 1782 Agro Business (entreprise individuelle agricole, Sénégal).
+ * Le dépôt s'appelle encore « Fondation Horizon Solidaire » : c'était le premier projet de site.
  *
  * RÈGLE D'OR : ne renseignez ici que des informations vérifiées.
- * Toute valeur laissée à `null` (ou tableau vide) est automatiquement
- * masquée ou remplacée par la mention « À compléter par la fondation ».
+ * Toute valeur laissée à `null` (ou tableau vide) est masquée.
  */
 
 export type SocialLink = { label: string; url: string };
+
+/** Réseaux sociaux affichés sur le site. `url: null` = non affiché (ne jamais inventer d'adresse). */
+export type SocialNetwork = "facebook" | "instagram" | "tiktok" | "whatsapp";
 
 export type ImpactIndicator = {
   /** Libellé affiché, ex. « Élèves accompagnés » */
@@ -30,43 +33,56 @@ function publicUrl() {
 }
 
 export const site = {
-  name: "Fondation Horizon Solidaire",
-  shortName: "Horizon Solidaire",
-  motto: "Ensemble, construisons un avenir durable",
+  /** Nom officiel à afficher. */
+  name: "1782 Agro Business",
+  officialName: "1782 AGRO BUSINESS",
+  shortName: "1782 Agro Business",
+  /** Slogan officiel (figure sur le logo). */
+  motto: "Entreprendre, investir et agir pour le développement",
   country: "Sénégal",
   description:
-    "La Fondation Horizon Solidaire agit au Sénégal pour l'éducation, la santé, l'aide humanitaire, la solidarité et le développement durable des communautés.",
+    "1782 Agro Business est une entreprise individuelle sénégalaise engagée dans le développement économique et social : activités agricoles et programme d'actions sociales Horizon Solidaire.",
   /** Versions anglaises de la devise et de la présentation. */
   en: {
-    motto: "Together, let's build a sustainable future",
+    motto: "Building businesses, investing and acting for development",
     country: "Senegal",
     description:
-      "Fondation Horizon Solidaire works in Senegal for education, health, humanitarian aid, solidarity and the sustainable development of communities.",
+      "1782 Agro Business is a Senegalese sole proprietorship committed to economic and social development: farming activities and the Horizon Solidaire social action programme.",
   },
 
-  /** Nom de domaine officiel de la fondation (à relier au projet dans Vercel, voir README « Nom de domaine »). */
+  /**
+   * Programme d'actions sociales porté par l'entreprise. ATTENTION : Horizon Solidaire n'est PAS une fondation
+   * enregistrée ; c'est une initiative de 1782 Agro Business. Ne jamais la présenter comme une fondation.
+   */
+  programme: {
+    name: "Horizon Solidaire",
+    tagline: "Agir ensemble pour un Sénégal plus solidaire",
+    taglineEn: "Acting together for a more caring Senegal",
+    emblem: { src: "/images/logo/embleme-horizon-solidaire.png", width: 256, height: 256 },
+  },
+
+  /** Nom de domaine du site (relié au projet dans Vercel, voir README « Nom de domaine »). Ancien nom conservé pour l'instant. */
   domain: "fondationhorizonsolidaire.com",
 
   /**
    * URL publique du site (SEO, sitemap, liens de partage). Ordre de priorité :
    * NEXT_PUBLIC_SITE_URL, puis le domaine de production déclaré dans Vercel (qui devient
-   * automatiquement fondationhorizonsolidaire.com une fois le domaine relié), puis localhost.
+   * automatiquement le domaine relié), puis localhost.
    */
   url: publicUrl(),
 
   /**
-   * Logo officiel fourni par la fondation (fichiers dans `public/images/logo/`).
-   * - `emblem` : l'emblème (mains, soleil, personnes) recadré tel quel depuis le
-   *   visuel officiel, utilisé dans l'en-tête, le pied de page et l'icône du site ;
-   * - `full` : le visuel officiel complet, recadré sans les bandes noires.
-   * Indiquez toujours les dimensions RÉELLES des fichiers pour préserver les proportions.
+   * Logo officiel fourni par l'entreprise le 2026-12-01 (fichiers dans `public/images/logo/`) :
+   * - `full` : le visuel complet (1782 Agro Business + Horizon Solidaire), tel que fourni ;
+   * - `src` : l'emblème (carte du Sénégal, soleil, champs) recadré tel quel depuis ce visuel, pour l'en-tête.
+   * Ne pas redessiner le logo. Indiquez toujours les dimensions RÉELLES des fichiers.
    */
   logo: {
-    src: "/images/logo/logo-embleme.png" as string | null,
-    width: 294,
-    height: 294,
-    alt: "Logo de la Fondation Horizon Solidaire",
-    full: { src: "/images/logo/logo-fondation-complet.png", width: 695, height: 703 },
+    src: "/images/logo/embleme-1782.png" as string | null,
+    width: 256,
+    height: 256,
+    alt: "Logo de 1782 Agro Business",
+    full: { src: "/images/logo/logo-1782-agro-business.png", width: 1536, height: 1024 },
   },
 
   /**
@@ -81,44 +97,48 @@ export const site = {
     emails: ["seydigaye9@gmail.com", "gayetapha1@gmail.com"] as string[],
     phone: "+221 77 755 39 99" as string | null,
     whatsapp: null as string | null,
+    /** Adresse professionnelle (lieu d'exploitation) seulement, jamais l'adresse personnelle de l'exploitant. */
     address: null as string | null,
     openingHours: null as string | null,
   },
 
-  /** Réseaux sociaux officiels. Laisser vide tant que les comptes ne sont pas confirmés. */
-  socials: [] as SocialLink[],
-  // Exemple de format : { label: "Facebook", url: "https://facebook.com/votre-page" }
+  /**
+   * Réseaux sociaux officiels. Renseignez l'adresse exacte de chaque compte (laisser null tant qu'il n'est pas confirmé).
+   * WhatsApp : lien du type https://wa.me/221XXXXXXXXX (numéro sans espace ni +).
+   */
+  socials: [
+    { network: "facebook", label: "Facebook", url: null },
+    { network: "instagram", label: "Instagram", url: null },
+    { network: "tiktok", label: "TikTok", url: null },
+    { network: "whatsapp", label: "WhatsApp", url: null },
+  ] as { network: SocialNetwork; label: string; url: string | null }[],
 
-  /** Statut juridique : à remplir UNIQUEMENT à partir de documents officiels. */
+  /**
+   * Statut juridique : à remplir UNIQUEMENT à partir de documents officiels.
+   * Ne JAMAIS publier ici le NINEA, le RCCM ni l'adresse personnelle de l'exploitant (décision de l'exploitant) :
+   * ces champs restent à null et ne sont pas affichés.
+   */
   legal: {
-    /**
-     * true tant que la fondation n'est pas légalement constituée : le site l'indique (« fondation en cours
-     * de création ») et n'affiche aucun numéro. Passer à false seulement avec les documents officiels.
-     */
-    inCreation: true,
-    legalForm: null as string | null, // ex. forme juridique exacte
-    registrationNumber: null as string | null, // n° d'enregistrement / récépissé
-    registrationAuthority: null as string | null,
-    ninea: null as string | null,
+    legalForm: "Entreprise individuelle" as string | null,
     foundedOn: null as string | null, // date de création (AAAA-MM-JJ)
+    /** Ville ou région seulement (ex. « Thiès »), jamais l'adresse personnelle de l'exploitant. */
     headquarters: null as string | null,
     publicationDirector: null as string | null,
-    host: null as string | null, // hébergeur du site (nom, adresse)
+    host: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (vercel.com)" as string | null, // hébergeur du site
   },
 
-  /** Zones d'intervention confirmées (régions/communes). Vide = « À compléter ». */
+  /** Zones d'activité confirmées (régions/communes). Vide = non affiché. */
   interventionZones: [] as string[],
 
   /**
    * Indicateurs d'impact. Mettez `value` à un nombre vérifié pour l'afficher.
    * Si `showImpactWhenEmpty` vaut false, la section est masquée tant qu'aucun chiffre n'est renseigné.
    */
-  showImpactWhenEmpty: true,
+  showImpactWhenEmpty: false,
   impact: [
-    { label: "Personnes accompagnées", labelEn: "People supported", value: null },
-    { label: "Projets menés", labelEn: "Projects carried out", value: null },
-    { label: "Communes ou quartiers touchés", labelEn: "Towns or neighbourhoods reached", value: null },
-    { label: "Bénévoles mobilisés", labelEn: "Volunteers involved", value: null },
+    { label: "Hectares cultivés", labelEn: "Hectares farmed", value: null },
+    { label: "Têtes de bétail", labelEn: "Head of livestock", value: null },
+    { label: "Actions solidaires menées", labelEn: "Solidarity actions carried out", value: null },
   ] as ImpactIndicator[],
 
   /**
@@ -126,16 +146,15 @@ export const site = {
    * marqués « Exemple à remplacer ». Passez à `false` avant la mise en production
    * ou dès que vos vrais contenus sont saisis.
    */
-  showExamples: true,
+  showExamples: false,
 } as const;
 
 export const navigation = [
   { href: "/", label: "Accueil", en: "Home" },
-  { href: "/qui-sommes-nous", label: "Qui sommes-nous ?", en: "About us" },
-  { href: "/programmes", label: "Nos programmes", en: "Programmes" },
-  { href: "/activites", label: "Activités", en: "Activities" },
-  { href: "/transparence", label: "Transparence", en: "Transparency" },
-  { href: "/actualites", label: "Actualités", en: "News" },
-  { href: "/galerie", label: "Galerie", en: "Gallery" },
+  { href: "/qui-sommes-nous", label: "À propos", en: "About" },
+  { href: "/nos-activites", label: "Nos activités", en: "What we do" },
+  { href: "/horizon-solidaire", label: "Horizon Solidaire", en: "Horizon Solidaire" },
+  { href: "/activites", label: "Réalisations", en: "Achievements" },
+  { href: "/partenaires", label: "Partenaires", en: "Partners" },
   { href: "/contact", label: "Contact", en: "Contact" },
 ] as const;
