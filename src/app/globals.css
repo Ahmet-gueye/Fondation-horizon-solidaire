@@ -1,6 +1,6 @@
 /* ==========================================================================
    1782 Agro Business — feuille de style globale
-   Palette inspirée du logo : vert profond, jaune soleil, accents mesurés.
+   Palette du logo officiel : vert foncé, blanc et doré.
    ========================================================================== */
 
 :root {
@@ -12,9 +12,11 @@
   --green-100: #e3f1e8;
   --green-50: #f1f8f3;
 
-  --sun-500: #f4b400;
-  --sun-400: #f8c63a;
-  --sun-100: #fff3cf;
+  /* Doré (nommé « sun » pour l'historique du code). */
+  --sun-500: #d4a62a;
+  --sun-400: #e3bc50;
+  --sun-100: #f8efd5;
+  --gold-600: #a97f12;
 
   --blue-600: #1d63a8;
   --blue-100: #e3eefa;
@@ -685,3 +687,28 @@ fieldset[disabled] { opacity: .75; }
 }
 .card.don-filters { flex-direction: row; flex-wrap: wrap; gap: 12px 16px; align-items: end; padding: 16px 18px; }
 .don-filters .field { min-width: 170px; }
+
+/* Emblème Horizon Solidaire (recadré du logo officiel) */
+.emblem-round { border-radius: 50%; box-shadow: var(--shadow-lg); width: min(220px, 60vw); height: auto; margin-inline: auto; }
+.social-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.social-list a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); text-decoration: none; font-weight: 600; }
+.social-list a:hover { border-color: var(--green-600); }
+.partner-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.partner-list li { border-top: 1px solid var(--line); padding-top: 10px; }
+
+/* Bannière d'accueil sombre, aux couleurs du logo (vert foncé et doré) */
+.hero-dark { background: radial-gradient(120% 90% at 85% 20%, #11683a 0%, var(--green-950) 55%, #05200f 100%); color: #fff; }
+.hero-dark h1 { color: #fff; }
+.hero-dark .lead { color: #d8e8dd; }
+.hero-dark .hero-motto { color: var(--sun-400); letter-spacing: .12em; text-transform: uppercase; font-size: .9rem; }
+.hero-dark .hero-motto::before { background: var(--sun-500); box-shadow: 0 0 0 4px rgba(212, 166, 42, .25); }
+.hero-logo { margin: 0; }
+.hero-logo img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 30px 60px -25px rgba(0, 0, 0, .6), 0 0 0 1px rgba(212, 166, 42, .35); }
+
+/* Tuiles des domaines d'Horizon Solidaire sur l'accueil */
+.section-green .hs-tile { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: var(--radius); background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); color: #fff; text-decoration: none; font-weight: 600; min-height: 110px; }
+.section-green .hs-tile:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+.hs-tile svg { color: var(--sun-400); width: 28px; height: 28px; }
+
+.partner-strip { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.partner-strip li { padding: 12px 20px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; }

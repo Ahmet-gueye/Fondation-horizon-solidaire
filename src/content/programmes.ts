@@ -2,7 +2,8 @@ import type { Locale } from "@/i18n";
 import { localizeImage, stock, type StockImage } from "./images";
 
 /**
- * Domaines d'activité de 1782 Agro Business, plus le domaine « Actions solidaires ».
+ * Domaines d'activité de 1782 Agro Business (`kind: "metier"`) et domaines d'intervention du programme
+ * social Horizon Solidaire (`kind: "solidaire"`).
  *
  * Ce sont aussi les « domaines » proposés dans l'administration pour classer les fiches
  * (activités, événements, projets, campagnes) : changer un `slug` détache les fiches existantes.
@@ -11,8 +12,9 @@ import { localizeImage, stock, type StockImage } from "./images";
  * n'est affiché tant que l'exploitant ne les a pas fournis. Les détails réels (zones, calendrier,
  * budget, résultats) se remplissent à partir des fiches publiées dans l'administration.
  *
- * `kind: "metier"` = activité commerciale (page « Nos activités ») ;
- * `kind: "solidaire"` = actions solidaires financées par des dons (page « Actions solidaires »).
+ * `kind: "metier"` = activité de l'entreprise (page « Nos activités ») ;
+ * `kind: "solidaire"` = domaine d'Horizon Solidaire, financé par des dons (page « Horizon Solidaire »).
+ * Les slugs `education` et `sante` reprennent ceux de l'ancien site : les fiches qui les utilisaient y sont rattachées.
  * `confirmed: false` = domaine masqué du site public.
  */
 
@@ -21,7 +23,8 @@ export type Programme = {
   kind: "metier" | "solidaire";
   title: string;
   shortTitle: string;
-  icon: "culture" | "elevage" | "maraichage" | "panier" | "solidarite";
+  /** Nom d'une icône de `src/components/Icon.tsx`. */
+  icon: string;
   accent: "green" | "sun" | "blue" | "red" | "teal";
   summary: string;
   objective: string;
@@ -98,15 +101,105 @@ export const programmes: Programme[] = [
     confirmed: true,
   },
   {
-    slug: "actions-solidaires",
+    slug: "aide-familles",
     kind: "solidaire",
-    title: "Actions solidaires",
-    shortTitle: "Solidarité",
+    title: "Aide aux familles démunies",
+    shortTitle: "Familles démunies",
+    icon: "users",
+    accent: "green",
+    summary: "Soutenir les familles qui manquent de l'essentiel, en lien avec les relais locaux.",
+    objective: "Apporter une aide concrète et digne aux ménages en difficulté, selon les besoins identifiés sur place.",
+    ...empty,
+    cover: null,
+    confirmed: true,
+  },
+  {
+    slug: "orphelins",
+    kind: "solidaire",
+    title: "Assistance aux orphelins",
+    shortTitle: "Orphelins",
+    icon: "heart",
+    accent: "red",
+    summary: "Accompagner les orphelins et les familles ou structures qui les accueillent.",
+    objective: "Contribuer aux besoins essentiels des orphelins, en lien avec les familles d'accueil et les structures qui s'en occupent.",
+    ...empty,
+    cover: null,
+    confirmed: true,
+  },
+  {
+    slug: "enfance",
+    kind: "solidaire",
+    title: "Soutien aux enfants",
+    shortTitle: "Enfants",
     icon: "solidarite",
+    accent: "sun",
+    summary: "Contribuer au bien-être des enfants : besoins de base, scolarité, loisirs.",
+    objective: "Aider les enfants à grandir dans de bonnes conditions, en respectant leur dignité et leur vie privée.",
+    ...empty,
+    cover: null,
+    confirmed: true,
+  },
+  {
+    slug: "denrees-alimentaires",
+    kind: "solidaire",
+    title: "Distribution de denrées alimentaires",
+    shortTitle: "Denrées alimentaires",
+    icon: "panier",
+    accent: "sun",
+    summary: "Distribuer des denrées alimentaires aux ménages qui en ont besoin, notamment en période difficile.",
+    objective: "Organiser des distributions de denrées, préparées et suivies avec les relais locaux.",
+    ...empty,
+    cover: stock.marche,
+    confirmed: true,
+  },
+  {
+    slug: "personnes-en-difficulte",
+    kind: "solidaire",
+    title: "Soutien aux personnes en difficulté",
+    shortTitle: "Personnes en difficulté",
+    icon: "handshake",
+    accent: "teal",
+    summary: "Épauler les personnes isolées, malades, âgées ou en situation de handicap.",
+    objective: "Apporter une aide adaptée aux personnes traversant une période difficile.",
+    ...empty,
+    cover: null,
+    confirmed: true,
+  },
+  {
+    slug: "education",
+    kind: "solidaire",
+    title: "Actions éducatives",
+    shortTitle: "Éducation",
+    icon: "education",
     accent: "blue",
-    summary: "Des actions d'entraide menées autour de l'exploitation, financées par des dons suivis à part des ventes.",
-    objective:
-      "Mettre une partie de l'activité au service de la communauté. Chaque action est présentée avec son lieu, ses dates et, une fois validé, son budget ; les dons reçus sont enregistrés un par un.",
+    summary: "Favoriser l'accès à l'école et à la formation : fournitures, soutien scolaire, sensibilisation.",
+    objective: "Aider les enfants et les jeunes à apprendre dans de meilleures conditions.",
+    ...empty,
+    cover: stock.formation,
+    confirmed: true,
+  },
+  {
+    slug: "sante",
+    kind: "solidaire",
+    title: "Actions sanitaires",
+    shortTitle: "Santé",
+    icon: "sante",
+    accent: "red",
+    summary: "Rapprocher les soins et la prévention des familles, avec les structures de santé.",
+    objective: "Contribuer à l'accès aux soins de base et à l'information sanitaire, en lien avec les professionnels de santé.",
+    ...empty,
+    cover: stock.soignant,
+    confirmed: true,
+  },
+  {
+    slug: "communautes-vulnerables",
+    kind: "solidaire",
+    title: "Accompagnement des communautés vulnérables",
+    shortTitle: "Communautés",
+    icon: "developpement",
+    accent: "green",
+    summary: "Soutenir des projets utiles portés avec les communautés elles-mêmes.",
+    objective: "Accompagner les communautés vulnérables dans des projets conçus et suivis avec leurs habitants.",
     ...empty,
     cover: stock.reunion,
     confirmed: true,
@@ -146,12 +239,60 @@ const programmesEn: Record<string, Pick<Programme, "title" | "shortTitle" | "sum
     objective: "Diversifying the farm with other agricultural activities. Each one will be presented here once it is launched.",
     audiences: [],
   },
-  "actions-solidaires": {
-    title: "Solidarity actions",
-    shortTitle: "Solidarity",
-    summary: "Mutual-aid actions carried out around the farm, funded by donations tracked separately from sales.",
-    objective:
-      "Putting part of the business at the service of the community. Each action is presented with its place, its dates and, once validated, its budget; every donation received is recorded individually.",
+  "aide-familles": {
+    title: "Help for families in need",
+    shortTitle: "Families in need",
+    summary: "Supporting families who lack the basics, working with local contacts.",
+    objective: "Providing practical, dignified help to struggling households, based on needs identified locally.",
+    audiences: [],
+  },
+  "orphelins": {
+    title: "Support for orphans",
+    shortTitle: "Orphans",
+    summary: "Supporting orphans and the families or organisations who care for them.",
+    objective: "Helping to meet the essential needs of orphans, working with foster families and the organisations that look after them.",
+    audiences: [],
+  },
+  "enfance": {
+    title: "Support for children",
+    shortTitle: "Children",
+    summary: "Contributing to children's well-being: basic needs, schooling, leisure.",
+    objective: "Helping children grow up in good conditions, respecting their dignity and privacy.",
+    audiences: [],
+  },
+  "denrees-alimentaires": {
+    title: "Food distribution",
+    shortTitle: "Food",
+    summary: "Distributing food to households in need, especially in hard times.",
+    objective: "Organising food distributions, prepared and monitored with local contacts.",
+    audiences: [],
+  },
+  "personnes-en-difficulte": {
+    title: "Support for people in difficulty",
+    shortTitle: "People in difficulty",
+    summary: "Standing by people who are isolated, ill, elderly or living with a disability.",
+    objective: "Providing suitable help to people going through a difficult time.",
+    audiences: [],
+  },
+  "education": {
+    title: "Education",
+    shortTitle: "Education",
+    summary: "Improving access to school and training: supplies, tutoring, awareness-raising.",
+    objective: "Helping children and young people learn in better conditions.",
+    audiences: [],
+  },
+  "sante": {
+    title: "Health",
+    shortTitle: "Health",
+    summary: "Bringing care and prevention closer to families, working with health facilities.",
+    objective: "Contributing to access to basic care and health information, working with health professionals.",
+    audiences: [],
+  },
+  "communautes-vulnerables": {
+    title: "Support for vulnerable communities",
+    shortTitle: "Communities",
+    summary: "Supporting useful projects carried out with communities themselves.",
+    objective: "Supporting vulnerable communities in projects designed and monitored with their residents.",
     audiences: [],
   },
 };
@@ -167,12 +308,24 @@ export function getPublicProgrammes(locale: Locale = "fr") {
   return programmes.filter((p) => p.confirmed).map((p) => localize(p, locale));
 }
 
-/** Les seules activités commerciales (page « Nos activités »). */
+/** Les activités de l'entreprise (page « Nos activités »). */
 export function getBusinessActivities(locale: Locale = "fr") {
   return getPublicProgrammes(locale).filter((p) => p.kind === "metier");
 }
 
-export const SOLIDARITY_DOMAIN = "actions-solidaires";
+/** Les domaines d'intervention d'Horizon Solidaire. */
+export function getSolidarityDomains(locale: Locale = "fr") {
+  return getPublicProgrammes(locale).filter((p) => p.kind === "solidaire");
+}
+
+export function isSolidarityDomain(slug: string) {
+  return programmes.some((p) => p.slug === slug && p.kind === "solidaire");
+}
+
+/** Adresse publique d'un domaine. */
+export function domainHref(p: Pick<Programme, "kind" | "slug">) {
+  return p.kind === "solidaire" ? `/horizon-solidaire/${p.slug}` : `/nos-activites/${p.slug}`;
+}
 
 export function getProgramme(slug: string, locale: Locale = "fr") {
   return getPublicProgrammes(locale).find((p) => p.slug === slug);

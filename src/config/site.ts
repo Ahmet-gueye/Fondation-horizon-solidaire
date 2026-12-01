@@ -8,6 +8,9 @@
 
 export type SocialLink = { label: string; url: string };
 
+/** Réseaux sociaux affichés sur le site. `url: null` = non affiché (ne jamais inventer d'adresse). */
+export type SocialNetwork = "facebook" | "instagram" | "tiktok" | "whatsapp";
+
 export type ImpactIndicator = {
   /** Libellé affiché, ex. « Élèves accompagnés » */
   label: string;
@@ -30,18 +33,32 @@ function publicUrl() {
 }
 
 export const site = {
+  /** Nom officiel à afficher. */
   name: "1782 Agro Business",
+  officialName: "1782 AGRO BUSINESS",
   shortName: "1782 Agro Business",
-  motto: "Cultiver, élever, partager",
+  /** Slogan officiel (figure sur le logo). */
+  motto: "Entreprendre, investir et agir pour le développement",
   country: "Sénégal",
   description:
-    "1782 Agro Business est une entreprise individuelle agricole au Sénégal : cultures, maraîchage, élevage et vente de bétail. Elle mène aussi des actions solidaires, financées par des dons suivis à part.",
+    "1782 Agro Business est une entreprise individuelle sénégalaise engagée dans le développement économique et social : activités agricoles et programme d'actions sociales Horizon Solidaire.",
   /** Versions anglaises de la devise et de la présentation. */
   en: {
-    motto: "Grow, raise, share",
+    motto: "Building businesses, investing and acting for development",
     country: "Senegal",
     description:
-      "1782 Agro Business is an agricultural sole proprietorship in Senegal: crops, market gardening, livestock farming and sales. It also runs solidarity actions, funded by donations that are tracked separately.",
+      "1782 Agro Business is a Senegalese sole proprietorship committed to economic and social development: farming activities and the Horizon Solidaire social action programme.",
+  },
+
+  /**
+   * Programme d'actions sociales porté par l'entreprise. ATTENTION : Horizon Solidaire n'est PAS une fondation
+   * enregistrée ; c'est une initiative de 1782 Agro Business. Ne jamais la présenter comme une fondation.
+   */
+  programme: {
+    name: "Horizon Solidaire",
+    tagline: "Agir ensemble pour un Sénégal plus solidaire",
+    taglineEn: "Acting together for a more caring Senegal",
+    emblem: { src: "/images/logo/embleme-horizon-solidaire.png", width: 256, height: 256 },
   },
 
   /** Nom de domaine du site (relié au projet dans Vercel, voir README « Nom de domaine »). Ancien nom conservé pour l'instant. */
@@ -55,15 +72,17 @@ export const site = {
   url: publicUrl(),
 
   /**
-   * Logo de l'entreprise (fichiers dans `public/images/logo/`). Aucun logo de 1782 Agro Business n'a encore été
-   * fourni : tant que `src` vaut null, le nom s'affiche en toutes lettres avec un simple badge « 1782 ».
-   * Le logo de la Fondation Horizon Solidaire n'est plus affiché. Indiquez les dimensions RÉELLES du fichier.
+   * Logo officiel fourni par l'entreprise le 2026-12-01 (fichiers dans `public/images/logo/`) :
+   * - `full` : le visuel complet (1782 Agro Business + Horizon Solidaire), tel que fourni ;
+   * - `src` : l'emblème (carte du Sénégal, soleil, champs) recadré tel quel depuis ce visuel, pour l'en-tête.
+   * Ne pas redessiner le logo. Indiquez toujours les dimensions RÉELLES des fichiers.
    */
   logo: {
-    src: null as string | null,
-    width: 0,
-    height: 0,
+    src: "/images/logo/embleme-1782.png" as string | null,
+    width: 256,
+    height: 256,
     alt: "Logo de 1782 Agro Business",
+    full: { src: "/images/logo/logo-1782-agro-business.jpg", width: 1536, height: 1024 },
   },
 
   /**
@@ -83,9 +102,16 @@ export const site = {
     openingHours: null as string | null,
   },
 
-  /** Réseaux sociaux officiels. Laisser vide tant que les comptes ne sont pas confirmés. */
-  socials: [] as SocialLink[],
-  // Exemple de format : { label: "Facebook", url: "https://facebook.com/votre-page" }
+  /**
+   * Réseaux sociaux officiels. Renseignez l'adresse exacte de chaque compte (laisser null tant qu'il n'est pas confirmé).
+   * WhatsApp : lien du type https://wa.me/221XXXXXXXXX (numéro sans espace ni +).
+   */
+  socials: [
+    { network: "facebook", label: "Facebook", url: null },
+    { network: "instagram", label: "Instagram", url: null },
+    { network: "tiktok", label: "TikTok", url: null },
+    { network: "whatsapp", label: "WhatsApp", url: null },
+  ] as { network: SocialNetwork; label: string; url: string | null }[],
 
   /**
    * Statut juridique : à remplir UNIQUEMENT à partir de documents officiels.
@@ -125,10 +151,10 @@ export const site = {
 
 export const navigation = [
   { href: "/", label: "Accueil", en: "Home" },
-  { href: "/qui-sommes-nous", label: "Qui sommes-nous ?", en: "About us" },
+  { href: "/qui-sommes-nous", label: "À propos", en: "About" },
   { href: "/nos-activites", label: "Nos activités", en: "What we do" },
-  { href: "/activites", label: "Sur le terrain", en: "On the ground" },
-  { href: "/actions-solidaires", label: "Actions solidaires", en: "Solidarity actions" },
-  { href: "/galerie", label: "Galerie", en: "Gallery" },
+  { href: "/horizon-solidaire", label: "Horizon Solidaire", en: "Horizon Solidaire" },
+  { href: "/activites", label: "Réalisations", en: "Achievements" },
+  { href: "/partenaires", label: "Partenaires", en: "Partners" },
   { href: "/contact", label: "Contact", en: "Contact" },
 ] as const;

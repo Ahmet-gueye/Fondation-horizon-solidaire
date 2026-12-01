@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site, type ImpactIndicator } from "@/config/site";
-import type { Programme } from "@/content/programmes";
+import { domainHref, type Programme } from "@/content/programmes";
 import type { Article } from "@/content/actualites";
 import { formatDate, formatNumber } from "@/lib/format";
 import { i18n } from "@/i18n/server";
@@ -96,7 +96,7 @@ export async function ProgrammeCard({ programme }: { programme: Programme }) {
       <div className={`icon-tile accent-${programme.accent}`}>
         <Icon name={programme.icon} />
       </div>
-      <h3><Link href={programme.kind === "solidaire" ? "/actions-solidaires" : `/nos-activites/${programme.slug}`}>{programme.title}</Link></h3>
+      <h3><Link href={domainHref(programme)}>{programme.title}</Link></h3>
       <p>{programme.summary}</p>
       <div className="card-foot">
         <span className="link-arrow" aria-hidden="true">{t("Découvrir", "Discover")}</span>
@@ -132,17 +132,17 @@ export async function DonateBand({ title, text }: { title?: string; text?: strin
   return (
     <div className="cta-band reveal">
       <div>
-        <h2>{title ?? t("Soutenez nos actions solidaires", "Support our solidarity actions")}</h2>
+        <h2>{title ?? t("Soutenez Horizon Solidaire", "Support Horizon Solidaire")}</h2>
         <p>
           {text ??
             t(
-              "Faites un don par virement bancaire. Les dons sont suivis à part des ventes et servent uniquement aux actions solidaires.",
-              "Give by bank transfer. Donations are tracked separately from sales and are used only for solidarity actions.",
+              "Chaque contribution, même modeste, aide une famille, un enfant ou une communauté. Les dons sont suivis à part des ventes et servent uniquement aux actions d'Horizon Solidaire.",
+              "Every contribution, however small, helps a family, a child or a community. Donations are tracked separately from sales and are used only for Horizon Solidaire actions.",
             )}
         </p>
       </div>
       <div className="cta-actions">
-        <Link href="/actions-solidaires#don" className="btn btn-sun"><Icon name="heart" />{t("Faire un don", "Donate")}</Link>
+        <Link href="/faire-un-don" className="btn btn-sun"><Icon name="heart" />{t("Faire un don", "Donate")}</Link>
         <Link href="/transparence" className="btn btn-light">{t("Comment les dons sont suivis", "How donations are tracked")}</Link>
       </div>
     </div>

@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { PageHero, ProgrammeCard } from "@/components/ui";
+import { PageHero, ProgrammeCard, SectionHead } from "@/components/ui";
 import { getBusinessActivities } from "@/content/programmes";
+import { listPublicFiches } from "@/lib/fiches/repo";
+import { FicheCard } from "@/components/fiches";
+import { isSolidarityDomain } from "@/content/programmes";
 import { i18n } from "@/i18n/server";
 import { pageMetadata } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata() {
   const { locale, t } = await i18n();
@@ -21,6 +26,13 @@ export async function generateMetadata() {
 export default async function ActivitiesPage() {
   const { locale, t } = await i18n();
   const activities = getBusinessActivities(locale);
+  // Projets et investissements : fiches « projet » publiées hors domaines solidaires (gérées dans /admin).
+  const projects = (await listPublicFiches()).filter((f) => f.type === "projet" && !isSolidarityDomain(f.domain));
+  const opportunities = [
+    { icon: "handshake", title: t("Partenariats commerciaux", "Business partnerships"), text: t("Approvisionnement, distribution, transformation : travaillons ensemble sur les produits de l'exploitation.", "Supply, distribution, processing: let's work together on the farm's produce.") },
+    { icon: "developpement", title: t("Investissements", "Investments"), text: t("Vous souhaitez accompagner le développement d'une activité agricole ou d'élevage ? Parlons-en.", "Would you like to support the growth of a farming or livestock activity? Let's talk.") },
+    { icon: "heart", title: t("Soutien à Horizon Solidaire", "Supporting Horizon Solidaire"), text: t("Entreprises et organisations peuvent aussi soutenir les actions sociales du programme.", "Businesses and organisations can also support the programme's social actions.") },
+  ];
   return (
     <>
       <PageHero
@@ -39,6 +51,35 @@ export default async function ActivitiesPage() {
               <ProgrammeCard key={p.slug} programme={p} />
             ))}
           </div>
+        </div>
+      </section>
+      <section className="section section-warm" aria-labelledby="projets">
+        <div className="container">
+          <SectionHead
+            eyebrow={t("Projets et investissements", "Projects and investments")}
+            title={t("Nos projets en cours", "Our current projects")}
+            id="projets"
+          />
+          {projects.length > 0 ? (
+            <div className="grid grid-3">{projects.map((f) => <FicheCard key={f.id} fiche={f} />)}</div>
+          ) : (
+            <p className="muted center">{t("Les projets et investissements de l'entreprise seront présentés ici dès leur publication.", "The business's projects and investments will be presented here once published.")}</p>
+          )}
+        </div>
+      </section>
+      <section className="section" aria-labelledby="opportunites">
+        <div className="container">
+          <SectionHead eyebrow={t("Opportunités", "Opportunities")} title={t("Opportunités de partenariat", "Partnership opportunities")} id="opportunites" />
+          <div className="grid grid-3">
+            {opportunities.map((o) => (
+              <div key={o.title} className="card reveal">
+                <div className="icon-tile accent-green"><Icon name={o.icon} /></div>
+                <h3>{o.title}</h3>
+                <p>{o.text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="center mt-3"><Link href="/partenaires#demande" className="btn"><Icon name="handshake" />{t("Proposer un partenariat", "Propose a partnership")}</Link></p>
         </div>
       </section>
       <section className="section-tight">

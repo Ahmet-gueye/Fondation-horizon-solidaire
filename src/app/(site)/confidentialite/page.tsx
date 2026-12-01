@@ -31,8 +31,8 @@ export default async function PrivacyPage() {
             <li>
               <strong>{t("Dons :", "Donations:")}</strong>{" "}
               {t(
-                "les informations figurant sur le virement reçu (nom de la personne ou de l'organisation, montant, date, motif) et, si vous nous écrivez, votre nom et votre e-mail. Le site ne propose aucun paiement en ligne et ne collecte jamais de donnée de carte bancaire.",
-                "the information shown on the transfer received (name of the person or organisation, amount, date, reference) and, if you write to us, your name and email. The website offers no online payment and never collects bank card data.",
+                "si vous remplissez le formulaire « Faire un don » : prénom, nom, e-mail, téléphone, montant, moyen de versement, campagne choisie et message éventuel ; puis les informations figurant sur le versement reçu (nom, montant, date, motif). Le site n'effectue aucun paiement et ne collecte jamais de donnée de carte bancaire ni de code de paiement mobile.",
+                "if you fill in the “Donate” form: first name, last name, email, phone, amount, payment method, chosen campaign and optional message; then the information shown on the payment received (name, amount, date, reference). The website makes no payment and never collects bank card data or mobile payment codes.",
               )}
             </li>
             <li>

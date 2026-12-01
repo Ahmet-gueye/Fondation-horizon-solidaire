@@ -39,8 +39,8 @@ export async function getDon(id: string) {
  * actions solidaires en général, domaine « Actions solidaires », ou une campagne (fiche de type campagne).
  */
 export async function allocationOptions() {
-  const options: { value: string; label: string }[] = [{ value: "general", label: "Actions solidaires prioritaires (non affecté)" }];
-  for (const p of getPublicProgrammes()) if (p.kind === "solidaire") options.push({ value: `programme:${p.slug}`, label: `Programme : ${p.title}` });
+  const options: { value: string; label: string }[] = [{ value: "general", label: "Horizon Solidaire : besoins prioritaires (non affecté)" }];
+  for (const p of getPublicProgrammes()) if (p.kind === "solidaire") options.push({ value: `programme:${p.slug}`, label: `Domaine : ${p.title}` });
   try {
     for (const f of await listFiches()) if (f.type === "campagne" && f.slug) options.push({ value: `campagne:${f.slug}`, label: `Campagne : ${f.title}` });
   } catch {
@@ -50,7 +50,7 @@ export async function allocationOptions() {
 }
 
 export async function allocationLabeler() {
-  const map = new Map((await allocationOptions()).map((o) => [o.value, o.label.replace(/^(Programme|Campagne) : /, "")]));
+  const map = new Map((await allocationOptions()).map((o) => [o.value, o.label.replace(/^(Domaine|Campagne) : /, "")]));
   return (a: string) => map.get(a) ?? a;
 }
 

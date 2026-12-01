@@ -33,3 +33,18 @@ export const bankAccount = {
 export function bankAccountReady() {
   return Boolean(bankAccount.holder && bankAccount.bank && (bankAccount.rib || bankAccount.iban));
 }
+
+/**
+ * Paiement mobile (Wave, Orange Money). AUCUNE intégration d'API n'est faite et aucun paiement n'est simulé.
+ * Tant que `number` vaut null, le moyen apparaît « bientôt disponible » et ne peut pas être choisi.
+ * Renseignez seulement un numéro (ou compte marchand) au nom de 1782 Agro Business, confirmé par l'exploitant :
+ * le site affichera alors ce numéro et le motif à indiquer, le donateur fait l'envoi depuis son application.
+ * L'intégration automatique (API Wave Business, Orange Money Web Payment) se fera après obtention des identifiants.
+ */
+export const mobileMoney = {
+  wave: { label: "Wave", number: null as string | null, accountName: "1782 Agro Business" },
+  orange_money: { label: "Orange Money", number: null as string | null, accountName: "1782 Agro Business" },
+};
+
+/** Montants proposés sur la page « Faire un don » (FCFA). */
+export const suggestedAmounts = [1000, 2500, 5000, 10000, 25000];

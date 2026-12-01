@@ -14,24 +14,24 @@ export const faq: { question: string; answer: string }[] = [
       "Non. Le site ne propose aucun paiement en ligne et ne demande jamais vos coordonnées bancaires. Les ventes se règlent directement avec l'entreprise.",
   },
   {
-    question: "Que sont vos actions solidaires ?",
+    question: "Qu'est-ce qu'Horizon Solidaire ?",
     answer:
-      "En plus de son activité agricole, l'entreprise mène des actions d'entraide. Chacune est présentée sur la page « Actions solidaires » avec son lieu, ses dates et, une fois validé, son budget.",
+      "C'est le programme d'actions sociales de 1782 Agro Business : aide aux familles démunies, aux orphelins et aux enfants, distribution de denrées, actions éducatives et sanitaires. Ce n'est pas une fondation enregistrée. Chaque action est présentée sur la page « Horizon Solidaire » avec son lieu, ses dates et, une fois validé, son budget.",
   },
   {
     question: "Comment faire un don ?",
     answer:
-      "Par virement bancaire, sur le compte indiqué sur la page « Actions solidaires ». Indiquez le motif proposé sur cette page pour que votre don soit bien identifié.",
+      "Depuis la page « Faire un don » : choisissez un montant et une campagne, puis faites le virement sur le compte indiqué (Wave et Orange Money arriveront bientôt). Indiquez la référence donnée pour que votre don soit bien identifié. Le site n'encaisse rien lui-même.",
   },
   {
     question: "Mon don est-il mélangé avec les ventes ?",
     answer:
-      "Non. Les dons arrivent sur le compte de l'entreprise, mais chacun est enregistré à part dans un registre des dons, avec sa référence. Ils servent uniquement aux actions solidaires et ne sont jamais comptés comme des ventes.",
+      "Non. Les dons arrivent sur le compte de l'entreprise, mais chacun est enregistré à part dans un registre des dons, avec sa référence. Ils servent uniquement aux actions d'Horizon Solidaire et ne sont jamais comptés comme des ventes.",
   },
   {
     question: "Vais-je recevoir un reçu fiscal ?",
     answer:
-      "Non. 1782 Agro Business est une entreprise individuelle, ni une association ni une fondation : un don ne donne droit à aucun reçu fiscal ni avantage fiscal. Sur demande, nous pouvons vous remettre une simple attestation de réception.",
+      "Non. Horizon Solidaire est une initiative de 1782 Agro Business, entreprise individuelle, et n'est ni une association ni une fondation enregistrée : un don ne donne droit à aucun reçu fiscal ni avantage fiscal. Sur demande, nous pouvons vous remettre une simple attestation de réception.",
   },
   {
     question: "Mon organisation souhaite travailler avec vous. Que faire ?",
@@ -53,19 +53,19 @@ export const faqEn: { question: string; answer: string }[] = [
       "No. The website offers no online payment and never asks for your bank details. Purchases are paid directly to the business.",
   },
   {
-    question: "What are your solidarity actions?",
+    question: "What is Horizon Solidaire?",
     answer:
-      "Alongside its farming business, the company carries out mutual-aid actions. Each one is presented on the “Solidarity actions” page with its place, its dates and, once validated, its budget.",
+      "It is the social action programme of 1782 Agro Business: help for families in need, orphans and children, food distribution, education and health actions. It is not a registered foundation. Each action is presented on the “Horizon Solidaire” page with its place, its dates and, once validated, its budget.",
   },
   {
     question: "How can I donate?",
     answer:
-      "By bank transfer, to the account shown on the “Solidarity actions” page. Use the reference suggested on that page so your donation can be identified.",
+      "From the “Donate” page: choose an amount and a campaign, then make the transfer to the account shown (Wave and Orange Money are coming soon). Use the reference given so your donation can be identified. The website itself collects no money.",
   },
   {
     question: "Is my donation mixed with sales?",
     answer:
-      "No. Donations arrive in the business account, but each one is recorded separately in a donation register, with its own reference. They are used only for solidarity actions and are never counted as sales.",
+      "No. Donations arrive in the business account, but each one is recorded separately in a donation register, with its own reference. They are used only for Horizon Solidaire actions and are never counted as sales.",
   },
   {
     question: "Will I receive a tax receipt?",

@@ -9,8 +9,9 @@ Le site n'invente aucune information sur l'entreprise. Tant qu'un élément manq
 
 | Information | Où la renseigner |
 |---|---|
-| Logo de 1782 Agro Business (PNG haute définition ou SVG). En attendant, un simple badge « 1782 » s'affiche | `public/images/logo/` puis `site.logo` |
-| Validation de la devise proposée « Cultiver, élever, partager » | `site.motto` dans `src/config/site.ts` |
+| ✅ Logo officiel intégré. Une version haute définition sur fond transparent (PNG ou SVG) améliorerait l'en-tête | `public/images/logo/` puis `site.logo` |
+| ✅ Devise « Entreprendre, investir et agir pour le développement » | `site.motto` |
+| Histoire de l'entreprise (date de création, étapes) : la section « Notre histoire » reste masquée tant qu'elle est vide | `src/content/` (historique) |
 | Nom de domaine : le site garde fondationhorizonsolidaire.com pour l'instant. Un nouveau domaine est à décider | Vercel puis `NEXT_PUBLIC_SITE_URL` |
 
 ## 2. Activités (textes volontairement généraux tant que rien n'est fourni)
@@ -32,16 +33,22 @@ des personnes reconnaissables. Elles s'ajoutent aux fiches dans `/admin` ou dans
 
 - ✅ E-mails et téléphone intégrés
 - Restent à fournir : WhatsApp éventuel, adresse professionnelle du lieu d'exploitation (facultative), horaires → `site.contact`
-- Comptes de réseaux sociaux (URL exactes) → `site.socials`
+- Liens Facebook, Instagram, TikTok et WhatsApp (URL exactes) : masqués tant qu'ils sont vides → `site.socials`
 
 ## 5. Mentions légales
 
 - ✅ Forme juridique (entreprise individuelle) et hébergeur (Vercel) renseignés
 - Directeur ou directrice de la publication (nom de l'exploitant, s'il accepte de le publier) → `site.legal.publicationDirector`
 
-## 6. Actions solidaires et dons
+## 6. Horizon Solidaire et dons
 
-- ✅ Compte Coris Bank publié sur la page « Actions solidaires » (`src/config/donations.ts`)
-- Premières actions solidaires à publier dans `/admin` (domaine « Actions solidaires » ou type « campagne »)
+- ✅ Compte Coris Bank publié sur la page « Faire un don » (`src/config/donations.ts`)
+- Numéros **Wave** et **Orange Money** de l'entreprise (et nom affiché du compte) → `mobileMoney` dans `src/config/donations.ts`. Un paiement automatique par API demandera les identifiants marchands
+- Premières campagnes (objectif de collecte, dates, lieux, photos) à publier dans `/admin` (type « campagne »)
 - Bilans des dons, une fois vérifiés → `src/content/rapports.ts`
-- Rappel : pas de reçu fiscal, seulement une attestation de réception (`/admin/dons`)
+- Rappel : Horizon Solidaire n'est pas une fondation enregistrée ; pas de reçu fiscal, seulement une attestation de réception (`/admin/dons`)
+
+## 7. Partenaires et témoignages
+
+- Partenaires réels ayant donné leur accord écrit → `/admin/partenaires` (rien n'est affiché sans accord)
+- Témoignages réels, avec accord des personnes → `src/content/` (masqués tant qu'il n'y en a pas)

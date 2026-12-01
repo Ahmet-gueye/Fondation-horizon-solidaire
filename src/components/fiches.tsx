@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getPublicProgrammes, type Programme } from "@/content/programmes";
+import { domainHref, getPublicProgrammes, type Programme } from "@/content/programmes";
 import { makeT, type Locale } from "@/i18n";
 import { i18n } from "@/i18n/server";
 import { formatDate, formatFCFA, percent } from "@/lib/format";
@@ -117,7 +117,29 @@ export async function FicheCard({ fiche }: { fiche: Fiche }) {
       {fiche.schedule.kind !== "a_definir" ? <p className="meta"><Icon name="calendar" />{scheduleLabel(fiche.schedule, locale)}</p> : null}
       {place ? <p className="meta"><Icon name="pin" />{place}</p> : null}
       <p>{fiche.summary}</p>
+      {fiche.type === "campagne" ? <CampaignGoal fiche={fiche} locale={locale} /> : null}
     </article>
+  );
+}
+
+/** Objectif de collecte d'une campagne (seulement des montants validés par un administrateur). */
+function CampaignGoal({ fiche, locale }: { fiche: Fiche; locale: Locale }) {
+  const t = makeT(locale);
+  const b = publishedBudget(fiche.budget);
+  if (!b || b.planned === null) return null;
+  const pct = b.collected !== null ? percent(b.collected, b.planned) : null;
+  return (
+    <div className="card-foot stack" style={{ gap: 6 }}>
+      {pct !== null ? (
+        <div className="progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={t(`${pct} % de l'objectif`, `${pct}% of the goal`)}>
+          <div className="progress-bar" style={{ "--value": `${pct}%` } as React.CSSProperties} />
+        </div>
+      ) : null}
+      <p className="small mb-0">
+        <strong>{t("Objectif :", "Goal:")}</strong> {formatFCFA(b.planned, locale)}
+        {b.collected !== null ? <> · {t("collecté :", "raised:")} {formatFCFA(b.collected, locale)}</> : null}
+      </p>
+    </div>
   );
 }
 
@@ -218,7 +240,7 @@ export async function FicheDetail({ fiche }: { fiche: Fiche }) {
               <div><dt>{t("Statut", "Status")}</dt><dd>{statusLabel(fiche, locale)}</dd></div>
               {fiche.schedule.kind !== "a_definir" ? <div><dt>{t("Quand", "When")}</dt><dd>{scheduleLabel(fiche.schedule, locale)}</dd></div> : null}
               {place ? <div><dt>{t("Où", "Where")}</dt><dd>{place}</dd></div> : null}
-              {prog ? <div><dt>{t("Domaine", "Area")}</dt><dd><Link href={prog.kind === "solidaire" ? "/actions-solidaires" : `/nos-activites/${prog.slug}`}>{prog.shortTitle}</Link></dd></div> : null}
+              {prog ? <div><dt>{t("Domaine", "Area")}</dt><dd><Link href={domainHref(prog)}>{prog.shortTitle}</Link></dd></div> : null}
             </dl>
             {href ? (
               <Link href={href} className="btn btn-sun btn-block">{ctaLabel(fiche, locale)}</Link>

@@ -22,7 +22,7 @@ export default async function NotFound() {
             <ul style={{ listStyle: "none", padding: 0 }} className="stack">
               <li><Link href="/">{t("Revenir à l'accueil", "Back to the home page")}</Link></li>
               <li><Link href="/nos-activites">{t("Découvrir nos activités", "Discover what we do")}</Link></li>
-              <li><Link href="/actions-solidaires">{t("Nos actions solidaires", "Our solidarity actions")}</Link></li>
+              <li><Link href="/horizon-solidaire">{t("Horizon Solidaire, nos actions sociales", "Horizon Solidaire, our social actions")}</Link></li>
               <li><Link href="/contact">{t("Nous contacter", "Contact us")}</Link></li>
             </ul>
           </div>

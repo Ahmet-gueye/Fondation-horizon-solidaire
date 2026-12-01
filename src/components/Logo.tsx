@@ -2,11 +2,14 @@ import Image from "next/image";
 import { site } from "@/config/site";
 
 /**
- * Logo de l'entreprise. Tant que `site.logo.src` n'est pas renseigné (aucun logo fourni),
- * un simple badge typographique « 1782 » s'affiche : ce n'est pas un logo dessiné, juste le nom.
+ * Logo officiel de 1782 Agro Business : l'emblème recadré depuis le visuel fourni (jamais redessiné).
+ * `size="lg"` affiche le visuel complet. Sans fichier, un simple badge typographique « 1782 » s'affiche.
  */
 export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
-  const { src, width, height, alt } = site.logo;
+  const { src, width, height, alt, full } = site.logo;
+  if (size === "lg" && full?.src) {
+    return <Image src={full.src} alt={alt} width={full.width} height={full.height} className="logo-full" sizes="(max-width: 960px) 92vw, 560px" />;
+  }
   if (src && width > 0 && height > 0) {
     const h = size === "lg" ? 120 : 48;
     return (

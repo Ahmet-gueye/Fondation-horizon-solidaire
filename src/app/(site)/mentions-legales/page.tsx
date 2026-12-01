@@ -50,8 +50,8 @@ export default async function LegalPage() {
           <h2>{t("Paiements et dons", "Payments and donations")}</h2>
           <p>
             {t(
-              "Le site ne propose aucun paiement en ligne et ne collecte aucune donnée de carte bancaire ni code de paiement mobile. Les ventes se règlent directement avec l'entreprise. Les dons pour les actions solidaires se font par virement sur le compte indiqué sur la page « Actions solidaires » ; ils ne donnent droit à aucun reçu fiscal.",
-              "The website offers no online payment and collects no bank card data or mobile payment code. Purchases are paid directly to the business. Donations for solidarity actions are made by bank transfer to the account shown on the “Solidarity actions” page; they do not entitle you to a tax receipt.",
+              "Le site ne propose aucun paiement en ligne et ne collecte aucune donnée de carte bancaire ni code de paiement mobile. Les ventes se règlent directement avec l'entreprise. Les dons pour Horizon Solidaire, programme social de l'entreprise (qui n'est pas une fondation enregistrée), se font par virement sur le compte indiqué sur la page « Faire un don » ; le formulaire enregistre seulement une intention de don. Ils ne donnent droit à aucun reçu fiscal.",
+              "The website offers no online payment and collects no bank card data or mobile payment code. Purchases are paid directly to the business. Donations for Horizon Solidaire, the business's social programme (which is not a registered foundation), are made by bank transfer to the account shown on the “Donate” page; the form only records an intention to give. They do not entitle you to a tax receipt.",
             )}
           </p>
         </div>

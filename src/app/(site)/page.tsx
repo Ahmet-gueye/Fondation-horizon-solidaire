@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { EmptyState } from "@/components/Markers";
-import { Picture } from "@/components/Picture";
+import Image from "next/image";
 import { FicheCard } from "@/components/fiches";
 import { DonateBand, ImpactStats, NewsCard, ProgrammeCard, SectionHead, showImpact } from "@/components/ui";
 import { site } from "@/config/site";
 import { getArticles } from "@/content/actualites";
-import { localizeImage, stock } from "@/content/images";
-import { getBusinessActivities } from "@/content/programmes";
+import { domainHref, getBusinessActivities, getSolidarityDomains } from "@/content/programmes";
+import { listPublicPartners } from "@/lib/partenaires/repo";
 import { listPublicFiches } from "@/lib/fiches/repo";
 import { testimonials } from "@/content/temoignages";
 import { pageMetadata } from "@/lib/seo";
@@ -23,38 +23,32 @@ export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const { locale, t } = await i18n();
   const activities = getBusinessActivities(locale);
+  const solidarity = getSolidarityDomains(locale);
+  const partners = await listPublicPartners();
   const fiches = (await listPublicFiches()).slice(0, 3);
   const articles = getArticles(locale).slice(0, 3);
 
   return (
     <>
       {/* Bannière */}
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero hero-dark" aria-labelledby="hero-title">
         <div className="container hero-inner">
           <div>
-            <p className="hero-motto">{locale === "en" ? site.en.motto : site.motto}</p>
-            {locale === "en" ? (
-              <h1 id="hero-title">
-                Crops, vegetables and livestock, <em>grown in Senegal</em>
-              </h1>
-            ) : (
-              <h1 id="hero-title">
-                Cultures, maraîchage et bétail, <em>produits au Sénégal</em>
-              </h1>
-            )}
+            <p className="hero-motto">{site.officialName}</p>
+            <h1 id="hero-title">{locale === "en" ? site.en.motto : site.motto}</h1>
             <p className="lead">
               {t(
-                "1782 Agro Business est une entreprise agricole : nous cultivons, faisons du maraîchage, élevons et vendons du bétail. Nous menons aussi des actions solidaires, que chacun peut soutenir.",
-                "1782 Agro Business is a farming business: we grow crops and vegetables, and raise and sell livestock. We also carry out solidarity actions that anyone can support.",
+                "1782 Agro Business est une entreprise sénégalaise engagée dans le développement économique et social. Avec son programme Horizon Solidaire, elle agit aussi aux côtés des populations vulnérables.",
+                "1782 Agro Business is a Senegalese company committed to economic and social development. Through its Horizon Solidaire programme, it also stands alongside vulnerable people.",
               )}
             </p>
             <div className="hero-actions">
               <Link href="/nos-activites" className="btn btn-sun">{t("Découvrir nos activités", "Discover what we do")}</Link>
-              <Link href="/contact?type=commande" className="btn btn-outline"><Icon name="mail" />{t("Commander ou demander un prix", "Order or ask for a price")}</Link>
+              <Link href="/faire-un-don" className="btn btn-light"><Icon name="heart" />{t("Soutenir nos actions", "Support our actions")}</Link>
             </div>
           </div>
-          <figure className="hero-visual hero-photo">
-            <Picture image={{ ...localizeImage(stock.marche, locale), isIllustration: true }} ratio="4 / 3" eager />
+          <figure className="hero-logo">
+            <Image src={site.logo.full.src} width={site.logo.full.width} height={site.logo.full.height} priority sizes="(max-width: 960px) 92vw, 560px" alt={t("Logo officiel : 1782 Agro Business, « Entreprendre, investir et agir pour le développement », et son programme Horizon Solidaire, « Agir ensemble pour un Sénégal plus solidaire ».", "Official logo: 1782 Agro Business, “Entreprendre, investir et agir pour le développement”, and its Horizon Solidaire programme, “Agir ensemble pour un Sénégal plus solidaire”.")} />
           </figure>
         </div>
       </section>
@@ -64,11 +58,11 @@ export default async function HomePage() {
         <div className="container">
           <SectionHead
             eyebrow={t("Nos activités", "What we do")}
-            title={t("Ce que produit l'exploitation", "What the farm produces")}
+            title={t("Une entreprise ancrée dans l'agriculture", "A business rooted in farming")}
             id="activites-title"
             lead={t(
-              "Récoltes, légumes frais, bétail : contactez-nous pour connaître les disponibilités du moment.",
-              "Harvests, fresh vegetables, livestock: contact us to find out what is currently available.",
+              "Cultures, maraîchage, élevage et vente de bétail : nos secteurs d'activité, ouverts aux partenariats et aux investissements.",
+              "Crops, market gardening, livestock farming and sales: our business sectors, open to partnerships and investment.",
             )}
           />
           <div className="grid grid-2">
@@ -79,38 +73,31 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Engagements */}
-      <section className="section section-warm" aria-labelledby="engagements-title">
+      {/* Horizon Solidaire */}
+      <section className="section section-green" aria-labelledby="hs-title">
         <div className="container split">
           <div className="reveal">
-            <p className="eyebrow">{t("Notre façon de travailler", "How we work")}</p>
-            <h2 id="engagements-title">{t("Une entreprise agricole, ancrée dans sa communauté", "A farming business rooted in its community")}</h2>
-            <p className="lead">
-              {t(
-                "Nous vendons ce que nous produisons, et nous consacrons aussi du temps et des dons à des actions solidaires autour de l'exploitation.",
-                "We sell what we produce, and we also put time and donations into solidarity actions around the farm.",
-              )}
-            </p>
+            <p className="eyebrow">{t("Notre programme social", "Our social programme")}</p>
+            <h2 id="hs-title">Horizon Solidaire</h2>
+            <p className="lead">{locale === "en" ? site.programme.taglineEn : site.programme.tagline}</p>
             <p>
               {t(
-                "Les ventes et les dons sont deux choses séparées : les dons sont enregistrés à part et servent uniquement aux actions solidaires.",
-                "Sales and donations are kept apart: donations are recorded separately and are used only for solidarity actions.",
+                "Aide aux familles démunies, assistance aux orphelins, distribution de denrées, actions éducatives et sanitaires : Horizon Solidaire est l'initiative sociale de 1782 Agro Business pour soutenir les populations vulnérables au Sénégal.",
+                "Help for families in need, support for orphans, food distribution, education and health actions: Horizon Solidaire is the social initiative of 1782 Agro Business to support vulnerable people in Senegal.",
               )}
             </p>
-            <Link href="/qui-sommes-nous" className="link-arrow">{t("En savoir plus sur l'entreprise", "Learn more about the business")}</Link>
+            <p className="small">{t("Horizon Solidaire est une initiative de l'entreprise, pas une fondation enregistrée.", "Horizon Solidaire is an initiative of the company, not a registered foundation.")}</p>
+            <div className="hero-actions">
+              <Link href="/horizon-solidaire" className="btn btn-sun">{t("Découvrir nos actions sociales", "Discover our social actions")}</Link>
+              <Link href="/faire-un-don" className="btn btn-light"><Icon name="heart" />{t("Faire un don", "Donate")}</Link>
+            </div>
           </div>
           <div className="grid grid-2 reveal">
-            {[
-              { icon: "culture", title: t("Travail de la terre", "Working the land"), text: t("Des cultures et du maraîchage conduits au fil des saisons.", "Crops and market gardening carried out season by season.") },
-              { icon: "elevage", title: t("Élevage", "Livestock"), text: t("Des animaux suivis au quotidien, proposés à la vente.", "Animals cared for every day and offered for sale.") },
-              { icon: "handshake", title: t("Contact direct", "Direct contact"), text: t("Vous traitez directement avec l'exploitation.", "You deal directly with the farm.") },
-              { icon: "solidarite", title: t("Solidarité", "Solidarity"), text: t("Des actions d'entraide, financées par des dons suivis à part.", "Mutual-aid actions, funded by donations tracked separately.") },
-            ].map((v) => (
-              <div key={v.title} className="card">
-                <div className="icon-tile accent-green"><Icon name={v.icon} /></div>
-                <h3>{v.title}</h3>
-                <p>{v.text}</p>
-              </div>
+            {solidarity.slice(0, 4).map((d) => (
+              <Link key={d.slug} href={domainHref(d)} className="hs-tile">
+                <Icon name={d.icon} />
+                <span>{d.title}</span>
+              </Link>
             ))}
           </div>
         </div>
@@ -131,7 +118,7 @@ export default async function HomePage() {
       {/* Fiches publiées */}
       <section className="section" aria-labelledby="terrain-title">
         <div className="container">
-          <SectionHead eyebrow={t("Sur le terrain", "On the ground")} title={t("Les dernières nouvelles de l'exploitation", "Latest from the farm")} id="terrain-title" lead={t("Travaux, récoltes, événements et actions solidaires, avec leurs dates et leurs lieux.", "Work, harvests, events and solidarity actions, with their dates and places.")} />
+          <SectionHead eyebrow={t("Réalisations", "Achievements")} title={t("Nos dernières réalisations", "Our latest achievements")} id="terrain-title" lead={t("Actions sociales, campagnes, travaux et événements, avec leurs dates et leurs lieux.", "Social actions, campaigns, work and events, with their dates and places.")} />
           {fiches.length > 0 ? (
             <div className="grid grid-3">
               {fiches.map((f) => (
@@ -162,11 +149,11 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      {/* Témoignages */}
-      <section className="section" aria-labelledby="temoignages-title">
-        <div className="container container-narrow">
-          <SectionHead eyebrow={t("Ils en parlent", "In their words")} title={t("Clients et partenaires", "Customers and partners")} id="temoignages-title" center />
-          {testimonials.length > 0 ? (
+      {/* Témoignages (uniquement réels, avec consentement écrit) */}
+      {testimonials.length > 0 ? (
+        <section className="section" aria-labelledby="temoignages-title">
+          <div className="container container-narrow">
+            <SectionHead eyebrow={t("Ils en parlent", "In their words")} title={t("Témoignages", "Testimonials")} id="temoignages-title" center />
             <div className="grid grid-2">
               {testimonials.map((tm) => (
                 <figure key={tm.quote} className="card reveal">
@@ -175,26 +162,28 @@ export default async function HomePage() {
                 </figure>
               ))}
             </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* Partenaires */}
+      <section className="section section-warm" aria-labelledby="partenaires-title">
+        <div className="container">
+          <SectionHead eyebrow={t("Ils nous accompagnent", "They work with us")} title={t("Nos partenaires", "Our partners")} id="partenaires-title" center />
+          {partners.length ? (
+            <ul className="partner-strip" role="list">
+              {partners.map((p) => <li key={p.id}>{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a> : p.name}</li>)}
+            </ul>
           ) : (
-            <div className="quote-call reveal">
-              <Icon name="quote" />
-              <h3>{t("Votre avis compte", "Your opinion matters")}</h3>
-              <p className="muted">
-                {t(
-                  "Client, partenaire ou participant à une action solidaire : vous souhaitez partager votre expérience ? Nous publions uniquement des témoignages recueillis avec votre accord écrit.",
-                  "Customer, partner or participant in a solidarity action: would you like to share your experience? We only publish testimonials collected with your written consent.",
-                )}
-              </p>
-              <Link href="/contact?type=general" className="btn btn-outline mt-2">{t("Proposer un témoignage", "Share a testimonial")}</Link>
-            </div>
+            <p className="center muted">{t("Investisseurs, entreprises, associations, institutions : rejoignez les premiers partenaires de 1782 Agro Business et d'Horizon Solidaire.", "Investors, companies, associations, institutions: become one of the first partners of 1782 Agro Business and Horizon Solidaire.")}</p>
           )}
+          <p className="center mt-3"><Link href="/partenaires" className="btn btn-outline"><Icon name="handshake" />{t("Devenir partenaire", "Become a partner")}</Link></p>
         </div>
       </section>
 
-      <section className="section-tight" aria-label={t("Actions solidaires", "Solidarity actions")}>
+      <section className="section-tight" aria-label={t("Soutenir nos actions", "Support our actions")}>
         <div className="container">
           <DonateBand />
-          <p className="center mt-3"><Link href="/actions-solidaires" className="link-arrow">{t("Découvrir nos actions solidaires", "Discover our solidarity actions")}</Link></p>
         </div>
       </section>
     </>

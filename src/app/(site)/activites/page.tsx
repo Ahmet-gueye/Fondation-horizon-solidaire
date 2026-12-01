@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata() {
   const { locale, t } = await i18n();
   return pageMetadata({
-    title: t("Sur le terrain", "On the ground"),
+    title: t("Réalisations", "Achievements"),
     description: t(
       "Travaux, récoltes, événements et actions solidaires de 1782 Agro Business au Sénégal : lieux, dates et calendrier.",
       "Work, harvests, events and solidarity actions of 1782 Agro Business in Senegal: places, dates and schedule.",
@@ -53,14 +53,16 @@ export default async function ActivitiesPage({ searchParams }: { searchParams: P
   return (
     <>
       <PageHero
-        title={t("Activités et campagnes", "Activities and campaigns")}
-        eyebrow={t("Sur le terrain", "On the ground")}
+        title={t("Nos réalisations", "Our achievements")}
+        eyebrow={t("Réalisations", "Achievements")}
         lead={t(
-          "Retrouvez les travaux, récoltes, événements et actions solidaires de l'exploitation : où, quand, et comment y prendre part.",
-          "Find the farm's work, harvests, events and solidarity actions: where, when, and how to take part.",
+          "Travaux, récoltes, événements, campagnes et actions d'Horizon Solidaire : où, quand, avec leurs photos, vidéos et comptes rendus. Voir aussi la galerie.",
+          "Work, harvests, events, campaigns and Horizon Solidaire actions: where, when, with their photos, videos and reports. See also the gallery.",
         )}
-        crumbs={[{ label: t("Activités et campagnes", "Activities and campaigns") }]}
-      />
+        crumbs={[{ label: t("Réalisations", "Achievements") }]}
+      >
+        <div className="hero-actions"><Link href="/galerie" className="btn btn-outline">{t("Voir la galerie photos et vidéos", "See the photo and video gallery")}</Link></div>
+      </PageHero>
       <section className="section">
         <div className="container">
           {all.length > 0 ? (

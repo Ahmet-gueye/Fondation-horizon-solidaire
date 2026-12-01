@@ -202,7 +202,7 @@ export function ctaHref(f: Pick<FicheData, "cta" | "title"> & { slug?: string })
     case "benevole":
       return `/contact?type=benevolat&sujet=${sujet}`;
     case "soutenir":
-      return f.slug ? `/actions-solidaires?campagne=${encodeURIComponent(f.slug)}#don` : `/actions-solidaires#don`;
+      return f.slug ? `/faire-un-don?campagne=${encodeURIComponent(f.slug)}` : `/faire-un-don`;
     case "participer":
     case "en_savoir_plus":
     default:

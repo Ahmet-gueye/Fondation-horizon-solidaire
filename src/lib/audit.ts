@@ -24,7 +24,11 @@ export type AuditAction =
   | "don.enregistrement"
   | "don.modification"
   | "don.verification"
-  | "don.annulation";
+  | "don.annulation"
+  | "promesse.traitement"
+  | "partenaire.creation"
+  | "partenaire.modification"
+  | "partenaire.suppression";
 
 export const auditLabels: Record<AuditAction, string> = {
   "fiche.creation": "Création de fiche",
@@ -43,6 +47,10 @@ export const auditLabels: Record<AuditAction, string> = {
   "don.modification": "Don modifié",
   "don.verification": "Don vérifié sur le relevé",
   "don.annulation": "Don annulé",
+  "promesse.traitement": "Intention de don traitée",
+  "partenaire.creation": "Partenaire ajouté",
+  "partenaire.modification": "Partenaire modifié",
+  "partenaire.suppression": "Partenaire retiré",
 };
 
 export type AuditEntry = {

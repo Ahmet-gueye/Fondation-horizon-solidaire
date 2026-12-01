@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { Picture } from "@/components/Picture";
+import { Logo } from "@/components/Logo";
 import { DonateBand, PageHero, SectionHead } from "@/components/ui";
 import { site } from "@/config/site";
 import { history, team } from "@/content/equipe";
-import { localizeImage, stock } from "@/content/images";
 import { partners } from "@/content/partenaires";
 import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
@@ -13,8 +12,8 @@ import { i18n } from "@/i18n/server";
 export async function generateMetadata() {
   const { locale, t } = await i18n();
   return pageMetadata({
-    title: t("Qui sommes-nous ?", "About us"),
-    description: t("1782 Agro Business, entreprise individuelle agricole au Sénégal : cultures, maraîchage, élevage et vente de bétail, et actions solidaires.", "1782 Agro Business, an agricultural sole proprietorship in Senegal: crops, market gardening, livestock farming and sales, and solidarity actions."),
+    title: t("À propos", "About"),
+    description: t("1782 Agro Business : vision, valeurs, objectifs et engagement pour le développement du Sénégal, avec son programme social Horizon Solidaire.", "1782 Agro Business: vision, values, goals and commitment to Senegal's development, with its Horizon Solidaire social programme."),
     path: "/qui-sommes-nous",
     locale,
   });
@@ -24,44 +23,59 @@ export default async function AboutPage() {
   const { locale, t } = await i18n();
   const { legal } = site;
   const values = [
-    { icon: "culture", title: t("Le travail bien fait", "Work done well"), text: t("Des cultures et un élevage suivis avec soin, du champ à la vente.", "Crops and livestock looked after with care, from the field to the sale.") },
-    { icon: "handshake", title: t("La parole donnée", "Keeping our word"), text: t("Des prix et des disponibilités annoncés clairement, sans surprise.", "Prices and availability stated clearly, with no surprises.") },
-    { icon: "solidarite", title: t("La solidarité", "Solidarity"), text: t("Une partie de notre énergie va à des actions d'entraide.", "Part of our energy goes into mutual-aid actions.") },
-    { icon: "shield", title: t("La transparence", "Transparency"), text: t("Les dons sont suivis à part des ventes, et leur usage est publié.", "Donations are tracked separately from sales, and how they are used is published.") },
+    { icon: "shield", title: t("Intégrité", "Integrity"), text: t("Des engagements tenus et des comptes rendus clairs, notamment sur l'usage des dons.", "Commitments kept and clear reporting, especially on how donations are used.") },
+    { icon: "culture", title: t("Travail et exigence", "Hard work and high standards"), text: t("Des activités menées avec sérieux, du champ jusqu'au client.", "Activities carried out seriously, from the field to the customer.") },
+    { icon: "solidarite", title: t("Solidarité", "Solidarity"), text: t("La réussite de l'entreprise doit aussi profiter à ceux qui l'entourent.", "The company's success should also benefit those around it.") },
+    { icon: "handshake", title: t("Respect et dignité", "Respect and dignity"), text: t("Chaque personne aidée est traitée avec respect, et sa vie privée est protégée.", "Everyone we help is treated with respect, and their privacy is protected.") },
+  ];
+  const goals = [
+    t("Développer des activités agricoles durables et rentables au Sénégal.", "Develop sustainable, profitable farming activities in Senegal."),
+    t("Nouer des partenariats et attirer des investissements utiles au développement local.", "Build partnerships and attract investment that helps local development."),
+    t("Faire vivre Horizon Solidaire auprès des familles, des enfants et des communautés vulnérables.", "Bring Horizon Solidaire to families, children and vulnerable communities."),
+    t("Rendre compte publiquement de l'utilisation des dons reçus.", "Report publicly on how donations received are used."),
   ];
   return (
     <>
       <PageHero
-        title={t("Qui sommes-nous ?", "About us")}
-        eyebrow={t("L'entreprise", "The business")}
-        lead={t("1782 Agro Business est une entreprise individuelle agricole au Sénégal : cultures, maraîchage, élevage et vente de bétail.", "1782 Agro Business is an agricultural sole proprietorship in Senegal: crops, market gardening, livestock farming and sales.")}
-        crumbs={[{ label: t("Qui sommes-nous ?", "About us") }]}
+        title={t("À propos de 1782 Agro Business", "About 1782 Agro Business")}
+        eyebrow={locale === "en" ? site.en.motto : site.motto}
+        lead={t("Une entreprise individuelle sénégalaise engagée dans le développement économique et social du pays.", "A Senegalese sole proprietorship committed to the country's economic and social development.")}
+        crumbs={[{ label: t("À propos", "About") }]}
       />
 
       <section className="section" aria-labelledby="presentation">
         <div className="container split">
           <div className="reveal">
-            <p className="eyebrow">{t("Présentation", "Who we are")}</p>
-            <h2 id="presentation">{t("Une exploitation agricole tournée vers sa communauté", "A farm that looks after its community")}</h2>
+            <p className="eyebrow">{t("Qui sommes-nous", "Who we are")}</p>
+            <h2 id="presentation">{t("Entreprendre, investir et agir", "Building, investing and acting")}</h2>
             <p>
               {t(
-                "1782 Agro Business travaille la terre et élève du bétail. L'entreprise produit des récoltes et des légumes frais, élève des animaux et les vend aux particuliers comme aux professionnels.",
-                "1782 Agro Business farms the land and raises livestock. The business grows crops and fresh vegetables, raises animals and sells them to households and professionals alike.",
+                "1782 Agro Business développe des activités agricoles au Sénégal : cultures, maraîchage, élevage et vente de bétail. L'entreprise est ouverte aux partenariats et aux investissements qui créent de la valeur localement.",
+                "1782 Agro Business runs farming activities in Senegal: crops, market gardening, livestock farming and sales. The company is open to partnerships and investment that create value locally.",
               )}
             </p>
+            <h3>{t("Notre vision", "Our vision")}</h3>
             <p>
               {t(
-                "À côté de cette activité, l'entreprise mène des actions solidaires. Elles sont financées par des dons, reçus par virement et enregistrés à part des ventes.",
-                "Alongside this business, the company carries out solidarity actions. They are funded by donations, received by bank transfer and recorded separately from sales.",
+                "Une entreprise moderne et responsable, qui contribue au développement du Sénégal par son activité économique comme par son engagement social.",
+                "A modern, responsible company that contributes to Senegal's development through both its business and its social commitment.",
               )}
             </p>
+            <h3>{t("Notre engagement", "Our commitment")}</h3>
+            <p>
+              {t(
+                "Avec Horizon Solidaire, son programme d'actions sociales, l'entreprise soutient les populations vulnérables. Horizon Solidaire est une initiative de 1782 Agro Business, pas une fondation enregistrée.",
+                "Through Horizon Solidaire, its social action programme, the company supports vulnerable people. Horizon Solidaire is an initiative of 1782 Agro Business, not a registered foundation.",
+              )}
+            </p>
+            <p className="small muted">{t("Textes de présentation à valider par l'entreprise.", "Presentation texts to be approved by the company.")}</p>
             <p className="row-wrap mt-3">
               <Link href="/nos-activites" className="btn">{t("Nos activités", "What we do")}</Link>
-              <Link href="/actions-solidaires" className="btn btn-outline">{t("Nos actions solidaires", "Our solidarity actions")}</Link>
+              <Link href="/horizon-solidaire" className="btn btn-outline">Horizon Solidaire</Link>
             </p>
           </div>
-          <div className="rounded-media reveal">
-            <Picture image={{ ...localizeImage(stock.agricultrices, locale), isIllustration: true }} ratio="4 / 3" />
+          <div className="center reveal">
+            <Logo size="lg" />
           </div>
         </div>
       </section>
@@ -81,10 +95,17 @@ export default async function AboutPage() {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="objectifs">
+        <div className="container container-narrow">
+          <SectionHead eyebrow={t("Nos objectifs", "Our goals")} title={t("Ce que nous voulons accomplir", "What we want to achieve")} id="objectifs" />
+          <ul className="checklist reveal">{goals.map((g) => <li key={g}>{g}</li>)}</ul>
+        </div>
+      </section>
+
       {history.length > 0 ? (
         <section className="section" aria-labelledby="historique">
           <div className="container container-narrow">
-            <SectionHead eyebrow={t("Historique", "History")} title={t("Notre parcours", "Our journey")} id="historique" />
+            <SectionHead eyebrow={t("Historique", "History")} title={t("Notre histoire", "Our story")} id="historique" />
             <ol className="steps">
               {history.map((h) => (
                 <li key={h.date + h.text}>
@@ -131,8 +152,8 @@ export default async function AboutPage() {
           </dl>
           <p className="small muted mt-3">
             {t(
-              "Les dons faits à l'entreprise pour ses actions solidaires ne donnent droit à aucun reçu fiscal : 1782 Agro Business n'est ni une association ni une fondation.",
-              "Donations made to the business for its solidarity actions do not entitle you to a tax receipt: 1782 Agro Business is neither an association nor a foundation.",
+              "Les dons faits à l'entreprise pour Horizon Solidaire ne donnent droit à aucun reçu fiscal : 1782 Agro Business n'est ni une association ni une fondation.",
+              "Donations made to the business for Horizon Solidaire do not entitle you to a tax receipt: 1782 Agro Business is neither an association nor a foundation.",
             )}
           </p>
         </div>

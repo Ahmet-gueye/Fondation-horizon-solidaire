@@ -22,7 +22,7 @@ export default async function EngagePage() {
         title={t("Partenariats et bénévolat", "Partnerships and volunteering")}
         eyebrow={t("Travailler avec nous", "Work with us")}
         lead={t(
-          "Professionnels, organisations ou particuliers : proposez-nous un partenariat, ou donnez un coup de main lors de nos actions solidaires.",
+          "Professionnels, organisations ou particuliers : proposez-nous un partenariat, ou donnez un coup de main lors des actions d'Horizon Solidaire.",
           "Professionals, organisations or individuals: suggest a partnership, or lend a hand during our solidarity actions.",
         )}
         crumbs={[{ label: t("Partenariats et bénévolat", "Partnerships and volunteering") }]}
