@@ -82,7 +82,7 @@ export const site = {
     width: 256,
     height: 256,
     alt: "Logo de 1782 Agro Business",
-    full: { src: "/images/logo/logo-1782-agro-business.jpg", width: 1536, height: 1024 },
+    full: { src: "/images/logo/logo-1782-agro-business.png", width: 1536, height: 1024 },
   },
 
   /**

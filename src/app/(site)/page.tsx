@@ -31,7 +31,7 @@ export default async function HomePage() {
   return (
     <>
       {/* Bannière */}
-      <section className="hero hero-dark" aria-labelledby="hero-title">
+      <section className="hero hero-home" aria-labelledby="hero-title">
         <div className="container hero-inner">
           <div>
             <p className="hero-motto">{site.officialName}</p>
@@ -44,11 +44,11 @@ export default async function HomePage() {
             </p>
             <div className="hero-actions">
               <Link href="/nos-activites" className="btn btn-sun">{t("Découvrir nos activités", "Discover what we do")}</Link>
-              <Link href="/faire-un-don" className="btn btn-light"><Icon name="heart" />{t("Soutenir nos actions", "Support our actions")}</Link>
+              <Link href="/faire-un-don" className="btn btn-outline"><Icon name="heart" />{t("Soutenir nos actions", "Support our actions")}</Link>
             </div>
           </div>
           <figure className="hero-logo">
-            <Image src={site.logo.full.src} width={site.logo.full.width} height={site.logo.full.height} priority sizes="(max-width: 960px) 92vw, 560px" alt={t("Logo officiel : 1782 Agro Business, « Entreprendre, investir et agir pour le développement », et son programme Horizon Solidaire, « Agir ensemble pour un Sénégal plus solidaire ».", "Official logo: 1782 Agro Business, “Entreprendre, investir et agir pour le développement”, and its Horizon Solidaire programme, “Agir ensemble pour un Sénégal plus solidaire”.")} />
+            <Image src={site.logo.full.src} width={site.logo.full.width} height={site.logo.full.height} priority quality={95} sizes="(max-width: 960px) 92vw, 620px" alt={t("Logo officiel : 1782 Agro Business, « Entreprendre, investir et agir pour le développement », et son programme Horizon Solidaire, « Agir ensemble pour un Sénégal plus solidaire ».", "Official logo: 1782 Agro Business, “Entreprendre, investir et agir pour le développement”, and its Horizon Solidaire programme, “Agir ensemble pour un Sénégal plus solidaire”.")} />
           </figure>
         </div>
       </section>

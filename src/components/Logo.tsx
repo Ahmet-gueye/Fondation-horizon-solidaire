@@ -8,7 +8,7 @@ import { site } from "@/config/site";
 export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
   const { src, width, height, alt, full } = site.logo;
   if (size === "lg" && full?.src) {
-    return <Image src={full.src} alt={alt} width={full.width} height={full.height} className="logo-full" sizes="(max-width: 960px) 92vw, 560px" />;
+    return <Image src={full.src} alt={alt} width={full.width} height={full.height} className="logo-full" quality={95} sizes="(max-width: 960px) 92vw, 620px" />;
   }
   if (src && width > 0 && height > 0) {
     const h = size === "lg" ? 120 : 48;

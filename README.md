@@ -340,7 +340,7 @@ consultable dans l'historique git (commit `fd5ca73`) si la fondation souhaite y 
 ## Logo et images
 
 - **Logo officiel** : fourni par la fondation, recadré (sans bandes noires, sans retouche ni déformation) dans
-  `public/images/logo/` : `logo-1782-agro-business.jpg` (visuel officiel : bannière d'accueil, À propos,
+  `public/images/logo/` : `logo-1782-agro-business.png` (visuel officiel : bannière d'accueil, À propos,
   image de partage), `embleme-1782.png` (en-tête, pied de page) et `embleme-horizon-solidaire.png` (page Horizon Solidaire),
   recadrés depuis le logo officiel sans retouche. L'icône d'onglet est `src/app/icon.png` / `apple-icon.png`.
 - **Images d'illustration** : photos libres de droits sous [licence Unsplash](https://unsplash.com/license) ou

@@ -21,7 +21,7 @@ const csp = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  images: { formats: ["image/avif", "image/webp"] },
+  images: { formats: ["image/avif", "image/webp"], qualities: [75, 95] },
   // sharp (optimisation des images importées) reste un module natif côté serveur.
   serverExternalPackages: ["sharp"],
   async redirects() {
