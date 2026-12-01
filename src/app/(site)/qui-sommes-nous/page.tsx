@@ -29,7 +29,7 @@ export default async function AboutPage() {
     { icon: "handshake", title: t("Respect et dignité", "Respect and dignity"), text: t("Chaque personne aidée est traitée avec respect, et sa vie privée est protégée.", "Everyone we help is treated with respect, and their privacy is protected.") },
   ];
   const goals = [
-    t("Développer des activités agricoles durables et rentables au Sénégal.", "Develop sustainable, profitable farming activities in Senegal."),
+    t("Développer des activités agricoles et du bâtiment durables et rentables au Sénégal.", "Develop sustainable, profitable farming and building activities in Senegal."),
     t("Nouer des partenariats et attirer des investissements utiles au développement local.", "Build partnerships and attract investment that helps local development."),
     t("Faire vivre Horizon Solidaire auprès des familles, des enfants et des communautés vulnérables.", "Bring Horizon Solidaire to families, children and vulnerable communities."),
     t("Rendre compte publiquement de l'utilisation des dons reçus.", "Report publicly on how donations received are used."),
@@ -50,8 +50,8 @@ export default async function AboutPage() {
             <h2 id="presentation">{t("Entreprendre, investir et agir", "Building, investing and acting")}</h2>
             <p>
               {t(
-                "1782 Agro Business développe des activités agricoles au Sénégal : cultures, maraîchage, élevage et vente de bétail. L'entreprise est ouverte aux partenariats et aux investissements qui créent de la valeur localement.",
-                "1782 Agro Business runs farming activities in Senegal: crops, market gardening, livestock farming and sales. The company is open to partnerships and investment that create value locally.",
+                "1782 Agro Business développe ses activités au Sénégal : cultures, maraîchage, élevage et vente de bétail, ainsi que les travaux du bâtiment (maçonnerie, électricité, menuiserie, plomberie). L'entreprise est ouverte aux partenariats et aux investissements qui créent de la valeur localement.",
+                "1782 Agro Business operates in Senegal: crops, market gardening, livestock farming and sales, as well as building work (masonry, electrical, carpentry, plumbing). The company is open to partnerships and investment that create value locally.",
               )}
             </p>
             <h3>{t("Notre vision", "Our vision")}</h3>
@@ -121,7 +121,7 @@ export default async function AboutPage() {
       {team.length > 0 ? (
         <section className="section section-warm" aria-labelledby="equipe">
           <div className="container">
-            <SectionHead eyebrow={t("L'équipe", "The team")} title={t("Qui fait vivre l'exploitation", "The people behind the farm")} id="equipe" />
+            <SectionHead eyebrow={t("L'équipe", "The team")} title={t("Qui fait vivre l'entreprise", "The people behind the company")} id="equipe" />
             <div className="grid grid-4">
               {team.map((m) => (
                 <div key={m.name} className="card center reveal">

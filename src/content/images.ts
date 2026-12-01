@@ -13,8 +13,8 @@ export type StockImage = {
   src: string;
   alt: string;
   author: string;
-  source: "Unsplash" | "Pexels";
-  page: string; // page de la photo (crédit et licence)
+  source?: "Unsplash" | "Pexels";
+  page?: string; // page de la photo (crédit et licence)
   location?: string;
 };
 
@@ -118,6 +118,28 @@ export const stock = {
   },
 } satisfies Record<string, StockImage>;
 
+/**
+ * Visuels transmis par 1782 Agro Business (décembre 2026). Ce sont des visuels d'illustration
+ * (images générées ou de banque d'images), PAS des photos de l'exploitation : ils restent signalés
+ * « Image d'illustration » et ne servent jamais de preuve d'une réalisation. Les bannières d'origine
+ * portaient un autre logo et un autre slogan : elles ont été recadrées sur la partie photo seulement.
+ */
+const act = "/images/activites";
+const fourni = "visuel transmis par 1782 Agro Business";
+export const visuels = {
+  elevageChevresMoutons: { src: `${act}/elevage-chevres-moutons.webp`, alt: "Éleveur avec une chèvre et des moutons, vaches dans l'enclos", author: fourni },
+  elevageChevres: { src: `${act}/elevage-chevres.webp`, alt: "Chèvres au cornadis", author: fourni },
+  elevageVaches: { src: `${act}/elevage-vaches.webp`, alt: "Vaches mangeant du foin", author: fourni },
+  elevagePoule: { src: `${act}/elevage-poule.webp`, alt: "Portrait d'une poule rousse", author: fourni },
+  maraichageSalades: { src: `${act}/maraichage-salades.webp`, alt: "Maraîcher récoltant des salades, tomates sur tuteurs à l'arrière", author: fourni },
+  maraichagePanier: { src: `${act}/maraichage-panier-legumes.webp`, alt: "Panier de tomates, poivrons, aubergines et carottes au bord des planches de salades", author: fourni },
+  fermeVue: { src: `${act}/ferme-vue-ensemble.webp`, alt: "Vue d'ensemble d'une ferme : enclos de moutons, chèvres et poules, serres et parcelles maraîchères", author: fourni },
+  culturesChamp: { src: `${act}/cultures-champ.webp`, alt: "Champ cultivé en rangs", author: fourni },
+  culturesSerre: { src: `${act}/cultures-serre-tunnel.webp`, alt: "Jeunes plants alignés sous une serre tunnel", author: fourni },
+  culturesPlants: { src: `${act}/cultures-plants-tomates.webp`, alt: "Plants de tomates en pots avec goutte-à-goutte", author: fourni },
+  culturesHorsSol: { src: `${act}/cultures-hors-sol.webp`, alt: "Jeunes plants en culture hors-sol sous éclairage", author: fourni },
+} satisfies Record<string, StockImage>;
+
 /** Grande photo de la page d'accueil. */
 export const heroImage = stock.marche;
 
@@ -135,6 +157,17 @@ const altEn: Record<string, string> = {
   "Pêcheurs ramenant leur pirogue sur la plage": "Fishermen bringing their pirogue up the beach",
   "Plage animée au pied des maisons colorées": "Busy beach below colourful houses",
   "Charrette tirée par un cheval dans une rue de Rufisque": "Horse-drawn cart in a street in Rufisque",
+  "Éleveur avec une chèvre et des moutons, vaches dans l'enclos": "Farmer with a goat and sheep, cows in the pen",
+  "Chèvres au cornadis": "Goats at the feeding rail",
+  "Vaches mangeant du foin": "Cows eating hay",
+  "Portrait d'une poule rousse": "Portrait of a red hen",
+  "Maraîcher récoltant des salades, tomates sur tuteurs à l'arrière": "Market gardener picking lettuces, staked tomatoes behind",
+  "Panier de tomates, poivrons, aubergines et carottes au bord des planches de salades": "Basket of tomatoes, peppers, aubergines and carrots by the lettuce beds",
+  "Vue d'ensemble d'une ferme : enclos de moutons, chèvres et poules, serres et parcelles maraîchères": "Overview of a farm: pens for sheep, goats and hens, greenhouses and vegetable plots",
+  "Champ cultivé en rangs": "Field planted in rows",
+  "Jeunes plants alignés sous une serre tunnel": "Young plants in rows under a polytunnel",
+  "Plants de tomates en pots avec goutte-à-goutte": "Potted tomato plants with drip irrigation",
+  "Jeunes plants en culture hors-sol sous éclairage": "Young plants grown hydroponically under lights",
 };
 
 /** Traduit le texte alternatif d'une image d'illustration. */

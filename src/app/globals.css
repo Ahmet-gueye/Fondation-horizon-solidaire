@@ -510,7 +510,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .site-footer a:hover { color: var(--sun-400); text-decoration: underline; }
 .footer-grid { display: grid; gap: 32px; }
 @media (min-width: 700px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1000px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; } }
+@media (min-width: 1000px) { .footer-grid { grid-template-columns: 1.3fr 1fr 1fr 1fr 1.2fr; } }
 .footer-title { font: 700 .82rem var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--sun-400); margin-bottom: 14px; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .site-footer .brand { color: #fff; }

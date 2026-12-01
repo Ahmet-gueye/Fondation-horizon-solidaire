@@ -26,6 +26,7 @@ export function isPhone(value: string) {
 export const contactTypes = {
   general: "Demande générale",
   commande: "Commande ou demande de prix",
+  devis: "Demande de devis (bâtiment)",
   partenariat: "Partenariat",
   projet: "Don ou action solidaire",
   benevolat: "Bénévolat",

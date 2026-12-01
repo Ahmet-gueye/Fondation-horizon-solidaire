@@ -15,8 +15,8 @@ export async function generateMetadata() {
   return pageMetadata({
     title: t("Nos activités", "What we do"),
     description: t(
-      "Cultures, culture maraîchère, élevage et vente de bétail : les activités agricoles de 1782 Agro Business au Sénégal.",
-      "Crops, market gardening, livestock farming and sales: the farming activities of 1782 Agro Business in Senegal.",
+      "Cultures, culture maraîchère, élevage et vente de bétail, bâtiment (maçonnerie, électricité, menuiserie, plomberie) : les activités de 1782 Agro Business au Sénégal.",
+      "Crops, market gardening, livestock farming and sales, building work (masonry, electrical, carpentry, plumbing): the activities of 1782 Agro Business in Senegal.",
     ),
     path: "/nos-activites",
     locale,
@@ -30,23 +30,23 @@ export default async function ActivitiesPage() {
   const projects = (await listPublicFiches()).filter((f) => f.type === "projet" && !isSolidarityDomain(f.domain));
   const opportunities = [
     { icon: "handshake", title: t("Partenariats commerciaux", "Business partnerships"), text: t("Approvisionnement, distribution, transformation : travaillons ensemble sur les produits de l'exploitation.", "Supply, distribution, processing: let's work together on the farm's produce.") },
-    { icon: "developpement", title: t("Investissements", "Investments"), text: t("Vous souhaitez accompagner le développement d'une activité agricole ou d'élevage ? Parlons-en.", "Would you like to support the growth of a farming or livestock activity? Let's talk.") },
+    { icon: "developpement", title: t("Investissements", "Investments"), text: t("Vous souhaitez accompagner le développement d'une activité agricole, d'élevage ou du bâtiment ? Parlons-en.", "Would you like to support the growth of a farming, livestock or building activity? Let's talk.") },
     { icon: "heart", title: t("Soutien à Horizon Solidaire", "Supporting Horizon Solidaire"), text: t("Entreprises et organisations peuvent aussi soutenir les actions sociales du programme.", "Businesses and organisations can also support the programme's social actions.") },
   ];
   return (
     <>
       <PageHero
         title={t("Nos activités", "What we do")}
-        eyebrow={t("L'exploitation", "The farm")}
+        eyebrow={t("L'entreprise", "The company")}
         lead={t(
-          "1782 Agro Business travaille la terre et élève du bétail. Découvrez chaque activité et contactez-nous pour connaître les produits et animaux disponibles.",
-          "1782 Agro Business farms the land and raises livestock. Discover each activity and contact us to find out which produce and animals are available.",
+          "1782 Agro Business travaille la terre, élève du bétail et réalise des travaux du bâtiment. Découvrez chaque activité et contactez-nous pour connaître les produits disponibles ou demander un devis.",
+          "1782 Agro Business farms the land, raises livestock and carries out building work. Discover each activity and contact us to find out what is available or to request a quote.",
         )}
         crumbs={[{ label: t("Nos activités", "What we do") }]}
       />
       <section className="section">
         <div className="container">
-          <div className="grid grid-2">
+          <div className="grid grid-3">
             {activities.map((p) => (
               <ProgrammeCard key={p.slug} programme={p} />
             ))}
@@ -86,11 +86,12 @@ export default async function ActivitiesPage() {
         <div className="container">
           <div className="cta-band reveal">
             <div>
-              <h2>{t("Un besoin, une commande ?", "Looking to buy?")}</h2>
-              <p>{t("Récoltes, légumes ou bétail : dites-nous ce que vous cherchez, nous vous répondons avec les disponibilités et les prix.", "Harvests, vegetables or livestock: tell us what you are looking for and we will reply with availability and prices.")}</p>
+              <h2>{t("Un besoin, une commande, un chantier ?", "An order or a building project?")}</h2>
+              <p>{t("Récoltes, légumes, bétail ou travaux du bâtiment : dites-nous ce que vous cherchez, nous vous répondons avec les disponibilités, les prix ou un devis.", "Harvests, vegetables, livestock or building work: tell us what you are looking for and we will reply with availability, prices or a quote.")}</p>
             </div>
             <div className="cta-actions">
               <Link href="/contact?type=commande" className="btn btn-sun"><Icon name="mail" />{t("Demander un prix", "Ask for a price")}</Link>
+              <Link href="/contact?type=devis" className="btn btn-light"><Icon name="batiment" />{t("Demander un devis", "Request a quote")}</Link>
             </div>
           </div>
         </div>
