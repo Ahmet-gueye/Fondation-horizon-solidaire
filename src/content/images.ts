@@ -4,8 +4,8 @@
  * usage gratuit, sans autorisation préalable. Chaque photo a été regardée avant d'être retenue
  * (contexte africain, de préférence sénégalais ; pas d'enfant identifiable au premier plan).
  *
- * IMPORTANT : ces photos NE représentent PAS des actions, des bénéficiaires ni des lieux
- * d'intervention de la fondation. Elles sont toujours signalées « Image d'illustration ».
+ * IMPORTANT : ces photos NE représentent PAS l'exploitation, ses produits, ses actions ni les lieux
+ * de 1782 Agro Business. Elles sont toujours signalées « Image d'illustration ».
  * Remplacez-les par vos propres photos (avec consentement) dès que possible.
  */
 

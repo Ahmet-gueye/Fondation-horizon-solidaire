@@ -639,7 +639,7 @@ export function FicheEditor({
               </>
             ) : null}
           </div>
-          {f.cta.kind === "soutenir" ? <p className="hint">Tant que le don en ligne n&apos;est pas ouvert, ce bouton mène à la page « Nous soutenir » qui invite à contacter la fondation.</p> : null}
+          {f.cta.kind === "soutenir" ? <p className="hint">Ce bouton mène à la page « Actions solidaires », qui affiche le compte pour les dons par virement.</p> : null}
           <div className="field">
             <label htmlFor={`${uid}-status`}>Statut</label>
             <select id={`${uid}-status`} value={f.status} onChange={(e) => set("status", e.target.value as FicheStatus)}>

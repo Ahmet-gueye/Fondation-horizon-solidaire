@@ -19,7 +19,7 @@ export async function Footer() {
               <Logo />
               <span className="brand-name">
                 <strong>{site.name}</strong>
-                <small>{t(`Au service des communautés du ${site.country}`, `Serving communities in ${site.en.country}`)}</small>
+                <small>{t(`Entreprise agricole au ${site.country}`, `Farming business in ${site.en.country}`)}</small>
               </span>
             </Link>
             <p className="footer-motto">{en ? `“${site.en.motto}”` : `« ${site.motto} »`}</p>
@@ -27,24 +27,24 @@ export async function Footer() {
           </div>
 
           <div>
-            <p className="footer-title">{t("La fondation", "The foundation")}</p>
+            <p className="footer-title">{t("L'entreprise", "The business")}</p>
             <ul>
               <li><Link href="/qui-sommes-nous">{t("Qui sommes-nous ?", "About us")}</Link></li>
-              <li><Link href="/programmes">{t("Nos programmes", "Our programmes")}</Link></li>
-              <li><Link href="/activites">{t("Activités et campagnes", "Activities and campaigns")}</Link></li>
-              <li><Link href="/transparence">{t("Transparence et rapports", "Transparency and reports")}</Link></li>
+              <li><Link href="/nos-activites">{t("Nos activités", "What we do")}</Link></li>
+              <li><Link href="/activites">{t("Sur le terrain", "On the ground")}</Link></li>
               <li><Link href="/actualites">{t("Actualités", "News")}</Link></li>
               <li><Link href="/galerie">{t("Galerie", "Gallery")}</Link></li>
+              <li><Link href="/contact?type=commande">{t("Commander ou demander un prix", "Order or ask for a price")}</Link></li>
             </ul>
           </div>
 
           <div>
-            <p className="footer-title">{t("Agir avec nous", "Get involved")}</p>
+            <p className="footer-title">{t("Actions solidaires", "Solidarity actions")}</p>
             <ul>
-              <li><Link href="/faire-un-don">{t("Nous soutenir", "Support us")}</Link></li>
-              <li><Link href="/engagez-vous#benevolat">{t("Devenir bénévole", "Become a volunteer")}</Link></li>
-              <li><Link href="/engagez-vous#partenariat">{t("Proposer un partenariat", "Propose a partnership")}</Link></li>
-              <li><Link href="/contact">{t("Nous écrire", "Write to us")}</Link></li>
+              <li><Link href="/actions-solidaires">{t("Nos actions solidaires", "Our solidarity actions")}</Link></li>
+              <li><Link href="/actions-solidaires#don">{t("Faire un don", "Donate")}</Link></li>
+              <li><Link href="/transparence">{t("Transparence des dons", "Donation transparency")}</Link></li>
+              <li><Link href="/engagez-vous">{t("Partenariats et bénévolat", "Partnerships and volunteering")}</Link></li>
               <li><Link href="/faq">{t("Questions fréquentes", "FAQ")}</Link></li>
             </ul>
           </div>
@@ -80,7 +80,7 @@ export async function Footer() {
 
         <div className="footer-bottom">
           <p className="mb-0">
-            © {year} {site.name}{site.legal.inCreation ? t(" (fondation en cours de création)", " (foundation being set up)") : ""}. {t("Tous droits réservés.", "All rights reserved.")}{" "}
+            © {year} {site.name}, {t("entreprise individuelle", "sole proprietorship")}. {t("Tous droits réservés.", "All rights reserved.")}{" "}
             {t("Ce site n'utilise aucun traceur publicitaire ni cookie de mesure d'audience.", "This website uses no advertising trackers and no audience measurement cookies.")}
           </p>
           <ul>

@@ -25,9 +25,10 @@ export function isPhone(value: string) {
 
 export const contactTypes = {
   general: "Demande générale",
-  benevolat: "Bénévolat",
+  commande: "Commande ou demande de prix",
   partenariat: "Partenariat",
-  projet: "Soutenir la fondation ou un projet",
+  projet: "Don ou action solidaire",
+  benevolat: "Bénévolat",
 } as const;
 
 export type ContactType = keyof typeof contactTypes;

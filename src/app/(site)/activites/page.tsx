@@ -13,10 +13,10 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata() {
   const { locale, t } = await i18n();
   return pageMetadata({
-    title: t("Activités et campagnes", "Activities and campaigns"),
+    title: t("Sur le terrain", "On the ground"),
     description: t(
-      "Activités, événements, projets et campagnes de la Fondation Horizon Solidaire au Sénégal : lieux, dates, calendrier et moyens de participer.",
-      "Activities, events, projects and campaigns of Fondation Horizon Solidaire in Senegal: places, dates, schedule and ways to take part.",
+      "Travaux, récoltes, événements et actions solidaires de 1782 Agro Business au Sénégal : lieux, dates et calendrier.",
+      "Work, harvests, events and solidarity actions of 1782 Agro Business in Senegal: places, dates and schedule.",
     ),
     path: "/activites",
     locale,
@@ -56,8 +56,8 @@ export default async function ActivitiesPage({ searchParams }: { searchParams: P
         title={t("Activités et campagnes", "Activities and campaigns")}
         eyebrow={t("Sur le terrain", "On the ground")}
         lead={t(
-          "Retrouvez les activités, événements, projets et campagnes de la fondation : où, quand, avec qui, et comment y prendre part.",
-          "Find the foundation's activities, events, projects and campaigns: where, when, with whom, and how to take part.",
+          "Retrouvez les travaux, récoltes, événements et actions solidaires de l'exploitation : où, quand, et comment y prendre part.",
+          "Find the farm's work, harvests, events and solidarity actions: where, when, and how to take part.",
         )}
         crumbs={[{ label: t("Activités et campagnes", "Activities and campaigns") }]}
       />
@@ -115,7 +115,7 @@ export default async function ActivitiesPage({ searchParams }: { searchParams: P
             </EmptyState>
           ) : (
             <>
-              <p className="lead">{t("Découvrez nos domaines d'action : chaque activité, événement ou campagne de la fondation y sera rattaché.", "Discover our areas of action: each activity, event or campaign of the foundation will be linked to one of them.")}</p>
+              <p className="lead">{t("Découvrez nos activités : chaque nouvelle du terrain y sera rattachée.", "Discover what we do: each update from the field will be linked to one of these areas.")}</p>
               <div className="grid grid-3 mt-3">
                 {programmes.map((p) => <ProgrammeCard key={p.slug} programme={p} />)}
               </div>

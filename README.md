@@ -1,4 +1,13 @@
-# Site web de la Fondation Horizon Solidaire
+# Site web de 1782 Agro Business
+
+> **Refonte de décembre 2026** : ce site était celui de la Fondation Horizon Solidaire. Il présente désormais
+> 1782 Agro Business, entreprise individuelle agricole (cultures, maraîchage, élevage et vente de bétail), avec une
+> rubrique « Actions solidaires » (`/actions-solidaires`) qui reçoit des dons par virement. Les dons sont suivis à part
+> des ventes dans le registre `/admin/dons` et ne donnent droit à aucun reçu fiscal. Anciennes adresses redirigées :
+> `/faire-un-don` → `/actions-solidaires`, `/programmes` → `/nos-activites`. Les domaines des fiches sont désormais
+> `cultures`, `maraichage`, `elevage`, `autres-activites` et `actions-solidaires` (`src/content/programmes.ts`).
+> Le reste de ce document peut encore parler de « la fondation » : lisez « l'entreprise ».
+
 
 Site francophone de la Fondation Horizon Solidaire (Sénégal) : présentation de la fondation, programmes,
 activités et campagnes, transparence, actualités, galerie, bénévolat, partenariats, et un **espace

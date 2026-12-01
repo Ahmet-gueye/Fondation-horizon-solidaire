@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { Logo } from "@/components/Logo";
-import { Notice, ToComplete, ValueOr } from "@/components/Markers";
+import { Picture } from "@/components/Picture";
 import { DonateBand, PageHero, SectionHead } from "@/components/ui";
 import { site } from "@/config/site";
 import { history, team } from "@/content/equipe";
+import { localizeImage, stock } from "@/content/images";
 import { partners } from "@/content/partenaires";
 import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
@@ -14,7 +14,7 @@ export async function generateMetadata() {
   const { locale, t } = await i18n();
   return pageMetadata({
     title: t("Qui sommes-nous ?", "About us"),
-    description: t("Mission, vision, valeurs et méthode d'action de la Fondation Horizon Solidaire au Sénégal.", "Mission, vision, values and way of working of Fondation Horizon Solidaire in Senegal."),
+    description: t("1782 Agro Business, entreprise individuelle agricole au Sénégal : cultures, maraîchage, élevage et vente de bétail, et actions solidaires.", "1782 Agro Business, an agricultural sole proprietorship in Senegal: crops, market gardening, livestock farming and sales, and solidarity actions."),
     path: "/qui-sommes-nous",
     locale,
   });
@@ -23,58 +23,52 @@ export async function generateMetadata() {
 export default async function AboutPage() {
   const { locale, t } = await i18n();
   const { legal } = site;
-  const tc = t("À compléter par la fondation", "To be provided by the foundation");
   const values = [
-    { icon: "handshake", title: t("Solidarité", "Solidarity"), text: t("Nous croyons à la force de l'entraide et du collectif.", "We believe in the strength of mutual aid and of working together.") },
-    { icon: "shield", title: t("Intégrité", "Integrity"), text: t("Nous rendons compte de nos actions et de l'usage des fonds.", "We report on our actions and on how funds are used.") },
-    { icon: "users", title: t("Respect et dignité", "Respect and dignity"), text: t("Chaque personne accompagnée est actrice de son propre parcours.", "Every person we support is in charge of their own path.") },
-    { icon: "developpement", title: t("Durabilité", "Sustainability"), text: t("Nous privilégions des solutions qui durent et respectent l'environnement.", "We favour solutions that last and respect the environment.") },
-  ];
-  const method = [
-    { title: t("Écouter", "Listen"), text: t("Identifier les besoins avec les communautés, les autorités locales et les acteurs de terrain.", "Identify needs with communities, local authorities and people on the ground.") },
-    { title: t("Concevoir", "Design"), text: t("Définir des objectifs mesurables, un budget et un calendrier pour chaque projet.", "Set measurable goals, a budget and a timeline for each project.") },
-    { title: t("Agir", "Act"), text: t("Mettre en œuvre avec des partenaires locaux et des bénévoles, au plus près des bénéficiaires.", "Carry out the work with local partners and volunteers, as close as possible to the people concerned.") },
-    { title: t("Rendre compte", "Report"), text: t("Mesurer les résultats et publier les informations financières et les rapports.", "Measure results and publish financial information and reports.") },
+    { icon: "culture", title: t("Le travail bien fait", "Work done well"), text: t("Des cultures et un élevage suivis avec soin, du champ à la vente.", "Crops and livestock looked after with care, from the field to the sale.") },
+    { icon: "handshake", title: t("La parole donnée", "Keeping our word"), text: t("Des prix et des disponibilités annoncés clairement, sans surprise.", "Prices and availability stated clearly, with no surprises.") },
+    { icon: "solidarite", title: t("La solidarité", "Solidarity"), text: t("Une partie de notre énergie va à des actions d'entraide.", "Part of our energy goes into mutual-aid actions.") },
+    { icon: "shield", title: t("La transparence", "Transparency"), text: t("Les dons sont suivis à part des ventes, et leur usage est publié.", "Donations are tracked separately from sales, and how they are used is published.") },
   ];
   return (
     <>
       <PageHero
         title={t("Qui sommes-nous ?", "About us")}
-        eyebrow={t("La fondation", "The foundation")}
-        lead={t("Une fondation engagée au Sénégal pour l'éducation, la santé, la solidarité et le développement durable des communautés.", "A foundation committed in Senegal to education, health, solidarity and the sustainable development of communities.")}
+        eyebrow={t("L'entreprise", "The business")}
+        lead={t("1782 Agro Business est une entreprise individuelle agricole au Sénégal : cultures, maraîchage, élevage et vente de bétail.", "1782 Agro Business is an agricultural sole proprietorship in Senegal: crops, market gardening, livestock farming and sales.")}
         crumbs={[{ label: t("Qui sommes-nous ?", "About us") }]}
       />
 
-      <section className="section" aria-labelledby="mission">
+      <section className="section" aria-labelledby="presentation">
         <div className="container split">
           <div className="reveal">
-            <p className="eyebrow">{t("Mission et vision", "Mission and vision")}</p>
-            <h2 id="mission">{t("Notre raison d'être", "Why we exist")}</h2>
-            <h3>{t("Mission", "Mission")}</h3>
+            <p className="eyebrow">{t("Présentation", "Who we are")}</p>
+            <h2 id="presentation">{t("Une exploitation agricole tournée vers sa communauté", "A farm that looks after its community")}</h2>
             <p>
               {t(
-                "Améliorer durablement les conditions de vie des personnes et des communautés vulnérables au Sénégal, à travers l'éducation, la santé, l'aide humanitaire, la solidarité et le développement local.",
-                "To lastingly improve the living conditions of vulnerable people and communities in Senegal, through education, health, humanitarian aid, solidarity and local development.",
+                "1782 Agro Business travaille la terre et élève du bétail. L'entreprise produit des récoltes et des légumes frais, élève des animaux et les vend aux particuliers comme aux professionnels.",
+                "1782 Agro Business farms the land and raises livestock. The business grows crops and fresh vegetables, raises animals and sells them to households and professionals alike.",
               )}
             </p>
-            <h3>{t("Vision", "Vision")}</h3>
             <p>
-              {locale === "en"
-                ? `A Senegal where everyone can learn, receive care, be protected and take part in the development of their community. Our motto sums it up: “${site.en.motto}”.`
-                : `Un Sénégal où chacun peut apprendre, se soigner, être protégé et participer au développement de sa communauté. Notre devise le résume : « ${site.motto} ».`}
+              {t(
+                "À côté de cette activité, l'entreprise mène des actions solidaires. Elles sont financées par des dons, reçus par virement et enregistrés à part des ventes.",
+                "Alongside this business, the company carries out solidarity actions. They are funded by donations, received by bank transfer and recorded separately from sales.",
+              )}
             </p>
-            <p className="small muted">{t("Textes proposés à partir de l'identité de la fondation, à valider par ses instances.", "Texts drafted from the foundation's identity, to be approved by its governing bodies.")}</p>
+            <p className="row-wrap mt-3">
+              <Link href="/nos-activites" className="btn">{t("Nos activités", "What we do")}</Link>
+              <Link href="/actions-solidaires" className="btn btn-outline">{t("Nos actions solidaires", "Our solidarity actions")}</Link>
+            </p>
           </div>
-          <div className="center reveal">
-            <Logo size="lg" />
-            <p className="small muted mt-2">{site.logo.src ? t("Le logo officiel de la fondation.", "The foundation's official logo.") : t("Emplacement réservé au logo officiel de la fondation.", "Space reserved for the foundation's official logo.")}</p>
+          <div className="rounded-media reveal">
+            <Picture image={{ ...localizeImage(stock.agricultrices, locale), isIllustration: true }} ratio="4 / 3" />
           </div>
         </div>
       </section>
 
       <section className="section section-warm" aria-labelledby="valeurs">
         <div className="container">
-          <SectionHead eyebrow={t("Nos valeurs", "Our values")} title={t("Ce qui guide chacune de nos actions", "What guides everything we do")} id="valeurs" />
+          <SectionHead eyebrow={t("Nos valeurs", "Our values")} title={t("Ce qui guide notre travail", "What guides our work")} id="valeurs" />
           <div className="grid grid-4">
             {values.map((v) => (
               <div key={v.title} className="card reveal">
@@ -87,24 +81,10 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="methode">
-        <div className="container container-narrow">
-          <SectionHead eyebrow={t("Méthode d'action", "Our method")} title={t("Comment nous travaillons", "How we work")} id="methode" />
-          <ol className="steps reveal">
-            {method.map((m) => (
-              <li key={m.title}>
-                <h3>{m.title}</h3>
-                <p>{m.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="section section-warm" aria-labelledby="historique">
-        <div className="container container-narrow">
-          <SectionHead eyebrow={t("Historique", "History")} title={t("Notre parcours", "Our journey")} id="historique" />
-          {history.length > 0 ? (
+      {history.length > 0 ? (
+        <section className="section" aria-labelledby="historique">
+          <div className="container container-narrow">
+            <SectionHead eyebrow={t("Historique", "History")} title={t("Notre parcours", "Our journey")} id="historique" />
             <ol className="steps">
               {history.map((h) => (
                 <li key={h.date + h.text}>
@@ -113,16 +93,14 @@ export default async function AboutPage() {
                 </li>
               ))}
             </ol>
-          ) : (
-            <ToComplete block label={t("Historique daté de la fondation à compléter (création, étapes clés)", "Dated history of the foundation to be provided (creation, key milestones)")} />
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      ) : null}
 
-      <section className="section" aria-labelledby="equipe">
-        <div className="container">
-          <SectionHead eyebrow={t("Gouvernance", "Governance")} title={t("Responsables et équipe", "Leaders and team")} id="equipe" />
-          {team.length > 0 ? (
+      {team.length > 0 ? (
+        <section className="section section-warm" aria-labelledby="equipe">
+          <div className="container">
+            <SectionHead eyebrow={t("L'équipe", "The team")} title={t("Qui fait vivre l'exploitation", "The people behind the farm")} id="equipe" />
             <div className="grid grid-4">
               {team.map((m) => (
                 <div key={m.name} className="card center reveal">
@@ -136,48 +114,34 @@ export default async function AboutPage() {
                 </div>
               ))}
             </div>
-          ) : (
-            <ToComplete block label={t("Noms, rôles et photos des responsables à fournir (avec leur accord de publication)", "Names, roles and photos of the leaders to be provided (with their consent to publication)")} />
-          )}
-        </div>
-      </section>
-
-      <section className="section section-warm" aria-labelledby="statut">
-        <div className="container container-narrow">
-          <SectionHead eyebrow={t("Informations légales", "Legal information")} title={t("Statut juridique et enregistrement", "Legal status and registration")} id="statut" />
-          {legal.inCreation ? (
-            <div style={{ marginBottom: 16 }}>
-            <Notice tone="info" title={t("Fondation en cours de création", "Foundation being set up")}>
-              <p>
-                {t(
-                  "La Fondation Horizon Solidaire est en cours de création. Ses démarches d'enregistrement ne sont pas encore terminées : les informations légales ci-dessous seront publiées dès réception des documents officiels.",
-                  "Fondation Horizon Solidaire is currently being set up. Its registration process is not yet complete: the legal information below will be published once the official documents are received.",
-                )}
-              </p>
-            </Notice>
-            </div>
-          ) : null}
-          <dl className="info-list reveal">
-            <div><dt>{t("Forme juridique", "Legal form")}</dt><dd><ValueOr value={legal.legalForm} label={tc} /></dd></div>
-            <div><dt>{t("N° d'enregistrement", "Registration number")}</dt><dd><ValueOr value={legal.registrationNumber} label={tc} /></dd></div>
-            <div><dt>{t("Autorité d'enregistrement", "Registration authority")}</dt><dd><ValueOr value={legal.registrationAuthority} label={tc} /></dd></div>
-            <div><dt>NINEA</dt><dd><ValueOr value={legal.ninea} label={tc} /></dd></div>
-            <div><dt>{t("Date de création", "Date founded")}</dt><dd><ValueOr value={legal.foundedOn ? formatDate(legal.foundedOn, locale) : null} label={tc} /></dd></div>
-            <div><dt>{t("Siège", "Head office")}</dt><dd><ValueOr value={legal.headquarters} label={tc} /></dd></div>
-            <div><dt>{t("Zones d'intervention", "Areas of work")}</dt><dd><ValueOr value={site.interventionZones.length ? site.interventionZones.join(", ") : null} label={tc} /></dd></div>
-          </dl>
-          <div className="mt-3">
-            <Notice tone="info">
-              <p>{t("Ces informations sont publiées uniquement à partir de documents officiels transmis par la fondation.", "This information is published only from official documents provided by the foundation.")}</p>
-            </Notice>
           </div>
+        </section>
+      ) : null}
+
+      <section className="section" aria-labelledby="statut">
+        <div className="container container-narrow">
+          <SectionHead eyebrow={t("Informations légales", "Legal information")} title={t("Statut de l'entreprise", "Business status")} id="statut" />
+          <dl className="info-list reveal">
+            <div><dt>{t("Dénomination", "Name")}</dt><dd>{site.name}</dd></div>
+            {legal.legalForm ? <div><dt>{t("Forme juridique", "Legal form")}</dt><dd>{t(legal.legalForm, "Sole proprietorship (entreprise individuelle)")}</dd></div> : null}
+            {legal.foundedOn ? <div><dt>{t("Date de création", "Date founded")}</dt><dd>{formatDate(legal.foundedOn, locale)}</dd></div> : null}
+            {legal.headquarters ? <div><dt>{t("Localisation", "Location")}</dt><dd>{legal.headquarters}</dd></div> : null}
+            {site.interventionZones.length ? <div><dt>{t("Zones d'activité", "Areas of activity")}</dt><dd>{site.interventionZones.join(", ")}</dd></div> : null}
+            <div><dt>{t("Pays", "Country")}</dt><dd>{t(site.country, site.en.country)}</dd></div>
+          </dl>
+          <p className="small muted mt-3">
+            {t(
+              "Les dons faits à l'entreprise pour ses actions solidaires ne donnent droit à aucun reçu fiscal : 1782 Agro Business n'est ni une association ni une fondation.",
+              "Donations made to the business for its solidarity actions do not entitle you to a tax receipt: 1782 Agro Business is neither an association nor a foundation.",
+            )}
+          </p>
         </div>
       </section>
 
       {partners.length > 0 ? (
         <section className="section" aria-labelledby="partenaires">
           <div className="container">
-            <SectionHead eyebrow={t("Ils nous soutiennent", "They support us")} title={t("Nos partenaires", "Our partners")} id="partenaires" />
+            <SectionHead eyebrow={t("Ils travaillent avec nous", "They work with us")} title={t("Nos partenaires", "Our partners")} id="partenaires" />
             <ul className="grid grid-4" role="list">
               {partners.map((p) => (
                 <li key={p.name} className="card center">{p.url ? <a href={p.url} rel="noopener noreferrer">{p.name}</a> : p.name}</li>
@@ -189,8 +153,8 @@ export default async function AboutPage() {
 
       <section className="section-tight">
         <div className="container">
-          <DonateBand title={t("Rejoignez le mouvement", "Join the movement")} text={t("Donateurs, bénévoles et partenaires : chacun peut contribuer à construire un avenir durable.", "Donors, volunteers and partners: everyone can help build a sustainable future.")} />
-          <p className="center mt-3"><Link href="/engagez-vous" className="link-arrow">{t("Découvrir les façons de s'engager", "Discover ways to get involved")}</Link></p>
+          <DonateBand />
+          <p className="center mt-3"><Link href="/engagez-vous" className="link-arrow">{t("Partenariats et bénévolat", "Partnerships and volunteering")}</Link></p>
         </div>
       </section>
     </>

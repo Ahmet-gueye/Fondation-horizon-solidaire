@@ -42,7 +42,7 @@ export default async function DonPage({ params, searchParams }: { params: Promis
       </dl>
 
       <div className="row-wrap">
-        {don.status === "verifie" ? <Link className="btn btn-outline" href={`/admin/dons/${don.id}/recu`}>Reçu de don (imprimer ou PDF)</Link> : null}
+        {don.status === "verifie" ? <Link className="btn btn-outline" href={`/admin/dons/${don.id}/recu`}>Attestation de réception (imprimer ou PDF)</Link> : null}
       </div>
       {admin && don.status !== "annule" ? <DonActions donId={don.id} version={don.version} canVerify={don.status === "enregistre"} canCancel /> : null}
       {don.status === "enregistre" && !don.proofId ? <p className="small muted">Conseil : joignez un justificatif avant la vérification, pour pouvoir justifier ce don plus tard.</p> : null}

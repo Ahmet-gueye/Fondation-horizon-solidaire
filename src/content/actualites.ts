@@ -9,7 +9,7 @@ import { localizeImage, stock } from "./images";
  * Ajoutez vos articles réels avec `isExample: false`.
  */
 
-export type NewsCategory = "Vie de la fondation" | "Projets" | "Appels" | "Rapports";
+export type NewsCategory = "Vie de l'exploitation" | "Projets" | "Appels" | "Rapports";
 
 export type Article = {
   slug: string;
@@ -27,7 +27,7 @@ export type Article = {
 };
 
 const categoryEn: Record<NewsCategory, string> = {
-  "Vie de la fondation": "Foundation life",
+  "Vie de l'exploitation": "Life on the farm",
   Projets: "Projects",
   Appels: "Calls for support",
   Rapports: "Reports",
@@ -37,12 +37,12 @@ const articles: Article[] = [
   {
     slug: "exemple-lancement-du-site",
     title: "Exemple d'article : présentation d'un nouveau programme",
-    category: "Vie de la fondation",
+    category: "Vie de l'exploitation",
     date: "2026-11-01",
     summary:
       "Cet article fictif montre la mise en page d'une actualité. Remplacez-le par une information réelle et datée.",
     body: [
-      "Ce texte est un exemple de démonstration. Il ne relate aucune action réelle de la Fondation Horizon Solidaire.",
+      "Ce texte est un exemple de démonstration. Il ne relate aucune action réelle de 1782 Agro Business.",
       "Une actualité efficace répond à quelques questions simples : que s'est-il passé, où, quand, avec qui, et quel en est le résultat vérifiable ? Ajoutez si possible une photo dont vous avez le droit d'usage et le consentement des personnes reconnaissables.",
     ],
     image: { ...stock.celebration, isIllustration: true },
@@ -51,7 +51,7 @@ const articles: Article[] = [
       title: "Sample article: presenting a new programme",
       summary: "This fictional article shows how a news item is laid out. Replace it with real, dated news.",
       body: [
-        "This text is a demonstration example. It does not describe any real action of Fondation Horizon Solidaire.",
+        "This text is a demonstration example. It does not describe any real action of 1782 Agro Business.",
         "A good news item answers a few simple questions: what happened, where, when, with whom, and what is the verifiable result? If possible, add a photo you have the right to use, with the consent of anyone who can be recognised.",
       ],
     },
@@ -101,7 +101,7 @@ export function getArticle(slug: string, locale: Locale = "fr") {
   return getArticles(locale).find((a) => a.slug === slug);
 }
 
-export const newsCategories: NewsCategory[] = ["Vie de la fondation", "Projets", "Appels", "Rapports"];
+export const newsCategories: NewsCategory[] = ["Vie de l'exploitation", "Projets", "Appels", "Rapports"];
 export function newsCategoryLabel(c: NewsCategory, locale: Locale) {
   return locale === "en" ? categoryEn[c] : c;
 }

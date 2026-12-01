@@ -29,7 +29,11 @@ const nextConfig: NextConfig = {
       // Anciennes adresses des projets : les projets sont désormais des fiches gérées dans l'administration.
       { source: "/projets", destination: "/activites?type=projet", permanent: true },
       { source: "/projets/:slug", destination: "/activites/:slug", permanent: true },
-      { source: "/faire-un-don/simulation", destination: "/faire-un-don", permanent: false },
+      { source: "/faire-un-don/simulation", destination: "/actions-solidaires", permanent: false },
+      // Refonte 1782 Agro Business (décembre 2026) : anciennes adresses du site de la fondation.
+      { source: "/faire-un-don", destination: "/actions-solidaires", permanent: true },
+      { source: "/programmes", destination: "/nos-activites", permanent: true },
+      { source: "/programmes/:slug", destination: "/nos-activites", permanent: true },
     ];
   },
   async headers() {

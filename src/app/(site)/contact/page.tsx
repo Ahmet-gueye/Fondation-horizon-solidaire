@@ -11,15 +11,15 @@ export async function generateMetadata() {
   return pageMetadata({
     title: t("Contact", "Contact"),
     description: t(
-      "Contactez la Fondation Horizon Solidaire : demande générale, bénévolat, partenariat ou soutien à un projet.",
-      "Contact Fondation Horizon Solidaire: general enquiry, volunteering, partnership or support for a project.",
+      "Contactez 1782 Agro Business : commande, demande de prix, partenariat, don ou question sur nos actions solidaires.",
+      "Contact 1782 Agro Business: orders, price requests, partnerships, donations or questions about our solidarity actions.",
     ),
     path: "/contact",
     locale,
   });
 }
 
-const allowed = ["general", "benevolat", "partenariat", "projet"] as const;
+const allowed = ["general", "commande", "partenariat", "projet", "benevolat"] as const;
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
@@ -33,8 +33,8 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         title={t("Contactez-nous", "Contact us")}
         eyebrow={t("Échangeons", "Let's talk")}
         lead={t(
-          "Une question, une envie de vous engager, une idée de partenariat ? Écrivez-nous, nous vous répondrons.",
-          "A question, a wish to get involved, an idea for a partnership? Write to us and we will reply.",
+          "Une commande, une demande de prix, une idée de partenariat ou une question sur nos actions solidaires ? Écrivez-nous, nous vous répondrons.",
+          "An order, a price request, an idea for a partnership or a question about our solidarity actions? Write to us and we will reply.",
         )}
         crumbs={[{ label: t("Contact", "Contact") }]}
       />
@@ -43,7 +43,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           <ContactForm key={`${type}-${sujet}-${locale}`} locale={locale} initialType={type} initialMessage={sujet ? `${t("Au sujet de :", "About:")} ${sujet}\n\n` : ""} />
           <aside className="stack">
             <div className="summary">
-              <h2 style={{ fontSize: "1.25rem" }}>{t("Coordonnées de la fondation", "Foundation contact details")}</h2>
+              <h2 style={{ fontSize: "1.25rem" }}>{t("Nos coordonnées", "Our contact details")}</h2>
               <ul className="trust-list">
                 <li><Icon name="mail" /><span><EmailLinks emails={contact.emails} label={t("E-mail officiel à compléter", "Official email to be added")} /></span></li>
                 <li><Icon name="phone" /><span>{contact.phone ? <a href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a> : <ToComplete label={t("Téléphone à compléter", "Phone number to be added")} />}</span></li>

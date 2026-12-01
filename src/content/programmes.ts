@@ -2,22 +2,26 @@ import type { Locale } from "@/i18n";
 import { localizeImage, stock, type StockImage } from "./images";
 
 /**
- * Programmes de la fondation.
+ * Domaines d'activité de 1782 Agro Business, plus le domaine « Actions solidaires ».
  *
- * Les textes d'introduction décrivent le domaine d'action de manière générale.
- * Les champs factuels (zones, calendrier, budget, résultats, photos) restent vides
- * tant que la fondation ne les a pas fournis : ils s'affichent alors comme
- * « À compléter par la fondation ».
+ * Ce sont aussi les « domaines » proposés dans l'administration pour classer les fiches
+ * (activités, événements, projets, campagnes) : changer un `slug` détache les fiches existantes.
  *
- * `confirmed: false` = domaine non encore confirmé par la fondation :
- * il est masqué du site public (voir `getPublicProgrammes`).
+ * Les textes restent volontairement généraux : aucun chiffre, aucune culture précise, aucun lieu
+ * n'est affiché tant que l'exploitant ne les a pas fournis. Les détails réels (zones, calendrier,
+ * budget, résultats) se remplissent à partir des fiches publiées dans l'administration.
+ *
+ * `kind: "metier"` = activité commerciale (page « Nos activités ») ;
+ * `kind: "solidaire"` = actions solidaires financées par des dons (page « Actions solidaires »).
+ * `confirmed: false` = domaine masqué du site public.
  */
 
 export type Programme = {
   slug: string;
+  kind: "metier" | "solidaire";
   title: string;
   shortTitle: string;
-  icon: "education" | "sante" | "urgence" | "solidarite" | "autonomie" | "developpement" | "eau";
+  icon: "culture" | "elevage" | "maraichage" | "panier" | "solidarite";
   accent: "green" | "sun" | "blue" | "red" | "teal";
   summary: string;
   objective: string;
@@ -28,205 +32,127 @@ export type Programme = {
   budget: number | null; // en FCFA
   verifiedResults: string[];
   photos: { src: string; alt: string; caption?: string; consent: boolean }[];
-  /** Image d'illustration libre de droits (pas une photo de la fondation). */
+  /** Image d'illustration libre de droits (pas une photo de l'exploitation). */
   cover: StockImage | null;
   confirmed: boolean;
 };
 
+const empty = { audiences: [], zones: [], activities: [], timeline: null, budget: null, verifiedResults: [], photos: [] };
+
 export const programmes: Programme[] = [
   {
-    slug: "education",
-    title: "Éducation et réussite scolaire",
-    shortTitle: "Éducation",
-    icon: "education",
-    accent: "blue",
-    summary:
-      "Favoriser l'accès à l'école, le maintien des élèves en classe et de bonnes conditions d'apprentissage.",
-    objective:
-      "Permettre à chaque enfant et à chaque jeune de suivre une scolarité dans de bonnes conditions, quel que soit le revenu de sa famille.",
-    audiences: ["Élèves", "Familles", "Établissements scolaires"],
-    zones: [],
-    activities: [],
-    timeline: null,
-    budget: null,
-    verifiedResults: [],
-    photos: [],
-    cover: stock.formation,
-    confirmed: true,
-  },
-  {
-    slug: "sante",
-    title: "Santé et prévention",
-    shortTitle: "Santé",
-    icon: "sante",
-    accent: "red",
-    summary:
-      "Rapprocher les soins essentiels des familles et encourager les gestes de prévention au quotidien.",
-    objective:
-      "Améliorer l'accès aux soins de base et à l'information sanitaire, en lien avec les structures de santé existantes.",
-    audiences: ["Familles", "Femmes enceintes et jeunes enfants", "Personnes âgées"],
-    zones: [],
-    activities: [],
-    timeline: null,
-    budget: null,
-    verifiedResults: [],
-    photos: [],
-    cover: stock.soignant,
-    confirmed: true,
-  },
-  {
-    slug: "aide-humanitaire",
-    title: "Aide humanitaire et réponse aux urgences",
-    shortTitle: "Urgences",
-    icon: "urgence",
-    accent: "sun",
-    summary:
-      "Apporter une aide rapide et digne aux familles touchées par une crise : inondation, incendie, période de soudure.",
-    objective:
-      "Répondre aux besoins vitaux des ménages en situation d'urgence, en coordination avec les autorités et les acteurs locaux.",
-    audiences: ["Ménages sinistrés", "Personnes déplacées"],
-    zones: [],
-    activities: [],
-    timeline: null,
-    budget: null,
-    verifiedResults: [],
-    photos: [],
-    cover: stock.village,
-    confirmed: true,
-  },
-  {
-    slug: "solidarite",
-    title: "Solidarité communautaire et protection des personnes vulnérables",
-    shortTitle: "Solidarité",
-    icon: "solidarite",
-    accent: "teal",
-    summary:
-      "Renforcer l'entraide de proximité et accompagner les personnes isolées ou en situation de fragilité.",
-    objective:
-      "Protéger et soutenir les personnes vulnérables en s'appuyant sur les liens de solidarité qui font la force des communautés.",
-    audiences: ["Personnes en situation de handicap", "Orphelins et enfants vulnérables", "Personnes âgées isolées"],
-    zones: [],
-    activities: [],
-    timeline: null,
-    budget: null,
-    verifiedResults: [],
-    photos: [],
-    cover: stock.reunion,
-    confirmed: true,
-  },
-  {
-    slug: "autonomisation",
-    title: "Autonomisation économique des femmes et des jeunes",
-    shortTitle: "Autonomisation",
-    icon: "autonomie",
-    accent: "sun",
-    summary:
-      "Accompagner les femmes et les jeunes vers des revenus stables : formation, accompagnement, petits équipements.",
-    objective:
-      "Donner aux femmes et aux jeunes les moyens de créer ou de développer une activité génératrice de revenus.",
-    audiences: ["Femmes", "Jeunes", "Groupements et coopératives"],
-    zones: [],
-    activities: [],
-    timeline: null,
-    budget: null,
-    verifiedResults: [],
-    photos: [],
-    cover: stock.marche,
-    confirmed: true,
-  },
-  {
-    slug: "developpement-local",
-    title: "Développement local et projets durables",
-    shortTitle: "Développement",
-    icon: "developpement",
+    slug: "cultures",
+    kind: "metier",
+    title: "Cultures",
+    shortTitle: "Cultures",
+    icon: "culture",
     accent: "green",
-    summary:
-      "Soutenir des initiatives portées par les communautés elles-mêmes, pensées pour durer et respecter l'environnement.",
+    summary: "Des cultures de saison, travaillées au champ puis récoltées et proposées à la vente.",
     objective:
-      "Contribuer à des projets locaux utiles et durables, conçus et suivis avec les habitants.",
-    audiences: ["Communautés locales", "Associations de quartier", "Collectivités"],
-    zones: [],
-    activities: [],
-    timeline: null,
-    budget: null,
-    verifiedResults: [],
-    photos: [],
+      "Produire et vendre des récoltes de qualité, au rythme des saisons. Les cultures pratiquées, les surfaces et les périodes de récolte seront précisées ici à partir des informations de l'exploitation.",
+    ...empty,
     cover: stock.agricultrices,
     confirmed: true,
   },
   {
-    slug: "eau-hygiene-assainissement",
-    title: "Accès à l'eau, à l'hygiène et à l'assainissement",
-    shortTitle: "Eau et hygiène",
-    icon: "eau",
-    accent: "blue",
-    summary:
-      "Faciliter l'accès à une eau sûre et à des installations d'hygiène adaptées.",
+    slug: "maraichage",
+    kind: "metier",
+    title: "Culture maraîchère",
+    shortTitle: "Maraîchage",
+    icon: "maraichage",
+    accent: "sun",
+    summary: "Des légumes cultivés en maraîchage, récoltés frais pour les particuliers et les revendeurs.",
     objective:
-      "Améliorer durablement l'accès à l'eau potable et à l'assainissement pour les familles et les écoles.",
-    audiences: ["Familles", "Écoles", "Structures de santé"],
-    zones: [],
-    activities: [],
-    timeline: null,
-    budget: null,
-    verifiedResults: [],
-    photos: [],
+      "Fournir des légumes frais, récoltés au bon moment. Les légumes disponibles et les saisons de vente seront précisés ici à partir des informations de l'exploitation.",
+    ...empty,
+    // Pas de photo libre de droits de maraîchage sénégalais vérifiée pour l'instant : visuel à icône.
     cover: null,
-    // À passer à `true` uniquement si ce domaine fait partie des activités confirmées.
-    confirmed: false,
+    confirmed: true,
+  },
+  {
+    slug: "elevage",
+    kind: "metier",
+    title: "Élevage et vente de bétail",
+    shortTitle: "Bétail",
+    icon: "elevage",
+    accent: "red",
+    summary: "Un élevage suivi au quotidien et la vente de bétail, sur demande ou selon les disponibilités.",
+    objective:
+      "Élever et vendre du bétail en bonne santé. Les espèces, les disponibilités et les conditions de vente sont communiquées sur demande : contactez-nous pour connaître les animaux disponibles.",
+    ...empty,
+    cover: null,
+    confirmed: true,
+  },
+  {
+    slug: "autres-activites",
+    kind: "metier",
+    title: "Autres activités agricoles",
+    shortTitle: "Autres activités",
+    icon: "panier",
+    accent: "teal",
+    summary: "Des activités complémentaires de l'exploitation, présentées ici au fil de leur lancement.",
+    objective:
+      "Diversifier l'exploitation avec d'autres activités agricoles. Chacune sera présentée ici dès qu'elle sera lancée.",
+    ...empty,
+    cover: null,
+    confirmed: true,
+  },
+  {
+    slug: "actions-solidaires",
+    kind: "solidaire",
+    title: "Actions solidaires",
+    shortTitle: "Solidarité",
+    icon: "solidarite",
+    accent: "blue",
+    summary: "Des actions d'entraide menées autour de l'exploitation, financées par des dons suivis à part des ventes.",
+    objective:
+      "Mettre une partie de l'activité au service de la communauté. Chaque action est présentée avec son lieu, ses dates et, une fois validé, son budget ; les dons reçus sont enregistrés un par un.",
+    ...empty,
+    cover: stock.reunion,
+    confirmed: true,
   },
 ];
 
-/** Traductions anglaises des textes de présentation des programmes. */
+/** Traductions anglaises des textes de présentation. */
 const programmesEn: Record<string, Pick<Programme, "title" | "shortTitle" | "summary" | "objective" | "audiences">> = {
-  education: {
-    title: "Education and school success",
-    shortTitle: "Education",
-    summary: "Improving access to school, keeping pupils in class and providing good learning conditions.",
-    objective: "Enabling every child and young person to go to school in good conditions, whatever their family's income.",
-    audiences: ["Pupils", "Families", "Schools"],
+  cultures: {
+    title: "Crops",
+    shortTitle: "Crops",
+    summary: "Seasonal crops, grown in the field, then harvested and offered for sale.",
+    objective:
+      "Growing and selling quality harvests, following the seasons. The crops grown, the areas farmed and the harvest periods will be listed here from the farm's own information.",
+    audiences: [],
   },
-  sante: {
-    title: "Health and prevention",
-    shortTitle: "Health",
-    summary: "Bringing essential care closer to families and encouraging everyday preventive habits.",
-    objective: "Improving access to basic care and health information, working with existing health facilities.",
-    audiences: ["Families", "Pregnant women and young children", "Older people"],
+  maraichage: {
+    title: "Market gardening",
+    shortTitle: "Vegetables",
+    summary: "Vegetables grown in market gardens, harvested fresh for households and resellers.",
+    objective:
+      "Supplying fresh vegetables, harvested at the right time. The vegetables available and the selling seasons will be listed here from the farm's own information.",
+    audiences: [],
   },
-  "aide-humanitaire": {
-    title: "Humanitarian aid and emergency response",
-    shortTitle: "Emergencies",
-    summary: "Providing fast and dignified help to families hit by a crisis: floods, fires, the lean season.",
-    objective: "Meeting the vital needs of households in emergency situations, in coordination with the authorities and local actors.",
-    audiences: ["Affected households", "Displaced people"],
+  elevage: {
+    title: "Livestock farming and sales",
+    shortTitle: "Livestock",
+    summary: "Livestock cared for every day, and livestock sales on request or depending on availability.",
+    objective:
+      "Raising and selling healthy livestock. Species, availability and terms of sale are given on request: contact us to find out which animals are available.",
+    audiences: [],
   },
-  solidarite: {
-    title: "Community solidarity and protection of vulnerable people",
+  "autres-activites": {
+    title: "Other farming activities",
+    shortTitle: "Other activities",
+    summary: "Additional activities of the farm, presented here as they are launched.",
+    objective: "Diversifying the farm with other agricultural activities. Each one will be presented here once it is launched.",
+    audiences: [],
+  },
+  "actions-solidaires": {
+    title: "Solidarity actions",
     shortTitle: "Solidarity",
-    summary: "Strengthening local mutual support and helping people who are isolated or in a fragile situation.",
-    objective: "Protecting and supporting vulnerable people by building on the bonds of solidarity that make communities strong.",
-    audiences: ["People with disabilities", "Orphans and vulnerable children", "Isolated older people"],
-  },
-  autonomisation: {
-    title: "Economic empowerment of women and young people",
-    shortTitle: "Empowerment",
-    summary: "Helping women and young people towards a stable income: training, mentoring, small equipment.",
-    objective: "Giving women and young people the means to start or grow an income-generating activity.",
-    audiences: ["Women", "Young people", "Groups and cooperatives"],
-  },
-  "developpement-local": {
-    title: "Local development and sustainable projects",
-    shortTitle: "Development",
-    summary: "Supporting initiatives led by communities themselves, designed to last and to respect the environment.",
-    objective: "Contributing to useful and lasting local projects, designed and monitored together with residents.",
-    audiences: ["Local communities", "Neighbourhood associations", "Local authorities"],
-  },
-  "eau-hygiene-assainissement": {
-    title: "Access to water, hygiene and sanitation",
-    shortTitle: "Water and hygiene",
-    summary: "Improving access to safe water and suitable hygiene facilities.",
-    objective: "Lastingly improving access to drinking water and sanitation for families and schools.",
-    audiences: ["Families", "Schools", "Health facilities"],
+    summary: "Mutual-aid actions carried out around the farm, funded by donations tracked separately from sales.",
+    objective:
+      "Putting part of the business at the service of the community. Each action is presented with its place, its dates and, once validated, its budget; every donation received is recorded individually.",
+    audiences: [],
   },
 };
 
@@ -236,9 +162,17 @@ function localize(p: Programme, locale: Locale): Programme {
   return { ...p, ...(en ?? {}), cover: p.cover ? localizeImage(p.cover, locale) : null };
 }
 
+/** Tous les domaines publics (activités + actions solidaires), utilisés pour classer les fiches. */
 export function getPublicProgrammes(locale: Locale = "fr") {
   return programmes.filter((p) => p.confirmed).map((p) => localize(p, locale));
 }
+
+/** Les seules activités commerciales (page « Nos activités »). */
+export function getBusinessActivities(locale: Locale = "fr") {
+  return getPublicProgrammes(locale).filter((p) => p.kind === "metier");
+}
+
+export const SOLIDARITY_DOMAIN = "actions-solidaires";
 
 export function getProgramme(slug: string, locale: Locale = "fr") {
   return getPublicProgrammes(locale).find((p) => p.slug === slug);

@@ -2,15 +2,11 @@ import Image from "next/image";
 import { site } from "@/config/site";
 
 /**
- * Logo officiel de la fondation.
- * Tant que `site.logo.src` n'est pas renseigné, un emplacement clairement
- * identifié s'affiche à la place (le logo n'est jamais redessiné).
+ * Logo de l'entreprise. Tant que `site.logo.src` n'est pas renseigné (aucun logo fourni),
+ * un simple badge typographique « 1782 » s'affiche : ce n'est pas un logo dessiné, juste le nom.
  */
 export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
-  const { src, width, height, alt, full } = site.logo;
-  if (size === "lg" && full?.src) {
-    return <Image src={full.src} alt={alt} width={full.width} height={full.height} className="logo-full" sizes="(max-width: 600px) 90vw, 380px" />;
-  }
+  const { src, width, height, alt } = site.logo;
   if (src && width > 0 && height > 0) {
     const h = size === "lg" ? 120 : 48;
     return (
@@ -20,8 +16,8 @@ export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
     );
   }
   return (
-    <span className={`logo-slot${size === "lg" ? " logo-slot-lg" : ""}`} title="Emplacement du logo officiel (fichier à fournir)">
-      Logo à intégrer
+    <span className={`logo-text${size === "lg" ? " logo-text-lg" : ""}`} aria-hidden="true">
+      1782
     </span>
   );
 }

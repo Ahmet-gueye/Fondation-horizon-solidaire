@@ -7,9 +7,10 @@ import { Icon } from "./Icon";
 
 const TYPES = {
   general: ["Demande générale", "General enquiry"],
-  benevolat: ["Bénévolat", "Volunteering"],
+  commande: ["Commande ou demande de prix", "Order or price request"],
   partenariat: ["Partenariat", "Partnership"],
-  projet: ["Soutenir la fondation ou un projet", "Support the foundation or a project"],
+  projet: ["Don ou action solidaire", "Donation or solidarity action"],
+  benevolat: ["Bénévolat", "Volunteering"],
 } as const;
 type ContactType = keyof typeof TYPES;
 type Errors = Record<string, string>;
@@ -96,7 +97,7 @@ export function ContactForm({ initialType = "general", lockType = false, title, 
           <Icon name="check" />
           <div>
             <p><strong>{t("Merci, votre message a bien été envoyé.", "Thank you, your message has been sent.")}</strong></p>
-            <p>{t("L'équipe de la fondation vous répondra dans les meilleurs délais à l'adresse indiquée.", "The foundation's team will reply as soon as possible to the address you gave.")}</p>
+            <p>{t("Nous vous répondrons dans les meilleurs délais à l'adresse indiquée.", "We will reply as soon as possible to the address you gave.")}</p>
           </div>
         </div>
         <button type="button" className="btn btn-outline mt-2" onClick={() => { setState("idle"); startedAt.current = Date.now(); }}>{t("Envoyer un autre message", "Send another message")}</button>
@@ -145,7 +146,7 @@ export function ContactForm({ initialType = "general", lockType = false, title, 
           <input id={`${uid}-phone`} type="tel" inputMode="tel" autoComplete="tel" placeholder="+221 …" value={values.phone} onChange={set("phone")} aria-invalid={Boolean(errors.phone)} aria-describedby={desc("phone")} />
           {err("phone")}
         </div>
-        {type === "partenariat" || type === "projet" ? (
+        {type === "partenariat" || type === "projet" || type === "commande" ? (
           <div className="field">
             <label htmlFor={`${uid}-organisation`}>{t("Organisation", "Organisation")} {type === "partenariat" ? <span className="req" aria-hidden="true">*</span> : <span className="muted">{t("(facultatif)", "(optional)")}</span>}</label>
             <input id={`${uid}-organisation`} type="text" autoComplete="organization" value={values.organisation} onChange={set("organisation")} aria-invalid={Boolean(errors.organisation)} aria-describedby={desc("organisation")} />

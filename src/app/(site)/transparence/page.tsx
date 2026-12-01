@@ -10,10 +10,10 @@ import { pageMetadata } from "@/lib/seo";
 export async function generateMetadata() {
   const { locale, t } = await i18n();
   return pageMetadata({
-    title: t("Transparence et rapports", "Transparency and reports"),
+    title: t("Transparence des dons", "Donation transparency"),
     description: t(
-      "Comment les dons sont reçus, affectés, utilisés et contrôlés. Rapports annuels, bilans financiers et budgets de projets.",
-      "How donations are received, allocated, used and checked. Annual reports, financial statements and project budgets.",
+      "Comment les dons faits à 1782 Agro Business pour ses actions solidaires sont reçus, enregistrés à part des ventes, utilisés et rendus publics.",
+      "How donations made to 1782 Agro Business for its solidarity actions are received, recorded separately from sales, used and made public.",
     ),
     path: "/transparence",
     locale,
@@ -28,36 +28,36 @@ export default async function TransparencyPage() {
       title: t("Réception du don", "Receiving the donation"),
       text:
         t(
-          "Les dons se font par virement sur le compte bancaire indiqué sur la page « Nous soutenir ». Un don n'est enregistré comme reçu qu'une fois le virement constaté sur le relevé du compte.",
-          "Donations are made by bank transfer to the bank account shown on the “Support us” page. A donation is only recorded as received once the transfer appears on the account statement.",
+          "Les dons se font par virement sur le compte bancaire indiqué sur la page « Actions solidaires ». Un don n'est enregistré comme reçu qu'une fois le virement constaté sur le relevé du compte.",
+          "Donations are made by bank transfer to the bank account shown on the “Solidarity actions” page. A donation is only recorded as received once the transfer appears on the account statement.",
         ),
     },
     {
-      title: t("Enregistrement et affectation", "Recording and allocation"),
+      title: t("Enregistrement à part des ventes", "Recorded separately from sales"),
       text: t(
-        "Chaque don reçoit une référence unique. Il est affecté au projet ou au programme choisi, ou aux besoins prioritaires s'il n'est pas affecté.",
-        "Each donation receives a unique reference. It is allocated to the chosen project or programme, or to priority needs if none was chosen.",
+        "Le compte bancaire est celui de l'entreprise, mais chaque don est inscrit dans un registre des dons distinct, avec sa référence unique et le justificatif du virement. Il n'est jamais compté comme une vente. Il est affecté à l'action ou à la campagne choisie, ou aux actions solidaires prioritaires.",
+        "The bank account is the business account, but each donation is entered in a separate donation register, with its unique reference and the transfer record. It is never counted as a sale. It is allocated to the chosen action or campaign, or to the priority solidarity actions.",
       ),
     },
     {
       title: t("Décision et engagement", "Decision and commitment"),
       text: t(
-        "Les dépenses sont engagées selon le budget du projet, validé au préalable, et justifiées par des pièces comptables.",
-        "Spending follows the project budget, approved in advance, and is backed by accounting records.",
+        "Les dons servent uniquement aux actions solidaires, jamais à l'activité agricole ou commerciale. Les dépenses suivent le budget de l'action et sont justifiées par des pièces.",
+        "Donations are used only for solidarity actions, never for the farming or commercial business. Spending follows the action's budget and is backed by receipts.",
       ),
     },
     {
       title: t("Mise en œuvre sur le terrain", "Work on the ground"),
       text: t(
-        "Les actions sont menées avec les partenaires locaux et les bénéficiaires, avec un suivi des étapes.",
-        "Actions are carried out with local partners and the people concerned, with each step monitored.",
+        "Les actions sont menées avec les personnes concernées et les relais locaux, avec un suivi des étapes.",
+        "Actions are carried out with the people concerned and local contacts, with each step monitored.",
       ),
     },
     {
       title: t("Compte rendu public", "Public reporting"),
       text: t(
-        "Les montants reçus, les dépenses et les résultats sont publiés sur les fiches d'activités et de campagnes et dans les rapports, uniquement après validation par la fondation, avec leur date de mise à jour.",
-        "Amounts received, spending and results are published on the activity and campaign pages and in the reports, only after validation by the foundation, with the date they were updated.",
+        "Les montants reçus, les dépenses et les résultats sont publiés sur les fiches des actions et dans les bilans ci-dessous, une fois vérifiés, avec leur date de mise à jour.",
+        "Amounts received, spending and results are published on the action pages and in the reports below, once checked, with the date they were updated.",
       ),
     },
   ];
@@ -65,13 +65,13 @@ export default async function TransparencyPage() {
   return (
     <>
       <PageHero
-        title={t("Transparence et rapports", "Transparency and reports")}
-        eyebrow={t("Rendre des comptes", "Accountability")}
+        title={t("Transparence des dons", "Donation transparency")}
+        eyebrow={t("Actions solidaires", "Solidarity actions")}
         lead={t(
-          "La confiance se construit avec des informations vérifiables. Voici comment chaque don est suivi, et où consulter nos documents.",
-          "Trust is built on verifiable information. Here is how each donation is tracked, and where to find our documents.",
+          "Les dons financent uniquement nos actions solidaires et sont suivis à part des ventes. Voici comment chaque don est suivi, et où consulter les bilans.",
+          "Donations fund only our solidarity actions and are tracked separately from sales. Here is how each donation is tracked, and where to find the reports.",
         )}
-        crumbs={[{ label: t("Transparence", "Transparency") }]}
+        crumbs={[{ href: "/actions-solidaires", label: t("Actions solidaires", "Solidarity actions") }, { label: t("Transparence", "Transparency") }]}
       >
         <p className="small muted mt-2">
           {t("Dernière mise à jour de cette page :", "This page was last updated:")}{" "}
@@ -89,8 +89,8 @@ export default async function TransparencyPage() {
           </ol>
           <p className="small muted mt-3">
             {t(
-              "Processus présenté à titre de cadre ; ses modalités précises (validation, contrôle, frais de fonctionnement) seront détaillées dans la politique de dons de la fondation.",
-              "This process is presented as a framework; its exact terms (approval, checks, running costs) will be set out in the foundation's donation policy.",
+              "Processus présenté à titre de cadre ; ses modalités précises seront détaillées dans les conditions de don.",
+              "This process is presented as a framework; its exact terms will be set out in the donation terms.",
             )}
           </p>
         </div>
@@ -100,9 +100,9 @@ export default async function TransparencyPage() {
         <div className="container">
           <SectionHead
             eyebrow={t("Documents", "Documents")}
-            title={t("Rapports, bilans et politiques", "Reports, statements and policies")}
+            title={t("Bilans des dons et des actions", "Donation and action reports")}
             id="documents"
-            lead={t("Seuls des documents réels et validés par la fondation sont publiés ici.", "Only real documents validated by the foundation are published here.")}
+            lead={t("Seuls des documents réels et vérifiés sont publiés ici. Ils portent sur les dons et les actions solidaires, pas sur les comptes de l'activité commerciale.", "Only real, checked documents are published here. They cover donations and solidarity actions, not the accounts of the commercial business.")}
           />
           <div className="grid grid-2">
             {documentCategories.map((cat) => {
@@ -136,11 +136,11 @@ export default async function TransparencyPage() {
       <section className="section" aria-labelledby="fiscalite">
         <div className="container container-narrow stack">
           <h2 id="fiscalite">{t("Reçus et fiscalité", "Receipts and tax")}</h2>
-          <Notice tone="warn" title={t("Avertissement", "Please note")}>
+          <Notice tone="warn" title={t("Pas de reçu fiscal", "No tax receipt")}>
             <p>
               {t(
-                "La délivrance de reçus fiscaux et les éventuels avantages fiscaux liés à un don dépendent du statut juridique réel de la fondation et de la législation applicable dans votre pays de résidence. Aucune déductibilité n'est garantie à ce stade. Ces informations seront précisées par la fondation dès validation.",
-                "Whether tax receipts can be issued, and any tax benefit linked to a donation, depends on the foundation's actual legal status and on the law of your country of residence. No tax deductibility is guaranteed at this stage. The foundation will provide this information once confirmed.",
+                "1782 Agro Business est une entreprise individuelle, ni une association ni une fondation : les dons ne donnent droit à aucun reçu fiscal ni avantage fiscal. Sur demande, une simple attestation de réception du don peut vous être remise.",
+                "1782 Agro Business is a sole proprietorship, not an association or a foundation: donations do not entitle you to a tax receipt or any tax benefit. On request, you can receive a simple confirmation that your donation was received.",
               )}
             </p>
           </Notice>

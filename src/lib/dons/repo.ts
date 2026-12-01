@@ -34,10 +34,13 @@ export async function getDon(id: string) {
   return getStore().get<DonData>(C, id);
 }
 
-/** Affectations possibles : besoins prioritaires, programmes, campagnes (fiches de type campagne). */
+/**
+ * Affectations possibles. Un don ne finance que des actions solidaires, jamais l'activité commerciale :
+ * actions solidaires en général, domaine « Actions solidaires », ou une campagne (fiche de type campagne).
+ */
 export async function allocationOptions() {
-  const options: { value: string; label: string }[] = [{ value: "general", label: "Besoins prioritaires (non affecté)" }];
-  for (const p of getPublicProgrammes()) options.push({ value: `programme:${p.slug}`, label: `Programme : ${p.title}` });
+  const options: { value: string; label: string }[] = [{ value: "general", label: "Actions solidaires prioritaires (non affecté)" }];
+  for (const p of getPublicProgrammes()) if (p.kind === "solidaire") options.push({ value: `programme:${p.slug}`, label: `Programme : ${p.title}` });
   try {
     for (const f of await listFiches()) if (f.type === "campagne" && f.slug) options.push({ value: `campagne:${f.slug}`, label: `Campagne : ${f.title}` });
   } catch {

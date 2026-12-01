@@ -10,7 +10,7 @@ import { localizeImage, stock } from "./images";
  *   (`consent: true` obligatoire pour publier) ;
  * - lieu et date seulement s'ils sont connus ;
  * - `isIllustration: true` pour toute image qui n'est pas une photo authentique
- *   d'une action de la fondation (elle sera signalée comme telle).
+ *   de l'exploitation (elle sera signalée comme telle).
  *
  * Les éléments `isExample: true` sont des emplacements de démonstration.
  */
@@ -54,7 +54,6 @@ const items: GalleryItem[] = [
   ill("ill-7", stock.celebration, "Événements"),
   ill("ill-8", stock.pecheurs, "Événements"),
   ill("ill-9", stock.goree, "Événements"),
-  { id: "video-presentation", type: "video", src: "/videos/presentation-fondation.mp4", poster: "/videos/presentation-fondation-poster.jpg", alt: "Vidéo de présentation de la Fondation Horizon Solidaire", caption: "Vidéo de présentation de la fondation : mission, valeurs, programmes et engagement (animation)", category: "Événements", place: null, date: null, consent: true, isIllustration: true, isExample: false },
 ];
 
 export const galleryCategories: GalleryCategory[] = ["Éducation", "Santé", "Solidarité", "Événements"];

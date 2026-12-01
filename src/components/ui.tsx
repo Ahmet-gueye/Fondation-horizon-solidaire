@@ -7,6 +7,7 @@ import { i18n } from "@/i18n/server";
 import { Icon } from "./Icon";
 import { ExampleBadge, MediaSlot } from "./Markers";
 import { Picture } from "./Picture";
+import { ProgrammeVisual } from "./fiches";
 
 export async function Breadcrumbs({ items }: { items: { href?: string; label: string }[] }) {
   const { t } = await i18n();
@@ -89,11 +90,13 @@ export async function ProgrammeCard({ programme }: { programme: Programme }) {
     <article className="card card-link reveal">
       {programme.cover ? (
         <div className="card-media"><Picture image={{ ...programme.cover, isIllustration: true }} caption={false} /></div>
-      ) : null}
+      ) : (
+        <div className="card-media"><ProgrammeVisual programme={programme} /></div>
+      )}
       <div className={`icon-tile accent-${programme.accent}`}>
         <Icon name={programme.icon} />
       </div>
-      <h3><Link href={`/programmes/${programme.slug}`}>{programme.title}</Link></h3>
+      <h3><Link href={programme.kind === "solidaire" ? "/actions-solidaires" : `/nos-activites/${programme.slug}`}>{programme.title}</Link></h3>
       <p>{programme.summary}</p>
       <div className="card-foot">
         <span className="link-arrow" aria-hidden="true">{t("Découvrir", "Discover")}</span>
@@ -129,18 +132,18 @@ export async function DonateBand({ title, text }: { title?: string; text?: strin
   return (
     <div className="cta-band reveal">
       <div>
-        <h2>{title ?? t("Votre soutien change des trajectoires", "Your support changes lives")}</h2>
+        <h2>{title ?? t("Soutenez nos actions solidaires", "Support our solidarity actions")}</h2>
         <p>
           {text ??
             t(
-              "Faites un don par virement bancaire, et suivez l'utilisation des fonds sur la page Transparence.",
-              "Give by bank transfer, and follow how funds are used on the Transparency page.",
+              "Faites un don par virement bancaire. Les dons sont suivis à part des ventes et servent uniquement aux actions solidaires.",
+              "Give by bank transfer. Donations are tracked separately from sales and are used only for solidarity actions.",
             )}
         </p>
       </div>
       <div className="cta-actions">
-        <Link href="/faire-un-don" className="btn btn-sun"><Icon name="heart" />{t("Nous soutenir", "Support us")}</Link>
-        <Link href="/transparence" className="btn btn-light">{t("Comment les dons sont utilisés", "How donations are used")}</Link>
+        <Link href="/actions-solidaires#don" className="btn btn-sun"><Icon name="heart" />{t("Faire un don", "Donate")}</Link>
+        <Link href="/transparence" className="btn btn-light">{t("Comment les dons sont suivis", "How donations are tracked")}</Link>
       </div>
     </div>
   );

@@ -13,8 +13,8 @@ export async function generateMetadata() {
   return pageMetadata({
     title: t("Galerie", "Gallery"),
     description: t(
-      "Photos et vidéos des actions de la Fondation Horizon Solidaire, publiées avec le consentement des personnes.",
-      "Photos and videos of the work of Fondation Horizon Solidaire, published with the consent of the people shown.",
+      "Photos et vidéos de l'exploitation 1782 Agro Business et de ses actions solidaires, publiées avec le consentement des personnes.",
+      "Photos and videos of the 1782 Agro Business farm and its solidarity actions, published with the consent of the people shown.",
     ),
     path: "/galerie",
     locale,
@@ -45,7 +45,7 @@ function Item({ item, locale, t }: { item: GalleryItem; locale: Locale; t: T }) 
         {item.author ? (
           <span className="muted small">
             {t("Photo :", "Photo:")} {item.page ? <a href={item.page} target="_blank" rel="noopener noreferrer">{item.author} / {item.source}</a> : item.author}.{" "}
-            {t("Ne représente pas une action de la fondation.", "Does not show an action of the foundation.")}
+            {t("Ne représente pas l'exploitation.", "Does not show the farm.")}
           </span>
         ) : null}
         {item.place || item.date ? (
@@ -82,8 +82,8 @@ export default async function GalleryPage() {
               </p>
               <p>
                 {t(
-                  "Les images actuellement affichées sont des illustrations libres de droits (Unsplash, Pexels) : elles ne montrent pas des actions de la fondation et seront remplacées par ses propres photos.",
-                  "The images currently shown are royalty-free illustrations (Unsplash, Pexels): they do not show the foundation's work and will be replaced by its own photos.",
+                  "Les images actuellement affichées sont des illustrations libres de droits (Unsplash, Pexels) : elles ne montrent pas l'exploitation et seront remplacées par ses propres photos.",
+                  "The images currently shown are royalty-free illustrations (Unsplash, Pexels): they do not show the farm and will be replaced by its own photos.",
                 )}
               </p>
             </Notice>
