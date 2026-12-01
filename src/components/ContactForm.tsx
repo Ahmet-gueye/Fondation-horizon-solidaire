@@ -8,6 +8,7 @@ import { Icon } from "./Icon";
 const TYPES = {
   general: ["Demande générale", "General enquiry"],
   commande: ["Commande ou demande de prix", "Order or price request"],
+  devis: ["Demande de devis (bâtiment)", "Quote request (building work)"],
   partenariat: ["Partenariat", "Partnership"],
   projet: ["Don ou action solidaire", "Donation or solidarity action"],
   benevolat: ["Bénévolat", "Volunteering"],
@@ -146,7 +147,7 @@ export function ContactForm({ initialType = "general", lockType = false, title, 
           <input id={`${uid}-phone`} type="tel" inputMode="tel" autoComplete="tel" placeholder="+221 …" value={values.phone} onChange={set("phone")} aria-invalid={Boolean(errors.phone)} aria-describedby={desc("phone")} />
           {err("phone")}
         </div>
-        {type === "partenariat" || type === "projet" || type === "commande" ? (
+        {type === "partenariat" || type === "projet" || type === "commande" || type === "devis" ? (
           <div className="field">
             <label htmlFor={`${uid}-organisation`}>{t("Organisation", "Organisation")} {type === "partenariat" ? <span className="req" aria-hidden="true">*</span> : <span className="muted">{t("(facultatif)", "(optional)")}</span>}</label>
             <input id={`${uid}-organisation`} type="text" autoComplete="organization" value={values.organisation} onChange={set("organisation")} aria-invalid={Boolean(errors.organisation)} aria-describedby={desc("organisation")} />

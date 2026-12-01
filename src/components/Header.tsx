@@ -167,6 +167,10 @@ export function Header({ locale }: { locale: Locale }) {
           <Icon name="mail" />
           {t("Commander ou demander un prix", "Order or ask for a price")}
         </Link>
+        <Link href="/contact?type=devis" className="btn btn-outline btn-block mt-2">
+          <Icon name="batiment" />
+          {t("Devis travaux du bâtiment", "Quote for building work")}
+        </Link>
       </div>
     </header>
   );

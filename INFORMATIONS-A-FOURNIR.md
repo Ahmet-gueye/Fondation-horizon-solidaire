@@ -20,10 +20,13 @@ Le site n'invente aucune information sur l'entreprise. Tant qu'un élément manq
 - Légumes produits en maraîchage → domaine `maraichage`
 - Espèces élevées et conditions de vente du bétail → domaine `elevage`
 - Contenu des « autres activités » → domaine `autres-activites`
+- Bâtiment (domaine `batiment`) : corps de métier réellement proposés, zones d'intervention, références et photos de chantiers réels (avec accord des clients). En attendant, une icône s'affiche
 - Zones d'activité (commune ou région, jamais une adresse personnelle) → `site.interventionZones`, `site.legal.headquarters`
 - Chiffres vérifiés (hectares, têtes de bétail…) : la section reste masquée tant qu'ils sont vides → `site.impact`
 
 ## 3. Photos
+
+Les visuels transmis en décembre 2026 (élevage, maraîchage, cultures et serres, vue de ferme) sont placés comme **illustrations** des activités (`public/images/activites/`, `visuels` dans `src/content/images.ts`), signalés « Image d'illustration ». Ils ne sont jamais utilisés dans « Réalisations ». Les deux bannières portaient un autre logo et le slogan « Cultivons aujourd'hui, nourrissons demain » : seule la partie photo a été gardée.
 
 Les images actuelles sont des illustrations libres de droits (Unsplash, Pexels), signalées comme telles.
 À fournir : photos réelles des champs, du maraîchage, du bétail et des actions solidaires, avec l'accord

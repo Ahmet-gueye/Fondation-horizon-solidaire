@@ -27,7 +27,7 @@ export async function Picture({
       {caption && ill && image.author ? (
         <figcaption className="picture-credit">
           {t("Photo :", "Photo:")} {image.page ? <a href={image.page} target="_blank" rel="noopener noreferrer">{image.author}{image.source ? ` / ${image.source}` : ""}<span className="visually-hidden"> {t("(nouvel onglet)", "(new tab)")}</span></a> : image.author}.{" "}
-          {t("Ne représente pas l'exploitation.", "Does not show the farm.")}
+          {t("Ne représente pas l'exploitation ni ses chantiers.", "Does not show the company's own farm or sites.")}
         </figcaption>
       ) : null}
     </figure>

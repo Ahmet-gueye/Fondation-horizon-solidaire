@@ -1,5 +1,5 @@
 /**
- * Configuration générale du site de 1782 Agro Business (entreprise individuelle agricole, Sénégal).
+ * Configuration générale du site de 1782 Agro Business (entreprise individuelle : agriculture, élevage, bâtiment ; Sénégal).
  * Le dépôt s'appelle encore « Fondation Horizon Solidaire » : c'était le premier projet de site.
  *
  * RÈGLE D'OR : ne renseignez ici que des informations vérifiées.
@@ -41,13 +41,13 @@ export const site = {
   motto: "Entreprendre, investir et agir pour le développement",
   country: "Sénégal",
   description:
-    "1782 Agro Business est une entreprise individuelle sénégalaise engagée dans le développement économique et social : activités agricoles et programme d'actions sociales Horizon Solidaire.",
+    "1782 Agro Business est une entreprise individuelle sénégalaise engagée dans le développement économique et social : agriculture, élevage, bâtiment et programme d'actions sociales Horizon Solidaire.",
   /** Versions anglaises de la devise et de la présentation. */
   en: {
     motto: "Building businesses, investing and acting for development",
     country: "Senegal",
     description:
-      "1782 Agro Business is a Senegalese sole proprietorship committed to economic and social development: farming activities and the Horizon Solidaire social action programme.",
+      "1782 Agro Business is a Senegalese sole proprietorship committed to economic and social development: farming, livestock, building work and the Horizon Solidaire social action programme.",
   },
 
   /**

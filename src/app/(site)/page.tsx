@@ -58,14 +58,14 @@ export default async function HomePage() {
         <div className="container">
           <SectionHead
             eyebrow={t("Nos activités", "What we do")}
-            title={t("Une entreprise ancrée dans l'agriculture", "A business rooted in farming")}
+            title={t("Agriculture, élevage et bâtiment", "Farming, livestock and building work")}
             id="activites-title"
             lead={t(
-              "Cultures, maraîchage, élevage et vente de bétail : nos secteurs d'activité, ouverts aux partenariats et aux investissements.",
-              "Crops, market gardening, livestock farming and sales: our business sectors, open to partnerships and investment.",
+              "Cultures, maraîchage, élevage et vente de bétail, travaux du bâtiment : nos secteurs d'activité, ouverts aux partenariats et aux investissements.",
+              "Crops, market gardening, livestock farming and sales, building work: our business sectors, open to partnerships and investment.",
             )}
           />
-          <div className="grid grid-2">
+          <div className="grid grid-3">
             {activities.map((p) => (
               <ProgrammeCard key={p.slug} programme={p} />
             ))}
@@ -107,7 +107,7 @@ export default async function HomePage() {
       {showImpact() ? (
         <section className="section section-green" aria-labelledby="impact-title">
           <div className="container">
-            <SectionHead eyebrow={t("En chiffres", "In figures")} title={t("L'exploitation en chiffres", "The farm in figures")} id="impact-title" />
+            <SectionHead eyebrow={t("En chiffres", "In figures")} title={t("L'entreprise en chiffres", "The company in figures")} id="impact-title" />
             <div className="reveal">
               <ImpactStats items={site.impact} />
             </div>

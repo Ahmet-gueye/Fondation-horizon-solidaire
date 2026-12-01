@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n";
-import { localizeImage, stock, type StockImage } from "./images";
+import { localizeImage, stock, visuels, type StockImage } from "./images";
 
 /**
  * Domaines d'activité de 1782 Agro Business (`kind: "metier"`) et domaines d'intervention du programme
@@ -35,12 +35,16 @@ export type Programme = {
   budget: number | null; // en FCFA
   verifiedResults: string[];
   photos: { src: string; alt: string; caption?: string; consent: boolean }[];
-  /** Image d'illustration libre de droits (pas une photo de l'exploitation). */
+  /** Image d'illustration (pas une photo de l'exploitation). */
   cover: StockImage | null;
+  /** Autres images d'illustration montrées en bas de la page de l'activité (jamais comme réalisations). */
+  illustrations: StockImage[];
+  /** Prestations proposées (ex. corps de métier du bâtiment). */
+  services: string[];
   confirmed: boolean;
 };
 
-const empty = { audiences: [], zones: [], activities: [], timeline: null, budget: null, verifiedResults: [], photos: [] };
+const empty = { audiences: [], zones: [], activities: [], timeline: null, budget: null, verifiedResults: [], photos: [], illustrations: [] as StockImage[], services: [] as string[] };
 
 export const programmes: Programme[] = [
   {
@@ -55,6 +59,7 @@ export const programmes: Programme[] = [
       "Produire et vendre des récoltes de qualité, au rythme des saisons. Les cultures pratiquées, les surfaces et les périodes de récolte seront précisées ici à partir des informations de l'exploitation.",
     ...empty,
     cover: stock.agricultrices,
+    illustrations: [visuels.culturesChamp, visuels.culturesSerre, visuels.culturesPlants, visuels.culturesHorsSol],
     confirmed: true,
   },
   {
@@ -68,8 +73,8 @@ export const programmes: Programme[] = [
     objective:
       "Fournir des légumes frais, récoltés au bon moment. Les légumes disponibles et les saisons de vente seront précisés ici à partir des informations de l'exploitation.",
     ...empty,
-    // Pas de photo libre de droits de maraîchage sénégalais vérifiée pour l'instant : visuel à icône.
-    cover: null,
+    cover: visuels.maraichageSalades,
+    illustrations: [visuels.maraichagePanier, visuels.fermeVue],
     confirmed: true,
   },
   {
@@ -83,7 +88,8 @@ export const programmes: Programme[] = [
     objective:
       "Élever et vendre du bétail en bonne santé. Les espèces, les disponibilités et les conditions de vente sont communiquées sur demande : contactez-nous pour connaître les animaux disponibles.",
     ...empty,
-    cover: null,
+    cover: visuels.elevageChevresMoutons,
+    illustrations: [visuels.elevageChevres, visuels.elevageVaches, visuels.elevagePoule],
     confirmed: true,
   },
   {
@@ -97,6 +103,22 @@ export const programmes: Programme[] = [
     objective:
       "Diversifier l'exploitation avec d'autres activités agricoles. Chacune sera présentée ici dès qu'elle sera lancée.",
     ...empty,
+    cover: visuels.fermeVue,
+    confirmed: true,
+  },
+  {
+    slug: "batiment",
+    kind: "metier",
+    title: "Bâtiment et travaux",
+    shortTitle: "Bâtiment",
+    icon: "batiment",
+    accent: "blue",
+    summary: "Maçonnerie, électricité, menuiserie, plomberie et autres travaux du bâtiment, sur devis.",
+    objective:
+      "Réaliser des travaux de construction, de rénovation et d'entretien pour les particuliers et les professionnels. Les zones d'intervention et les références de chantiers seront présentées ici à partir des informations de l'entreprise. Pour tout projet, demandez un devis.",
+    ...empty,
+    services: ["Maçonnerie", "Électricité", "Menuiserie", "Plomberie", "Autres travaux du bâtiment"],
+    // Pas encore de photo de chantier : visuel à icône.
     cover: null,
     confirmed: true,
   },
@@ -207,7 +229,7 @@ export const programmes: Programme[] = [
 ];
 
 /** Traductions anglaises des textes de présentation. */
-const programmesEn: Record<string, Pick<Programme, "title" | "shortTitle" | "summary" | "objective" | "audiences">> = {
+const programmesEn: Record<string, Pick<Programme, "title" | "shortTitle" | "summary" | "objective" | "audiences"> & { services?: string[] }> = {
   cultures: {
     title: "Crops",
     shortTitle: "Crops",
@@ -238,6 +260,15 @@ const programmesEn: Record<string, Pick<Programme, "title" | "shortTitle" | "sum
     summary: "Additional activities of the farm, presented here as they are launched.",
     objective: "Diversifying the farm with other agricultural activities. Each one will be presented here once it is launched.",
     audiences: [],
+  },
+  batiment: {
+    title: "Building and construction work",
+    shortTitle: "Building",
+    summary: "Masonry, electrical work, carpentry, plumbing and other building work, on quotation.",
+    objective:
+      "Carrying out construction, renovation and maintenance work for households and businesses. Service areas and project references will be presented here from the company's own information. For any project, ask for a quote.",
+    audiences: [],
+    services: ["Masonry", "Electrical work", "Carpentry and joinery", "Plumbing", "Other building work"],
   },
   "aide-familles": {
     title: "Help for families in need",
@@ -300,7 +331,7 @@ const programmesEn: Record<string, Pick<Programme, "title" | "shortTitle" | "sum
 function localize(p: Programme, locale: Locale): Programme {
   if (locale !== "en") return p;
   const en = programmesEn[p.slug];
-  return { ...p, ...(en ?? {}), cover: p.cover ? localizeImage(p.cover, locale) : null };
+  return { ...p, ...(en ?? {}), cover: p.cover ? localizeImage(p.cover, locale) : null, illustrations: p.illustrations.map((i) => localizeImage(i, locale)) };
 }
 
 /** Tous les domaines publics (activités + actions solidaires), utilisés pour classer les fiches. */

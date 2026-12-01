@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/config/site";
+import { domainHref, getBusinessActivities } from "@/content/programmes";
 import { i18n } from "@/i18n/server";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
@@ -25,6 +26,14 @@ export async function Footer() {
             </Link>
             <p className="footer-motto">{en ? `“${site.en.motto}”` : `« ${site.motto} »`}</p>
             <p className="small">{en ? site.en.description : site.description}</p>
+          </div>
+
+          <div>
+            <p className="footer-title">{t("Nos activités", "What we do")}</p>
+            <ul>
+              {getBusinessActivities(locale).map((a) => <li key={a.slug}><Link href={domainHref(a)}>{a.title}</Link></li>)}
+              <li><Link href="/contact?type=devis">{t("Demander un devis", "Request a quote")}</Link></li>
+            </ul>
           </div>
 
           <div>

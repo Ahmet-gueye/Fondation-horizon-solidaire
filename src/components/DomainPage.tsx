@@ -42,9 +42,13 @@ export async function DomainPage({ slug, kind }: { slug: string; kind: Kind }) {
   if (!p || p.kind !== kind) notFound();
   const social = kind === "solidaire";
   const parent = social ? { href: "/horizon-solidaire", label: "Horizon Solidaire" } : { href: "/nos-activites", label: t("Nos activités", "What we do") };
+  // Le bâtiment se traite sur devis ; les activités agricoles par commande ou demande de prix.
+  const quote = p.slug === "batiment";
+  const requestHref = `/contact?type=${quote ? "devis" : "commande"}&sujet=${encodeURIComponent(p.title)}`;
+  const requestLabel = quote ? t("Demander un devis", "Request a quote") : t("Commande ou demande de prix", "Order or price request");
   const primary = social
     ? { href: `/faire-un-don?domaine=${p.slug}`, icon: "heart", label: t("Soutenir ce domaine", "Support this area") }
-    : { href: `/contact?type=commande&sujet=${encodeURIComponent(p.title)}`, icon: "mail", label: t("Demander les disponibilités", "Ask what is available") };
+    : { href: requestHref, icon: "mail", label: quote ? t("Demander un devis", "Request a quote") : t("Demander les disponibilités", "Ask what is available") };
   const fiches = (await listPublicFiches()).filter((f) => f.domain === p.slug);
   const o = overview(fiches);
   const zones = p.zones.length ? p.zones : o.regions;
@@ -70,6 +74,13 @@ export async function DomainPage({ slug, kind }: { slug: string; kind: Kind }) {
               </>
             ) : null}
 
+            {p.services.length ? (
+              <>
+                <h2>{t("Nos prestations", "Our services")}</h2>
+                <ul className="chip-list">{p.services.map((a) => <li key={a}><Icon name={p.icon} />{a}</li>)}</ul>
+              </>
+            ) : null}
+
             <h2>{t("Réalisations", "Achievements")}</h2>
             {p.activities.length ? (
               <ul lang="fr">{p.activities.map((a) => <li key={a}>{a}</li>)}</ul>
@@ -85,8 +96,8 @@ export async function DomainPage({ slug, kind }: { slug: string; kind: Kind }) {
             ) : (
               <p>
                 {t(
-                  social ? "Les actions et campagnes de ce domaine seront présentées ici avec leurs dates, leur lieu, leurs photos et, une fois validés, leurs objectifs de collecte et leurs résultats." : "Les travaux, récoltes et événements de cette activité seront présentés ici avec leurs dates, leur lieu et leurs photos, dès leur publication.",
-                  social ? "The actions and campaigns in this area will be shown here with their dates, place, photos and, once validated, their fundraising goals and results." : "The work, harvests and events of this activity will be shown here with their dates, place and photos, as soon as they are published.",
+                  social ? "Les actions et campagnes de ce domaine seront présentées ici avec leurs dates, leur lieu, leurs photos et, une fois validés, leurs objectifs de collecte et leurs résultats." : quote ? "Les chantiers réalisés seront présentés ici avec leurs dates, leur lieu et leurs photos, dès leur publication." : "Les travaux, récoltes et événements de cette activité seront présentés ici avec leurs dates, leur lieu et leurs photos, dès leur publication.",
+                  social ? "The actions and campaigns in this area will be shown here with their dates, place, photos and, once validated, their fundraising goals and results." : quote ? "Completed projects will be shown here with their dates, place and photos, as soon as they are published." : "The work, harvests and events of this activity will be shown here with their dates, place and photos, as soon as they are published.",
                 )}
               </p>
             )}
@@ -117,7 +128,7 @@ export async function DomainPage({ slug, kind }: { slug: string; kind: Kind }) {
             <div className="summary">
               <div className="row-wrap" style={{ gap: 12, marginBottom: 14, flexWrap: "nowrap" }}>
                 <div className={`icon-tile accent-${p.accent}`}><Icon name={p.icon} /></div>
-                <h2 style={{ fontSize: "1.2rem", margin: 0 }}>{fiches.length ? t("En bref", "At a glance") : social ? t("Agir avec nous", "Get involved") : t("Acheter ou s'informer", "Buy or ask")}</h2>
+                <h2 style={{ fontSize: "1.2rem", margin: 0 }}>{fiches.length ? t("En bref", "At a glance") : social ? t("Agir avec nous", "Get involved") : quote ? t("Votre projet", "Your project") : t("Acheter ou s'informer", "Buy or ask")}</h2>
               </div>
               {fiches.length ? (
                 <dl>
@@ -131,8 +142,8 @@ export async function DomainPage({ slug, kind }: { slug: string; kind: Kind }) {
               ) : (
                 <p className="small">
                   {t(
-                    social ? "Vous souhaitez soutenir ce domaine, signaler un besoin ou proposer un partenariat ? Écrivez-nous ou appelez-nous." : "Vous souhaitez connaître les disponibilités, passer commande ou proposer un partenariat ? Écrivez-nous ou appelez-nous.",
-                    social ? "Would you like to support this area, report a need or suggest a partnership? Write to us or call us." : "Would you like to know what is available, place an order or suggest a partnership? Write to us or call us.",
+                    social ? "Vous souhaitez soutenir ce domaine, signaler un besoin ou proposer un partenariat ? Écrivez-nous ou appelez-nous." : quote ? "Un projet de construction, de rénovation ou de dépannage ? Décrivez-le-nous pour recevoir un devis." : "Vous souhaitez connaître les disponibilités, passer commande ou proposer un partenariat ? Écrivez-nous ou appelez-nous.",
+                    social ? "Would you like to support this area, report a need or suggest a partnership? Write to us or call us." : quote ? "A construction, renovation or repair project? Describe it to us to receive a quote." : "Would you like to know what is available, place an order or suggest a partnership? Write to us or call us.",
                   )}
                 </p>
               )}
@@ -140,7 +151,7 @@ export async function DomainPage({ slug, kind }: { slug: string; kind: Kind }) {
                 {social ? (
                   <Link href={`/faire-un-don?domaine=${p.slug}`} className="btn btn-outline btn-block"><Icon name="heart" />{t("Faire un don", "Donate")}</Link>
                 ) : (
-                  <Link href={`/contact?type=commande&sujet=${encodeURIComponent(p.title)}`} className="btn btn-outline btn-block"><Icon name="mail" />{t("Commande ou demande de prix", "Order or price request")}</Link>
+                  <Link href={requestHref} className="btn btn-outline btn-block"><Icon name="mail" />{requestLabel}</Link>
                 )}
                 <Link href={`/contact?type=partenariat&sujet=${encodeURIComponent(p.title)}`} className="btn btn-outline btn-block"><Icon name="handshake" />{t("Proposer un partenariat", "Suggest a partnership")}</Link>
               </div>
@@ -148,6 +159,18 @@ export async function DomainPage({ slug, kind }: { slug: string; kind: Kind }) {
           </aside>
         </div>
       </section>
+
+      {p.illustrations.length > 0 ? (
+        <section className="section" aria-labelledby="en-images">
+          <div className="container">
+            <h2 id="en-images">{t("En images", "In pictures")}</h2>
+            <p className="muted">{t("Images d'illustration de l'activité : elles ne montrent pas l'exploitation ni des réalisations de l'entreprise.", "Illustrative images of this activity: they do not show the farm or the company's own work.")}</p>
+            <div className={`grid ${p.illustrations.length > 3 ? "grid-4" : "grid-3"} mt-3`}>
+              {p.illustrations.map((img) => <div key={img.src} className="rounded-media"><Picture image={{ ...img, isIllustration: true }} ratio="4 / 3" /></div>)}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {fiches.length > 0 ? (
         <section className="section section-warm" aria-labelledby="projets-programme">

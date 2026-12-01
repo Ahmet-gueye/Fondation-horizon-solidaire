@@ -11,15 +11,15 @@ export async function generateMetadata() {
   return pageMetadata({
     title: t("Contact", "Contact"),
     description: t(
-      "Contactez 1782 Agro Business : commande, demande de prix, partenariat, don ou question sur nos actions solidaires.",
-      "Contact 1782 Agro Business: orders, price requests, partnerships, donations or questions about our solidarity actions.",
+      "Contactez 1782 Agro Business : commande, demande de prix, devis pour des travaux du bâtiment, partenariat, don ou question sur Horizon Solidaire.",
+      "Contact 1782 Agro Business: orders, price requests, quotes for building work, partnerships, donations or questions about Horizon Solidaire.",
     ),
     path: "/contact",
     locale,
   });
 }
 
-const allowed = ["general", "commande", "partenariat", "projet", "benevolat"] as const;
+const allowed = ["general", "commande", "devis", "partenariat", "projet", "benevolat"] as const;
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
