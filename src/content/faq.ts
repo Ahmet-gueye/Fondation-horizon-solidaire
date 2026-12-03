@@ -23,7 +23,7 @@ export const faq: { question: string; answer: string }[] = [
   {
     question: "Comment faire un don ?",
     answer:
-      "Depuis la page « Faire un don » : choisissez un montant et une campagne, puis faites le virement sur le compte indiqué (Wave et Orange Money arriveront bientôt). Indiquez la référence donnée pour que votre don soit bien identifié. Le site n'encaisse rien lui-même.",
+      "Par virement bancaire sur le compte indiqué sur la page « Faire un don », depuis le Sénégal ou depuis l'étranger (virement SWIFT). Indiquez votre nom et, si vous le souhaitez, la campagne soutenue dans le motif du virement pour que votre don soit bien identifié. Le site n'encaisse rien lui-même.",
   },
   {
     question: "Mon don est-il mélangé avec les ventes ?",
@@ -62,7 +62,7 @@ export const faqEn: { question: string; answer: string }[] = [
   {
     question: "How can I donate?",
     answer:
-      "From the “Donate” page: choose an amount and a campaign, then make the transfer to the account shown (Wave and Orange Money are coming soon). Use the reference given so your donation can be identified. The website itself collects no money.",
+      "By bank transfer to the account shown on the “Donate” page, from Senegal or from abroad (SWIFT transfer). Put your name and, if you wish, the campaign you are supporting in the transfer reference so your donation can be identified. The website itself collects no money.",
   },
   {
     question: "Is my donation mixed with sales?",
@@ -101,7 +101,7 @@ export const faqEs: { question: string; answer: string }[] = [
   {
     question: "¿Cómo puedo hacer una donación?",
     answer:
-      "Desde la página «Hacer una donación»: elija un importe y una campaña y haga la transferencia a la cuenta indicada (Wave y Orange Money llegarán pronto). Indique la referencia que se le da para que su donación quede bien identificada. El propio sitio no cobra nada.",
+      "Por transferencia bancaria a la cuenta indicada en la página «Hacer una donación», desde Senegal o desde el extranjero (transferencia SWIFT). Indique su nombre y, si lo desea, la campaña que apoya en el concepto de la transferencia para que su donación quede bien identificada. El propio sitio no cobra nada.",
   },
   {
     question: "¿Se mezcla mi donación con las ventas?",
@@ -140,7 +140,7 @@ export const faqIt: { question: string; answer: string }[] = [
   {
     question: "Come posso fare una donazione?",
     answer:
-      "Dalla pagina «Fai una donazione»: scegli un importo e una campagna, poi effettua il bonifico sul conto indicato (Wave e Orange Money arriveranno presto). Indica il riferimento fornito affinché la tua donazione sia identificata correttamente. Il sito non incassa nulla direttamente.",
+      "Con un bonifico bancario sul conto indicato nella pagina «Fai una donazione», dal Senegal o dall'estero (bonifico SWIFT). Indica il tuo nome e, se vuoi, la campagna che sostieni nella causale del bonifico affinché la tua donazione sia identificata correttamente. Il sito non incassa nulla direttamente.",
   },
   {
     question: "La mia donazione viene mescolata con le vendite?",

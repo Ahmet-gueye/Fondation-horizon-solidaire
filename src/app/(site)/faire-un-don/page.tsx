@@ -1,13 +1,11 @@
 import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
-import { DonationForm } from "@/components/DonationForm";
 import { Icon } from "@/components/Icon";
 import { EmailLinks, Notice } from "@/components/Markers";
 import { PageHero } from "@/components/ui";
-import { bankAccount, bankAccountReady, internationalTransfer, internationalTransferReady, mobileMoney, suggestedAmounts } from "@/config/donations";
+import { bankAccount, bankAccountReady, internationalTransfer, internationalTransferReady } from "@/config/donations";
 import { site } from "@/config/site";
 import { i18n } from "@/i18n/server";
-import { availableMethods, publicAllocationOptions } from "@/lib/promesses/repo";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -17,8 +15,8 @@ export async function generateMetadata() {
   return pageMetadata({
     title: t("Faire un don", "Donate", "Hacer una donación", "Fai una donazione"),
     description: t(
-      "Soutenez Horizon Solidaire, le programme d'actions sociales de 1782 Agro Business : choisissez un montant et une campagne, puis faites votre don par virement.",
-      "Support Horizon Solidaire, the social action programme of 1782 Agro Business: choose an amount and a campaign, then give by bank transfer.", "Apoye a Horizon Solidaire, el programa de acción social de 1782 Agro Business: elija un importe y una campaña y haga su donación por transferencia.", "Sostieni Horizon Solidaire, il programma di azioni sociali di 1782 Agro Business: scegli un importo e una campagna, poi fai la tua donazione tramite bonifico.",
+      "Soutenez Horizon Solidaire, le programme d'actions sociales de 1782 Agro Business, par virement bancaire depuis le Sénégal ou depuis l'étranger.",
+      "Support Horizon Solidaire, the social action programme of 1782 Agro Business, by bank transfer from Senegal or from abroad.", "Apoye a Horizon Solidaire, el programa de acción social de 1782 Agro Business, por transferencia bancaria desde Senegal o desde el extranjero.", "Sostieni Horizon Solidaire, il programma di azioni sociali di 1782 Agro Business, con un bonifico bancario dal Senegal o dall'estero.",
     ),
     path: "/faire-un-don",
     locale,
@@ -26,23 +24,13 @@ export async function generateMetadata() {
 }
 
 /**
- * Faire un don. Le site n'encaisse rien et ne simule aucun paiement : il enregistre une intention de don et
- * indique les coordonnées (virement, ou Wave / Orange Money quand un numéro est configuré) et le motif.
+ * Faire un don. Le site n'encaisse rien et ne propose aucun formulaire : il affiche seulement les coordonnées
+ * bancaires (virement depuis le Sénégal et virement international SWIFT). Les dons réellement reçus sont saisis
+ * dans le registre « Dons reçus » de l'administration.
  */
-export default async function DonatePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function DonatePage() {
   const { locale, t } = await i18n();
-  const sp = await searchParams;
-  const options = await publicAllocationOptions(locale);
-  const wanted = typeof sp.campagne === "string" ? `campagne:${sp.campagne}` : typeof sp.domaine === "string" ? `programme:${sp.domaine}` : "general";
-  const initialAllocation = options.some((o) => o.value === wanted) ? wanted : "general";
   const ready = bankAccountReady();
-  const available = availableMethods();
-  const methods = (["virement", "wave", "orange_money"] as const).map((key) => ({
-    key,
-    available: available.includes(key) && (key !== "virement" || ready),
-    number: key === "virement" ? null : mobileMoney[key].number,
-    accountName: key === "virement" ? null : mobileMoney[key].accountName,
-  }));
   const bank = [
     { label: t("Titulaire du compte", "Account holder", "Titular de la cuenta", "Intestatario del conto"), value: bankAccount.holder, copy: false },
     { label: t("Banque", "Bank", "Banco", "Banca"), value: bankAccount.bank, copy: false },
@@ -68,24 +56,49 @@ export default async function DonatePage({ searchParams }: { searchParams: Promi
         title={t("Faire un don", "Donate", "Hacer una donación", "Fai una donazione")}
         eyebrow="Horizon Solidaire"
         lead={t(
-          "Votre don finance les actions sociales d'Horizon Solidaire, le programme de 1782 Agro Business. Choisissez un montant et la campagne à soutenir.",
-          "Your donation funds the social actions of Horizon Solidaire, the programme run by 1782 Agro Business. Choose an amount and the campaign to support.", "Su donación financia las acciones sociales de Horizon Solidaire, el programa de 1782 Agro Business. Elija un importe y la campaña que desea apoyar.", "La tua donazione finanzia le azioni sociali di Horizon Solidaire, il programma di 1782 Agro Business. Scegli un importo e la campagna da sostenere.",
+          "Votre don finance les actions sociales d'Horizon Solidaire, le programme de 1782 Agro Business. Pour donner, faites un virement bancaire sur le compte ci-dessous, du montant de votre choix.",
+          "Your donation funds the social actions of Horizon Solidaire, the programme run by 1782 Agro Business. To give, make a bank transfer of any amount to the account below.", "Su donación financia las acciones sociales de Horizon Solidaire, el programa de 1782 Agro Business. Para donar, haga una transferencia bancaria a la cuenta indicada a continuación, por el importe que desee.", "La tua donazione finanzia le azioni sociali di Horizon Solidaire, il programma di 1782 Agro Business. Per donare, fai un bonifico bancario sul conto qui sotto, dell'importo che preferisci.",
         )}
         crumbs={[{ href: "/horizon-solidaire", label: "Horizon Solidaire" }, { label: t("Faire un don", "Donate", "Hacer una donación", "Fai una donazione") }]}
       />
       <section className="section">
-        <div className="container split" style={{ alignItems: "start" }}>
+        <div className="container donate-layout">
           <div className="stack">
             {ready ? (
-              <DonationForm
-                locale={locale}
-                amounts={suggestedAmounts}
-                options={options}
-                initialAllocation={initialAllocation}
-                methods={methods}
-                bank={bank}
-                beneficiary={`${site.officialName} (${t("entreprise individuelle", "sole proprietorship", "empresa individual", "impresa individuale")})`}
-              />
+              <section className="summary" id="virement" aria-labelledby="virement-titre">
+                <h2 id="virement-titre" style={{ fontSize: "1.2rem" }}>{t("Virement bancaire", "Bank transfer", "Transferencia bancaria", "Bonifico bancario")}</h2>
+                <p className="small">
+                  {t(
+                    "Depuis le Sénégal, faites un virement du montant de votre choix vers le compte ci-dessous.",
+                    "From Senegal, transfer the amount of your choice to the account below.", "Desde Senegal, haga una transferencia por el importe que desee a la cuenta indicada a continuación.", "Dal Senegal, fai un bonifico dell'importo che preferisci sul conto qui sotto.",
+                  )}
+                </p>
+                <dl className="info-list">
+                  {bank.map((r) => (
+                    <div key={r.label}>
+                      <dt>{r.label}</dt>
+                      <dd className="row-wrap" style={{ justifyContent: "space-between" }}>
+                        <span style={{ fontFamily: r.copy ? "ui-monospace, monospace" : undefined, overflowWrap: "anywhere", fontWeight: r.copy ? 700 : undefined }}>{r.value}</span>
+                        {r.copy ? <CopyButton value={r.value} label={t("Copier", "Copy", "Copiar", "Copia")} copiedLabel={t("Copié", "Copied", "Copiado", "Copiato")} /> : null}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <ul className="small mt-2">
+                  <li>
+                    {t(
+                      "Motif du virement : indiquez votre nom et, si vous le souhaitez, la campagne que vous soutenez (par exemple « DON Horizon Solidaire, Prénom Nom »). Sans précision, le don va aux besoins prioritaires.",
+                      "Transfer reference: give your name and, if you wish, the campaign you are supporting (for example “DON Horizon Solidaire, First Last”). Without further detail, the donation goes to the most urgent needs.", "Concepto de la transferencia: indique su nombre y, si lo desea, la campaña que apoya (por ejemplo, «DON Horizon Solidaire, Nombre Apellido»). Sin más precisión, la donación se destina a las necesidades prioritarias.", "Causale del bonifico: indica il tuo nome e, se vuoi, la campagna che sostieni (per esempio «DON Horizon Solidaire, Nome Cognome»). Senza altre indicazioni, la donazione va ai bisogni prioritari.",
+                    )}
+                  </li>
+                  <li>
+                    {t(
+                      "Vous souhaitez une attestation de réception ? Écrivez-nous après votre virement en indiquant la date et le montant.",
+                      "Would you like a confirmation of receipt? Write to us after your transfer with the date and amount.", "¿Desea un certificado de recepción? Escríbanos después de su transferencia indicando la fecha y el importe.", "Vuoi un'attestazione di ricevimento? Scrivici dopo il bonifico indicando la data e l'importo.",
+                    )}
+                  </li>
+                </ul>
+              </section>
             ) : (
               <div className="card">
                 <h2 style={{ fontSize: "1.35rem" }}>{t("Les coordonnées de paiement arrivent bientôt", "Payment details coming soon", "Los datos de pago estarán disponibles pronto", "Le coordinate di pagamento arriveranno presto")}</h2>
@@ -93,9 +106,6 @@ export default async function DonatePage({ searchParams }: { searchParams: Promi
                 <Link href="/contact?type=projet" className="btn"><Icon name="mail" />{t("Nous écrire", "Write to us", "Escribirnos", "Scrivici")}</Link>
               </div>
             )}
-          </div>
-
-          <aside className="stack">
             {swiftReady ? (
               <section className="summary" id="virement-international" aria-labelledby="virement-international-titre">
                 <h2 id="virement-international-titre" style={{ fontSize: "1.2rem" }}>{t("Virement international (SWIFT)", "International transfer (SWIFT)", "Transferencia internacional (SWIFT)", "Bonifico internazionale (SWIFT)")}</h2>
@@ -127,13 +137,16 @@ export default async function DonatePage({ searchParams }: { searchParams: Promi
                   </li>
                   <li>
                     {t(
-                      "Référence du virement : indiquez le motif donné après le formulaire, ou à défaut votre nom, pour que votre don soit bien enregistré au registre des dons.",
-                      "Transfer reference: give the reference shown after the form, or otherwise your name, so that your donation is properly recorded in the donation register.", "Referencia de la transferencia: indique el concepto que se le da tras el formulario o, en su defecto, su nombre, para que su donación quede bien anotada en el registro de donaciones.", "Causale del bonifico: indica la causale fornita dopo il modulo o, in mancanza, il tuo nome, affinché la tua donazione venga registrata correttamente nel registro delle donazioni.",
+                      "Référence du virement : indiquez votre nom (et, si vous le souhaitez, la campagne soutenue) pour que votre don soit bien enregistré au registre des dons.",
+                      "Transfer reference: give your name (and, if you wish, the campaign you are supporting) so that your donation is properly recorded in the donation register.", "Referencia de la transferencia: indique su nombre (y, si lo desea, la campaña que apoya) para que su donación quede bien anotada en el registro de donaciones.", "Causale del bonifico: indica il tuo nome (e, se vuoi, la campagna che sostieni) affinché la tua donazione venga registrata correttamente nel registro delle donazioni.",
                     )}
                   </li>
                 </ul>
               </section>
             ) : null}
+          </div>
+
+          <aside className="stack">
 
             <Notice tone="info" title={t("Dons et ventes : séparés", "Donations and sales are kept apart", "Donaciones y ventas: por separado", "Donazioni e vendite: separate")}>
               <p className="mb-0">{t("Les dons arrivent sur le compte de l'entreprise, mais chacun est enregistré à part dans le registre des dons et sert uniquement à Horizon Solidaire.", "Donations arrive in the business account, but each one is recorded separately in the donation register and is used only for Horizon Solidaire.", "Las donaciones llegan a la cuenta de la empresa, pero cada una se anota aparte en el registro de donaciones y se destina únicamente a Horizon Solidaire.", "Le donazioni arrivano sul conto dell'impresa, ma ognuna è registrata a parte nel registro delle donazioni e serve unicamente a Horizon Solidaire.")}</p>
