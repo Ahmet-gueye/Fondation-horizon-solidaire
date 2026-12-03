@@ -112,20 +112,25 @@ Après modification : `npm run build` puis redémarrage (ou redéploiement).
 - **Vidéos** : utilisez une URL d'intégration `https://www.youtube-nocookie.com/embed/...` (déjà autorisée
   par la politique de sécurité du site, `next.config.ts`).
 
-### Langues : français et anglais
+### Langues : français, anglais, espagnol et italien
 
-Le site public existe en **français** (par défaut) et en **anglais**. Le visiteur change de langue avec le
-bouton FR / EN de l'en-tête ; son choix est gardé dans un petit cookie technique (`fhs_lang`), et les adresses
-des pages ne changent pas. L'espace d'administration reste en français.
+Le site public existe en **français** (par défaut), en **anglais**, en **espagnol** et en **italien**. Le visiteur
+change de langue avec le menu FR / EN / ES / IT de l'en-tête ; son choix est gardé dans un petit cookie technique
+(`fhs_lang`), et les adresses des pages ne changent pas. L'espace d'administration reste en français.
 
-- Textes des pages : écrits directement dans chaque page sous la forme `t("texte français", "English text")`
-  (fonction fournie par `src/i18n/server.ts`).
-- Programmes, FAQ, catégories, textes alternatifs des images : versions anglaises dans `src/content/`
-  (`programmesEn`, `faqEn`, champ `en` des actualités, `altEn` des images).
+- Textes des pages : écrits directement dans chaque page sous la forme
+  `t("texte français", "English text", "texto en español", "testo in italiano")` (fonction fournie par
+  `src/i18n/server.ts`). Les quatre langues sont obligatoires : `npm run typecheck` signale tout texte oublié.
+- Programmes, FAQ, catégories, textes alternatifs des images : traductions dans `src/content/`
+  (`programmesEn` / `programmesEs` / `programmesIt`, `faqEn` / `faqEs` / `faqIt`, champ `translations` des
+  actualités, `altEn` / `altEs` / `altIt` des images). Devise et présentation : `site.en`, `site.es`, `site.it`
+  dans `src/config/site.ts`.
 - Fiches d'activités saisies dans `/admin` : publiées telles qu'elles ont été écrites (en français) ;
-  en anglais, la page précise « This page was written in French ».
-- Les traductions anglaises ont été rédigées avec soin mais doivent être **relues** par une personne
-  compétente avant une communication officielle.
+  dans les autres langues, la page précise qu'elle a été rédigée en français.
+- Pour ajouter une langue : l'ajouter au type `Locale` et à `locales` dans `src/i18n/index.ts`, puis suivre les
+  erreurs de `npm run typecheck`.
+- Les traductions ont été rédigées avec soin mais doivent être **relues** par une personne compétente avant une
+  communication officielle.
 
 ## Espace d'administration
 
@@ -303,7 +308,7 @@ remis par la banque :
 
 **Virement international (SWIFT).** Quand l'IBAN et le BIC sont renseignés, la page « Faire un don » affiche un
 bloc « Virement international (SWIFT) » (bénéficiaire, banque, IBAN, BIC, devise, délai, frais, référence à
-indiquer), en français et en anglais. Les frais de réception prélevés par Coris Bank se renseignent dans
+indiquer), dans les quatre langues du site. Les frais de réception prélevés par Coris Bank se renseignent dans
 `internationalTransfer.receivingFees` (même fichier) ; tant qu'ils valent `null`, aucun montant n'est affiché.
 
 `foundersAccount: true` indique que le compte n'est pas encore au nom de la fondation (fondation en cours de

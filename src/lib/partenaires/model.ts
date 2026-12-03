@@ -3,6 +3,8 @@
  * Un partenaire n'est publié qu'avec l'accord écrit de l'organisation (`consent`) : jamais de faux partenaire.
  */
 
+import type { Locale } from "@/i18n";
+
 export const partnerCategories = {
   financier: "Partenaires financiers",
   sponsor: "Entreprises sponsors",
@@ -15,6 +17,12 @@ export const partnerCategoriesEn: Record<PartnerCategory, string> = {
   sponsor: "Sponsoring companies",
   association: "Partner associations",
   institutionnel: "Institutional partners",
+};
+export const partnerCategoriesByLocale: Record<Locale, Record<PartnerCategory, string>> = {
+  fr: partnerCategories,
+  en: partnerCategoriesEn,
+  es: { financier: "Socios financieros", sponsor: "Empresas patrocinadoras", association: "Asociaciones colaboradoras", institutionnel: "Socios institucionales" },
+  it: { financier: "Partner finanziari", sponsor: "Imprese sponsor", association: "Associazioni partner", institutionnel: "Partner istituzionali" },
 };
 
 export type PartnerInput = {

@@ -20,7 +20,8 @@ Le site n'invente aucune information sur l'entreprise. Tant qu'un élément manq
 - Légumes produits en maraîchage → domaine `maraichage`
 - Espèces élevées et conditions de vente du bétail → domaine `elevage`
 - Contenu des « autres activités » → domaine `autres-activites`
-- Bâtiment (domaine `batiment`) : corps de métier réellement proposés, zones d'intervention, références et photos de chantiers réels (avec accord des clients). En attendant, une icône s'affiche
+- Bâtiment (domaine `batiment`) : corps de métier réellement proposés, zones d'intervention, références et photos de chantiers réels (avec accord des clients). En attendant, des visuels d'illustration transmis par l'entreprise s'affichent (maçon, menuisier, plombiers, électricien, carreleur)
+- Exportation de produits halieutiques (domaine `produits-halieutiques`) : produits proposés, conditionnements, pays de destination, conditions de vente, agréments ou certifications réellement obtenus, photos réelles. En attendant, une photo d'illustration de pêcheurs s'affiche
 - Zones d'activité (commune ou région, jamais une adresse personnelle) → `site.interventionZones`, `site.legal.headquarters`
 - Chiffres vérifiés (hectares, têtes de bétail…) : la section reste masquée tant qu'ils sont vides → `site.impact`
 

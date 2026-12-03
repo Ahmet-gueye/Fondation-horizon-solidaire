@@ -11,6 +11,7 @@ const paths: Record<string, React.ReactNode> = {
   batiment: (<><path d="M3 21h18" /><path d="M5 21V10l7-5 7 5v11" /><path d="M9 21v-5h6v5" /><path d="M5 13h14M9 10h6" /></>),
   elevage: (<><path d="M4 5c1 2.5 2.5 4 5 4h6c2.5 0 4-1.5 5-4" /><path d="M8 9v6.5a4 4 0 008 0V9" /><path d="M10 18h.01M14 18h.01M10.5 12.5h.01M13.5 12.5h.01" /></>),
   maraichage: (<><path d="M15.5 8.5L4 20s7-1.5 10.5-5c2-2 2-4.5 1-6.5z" /><path d="M15 9l3.5-3.5M15.5 5.5l1 2M18.5 8.5l-2-1" /></>),
+  poisson: (<><path d="M6 12c2.5-4 6-6 9.5-6 3 0 5 2.5 6.5 6-1.5 3.5-3.5 6-6.5 6-3.5 0-7-2-9.5-6z" /><path d="M6 12L2 8v8l4-4z" /><path d="M16.5 10.5h.01" /></>),
   panier: (<><path d="M3 10h18l-2 10H5L3 10z" /><path d="M8 10l4-6 4 6M9 14v3M15 14v3" /></>),
   facebook: (<path d="M14 21v-8h3l.5-3.5H14V7.5c0-1 .4-1.7 1.8-1.7H18V2.6c-.4 0-1.6-.1-2.9-.1-2.9 0-4.6 1.7-4.6 4.8v2.2H7.5V13h3v8" />),
   instagram: (<><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></>),

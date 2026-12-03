@@ -1,6 +1,6 @@
-import type { Locale } from "@/i18n";
+import { intlTags, type Locale } from "@/i18n";
 
-const tag = (l: Locale) => (l === "en" ? "en-GB" : "fr-FR");
+const tag = (l: Locale) => intlTags[l];
 
 /** 25000 -> « 25 000 FCFA » (fr) ou « 25,000 FCFA » (en). */
 export function formatFCFA(amount: number, locale: Locale = "fr") {
@@ -8,7 +8,7 @@ export function formatFCFA(amount: number, locale: Locale = "fr") {
 }
 
 export function formatNumber(value: number, locale: Locale = "fr") {
-  return new Intl.NumberFormat(tag(locale), { maximumFractionDigits: 0 }).format(value);
+  return new Intl.NumberFormat(tag(locale), { maximumFractionDigits: 0, useGrouping: "always" }).format(value);
 }
 
 /** « 2026-11-25 » -> « 25 novembre 2026 » / « 25 November 2026 ». */

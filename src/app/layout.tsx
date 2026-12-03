@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit, Source_Sans_3 } from "next/font/google";
-import { site } from "@/config/site";
+import { site, siteText } from "@/config/site";
+import { ogLocales } from "@/i18n";
 import { getLocale } from "@/i18n/server";
 import "./globals.css";
 
@@ -18,18 +19,19 @@ const sourceSans = Source_Sans_3({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const en = (await getLocale()) === "en";
+  const locale = await getLocale();
+  const text = siteText(locale);
   return {
     metadataBase: new URL(site.url),
     title: {
-      default: `${site.name} | ${en ? site.en.motto : site.motto}`,
+      default: `${site.name} | ${text.motto}`,
       template: `%s | ${site.name}`,
     },
-    description: en ? site.en.description : site.description,
+    description: text.description,
     applicationName: site.name,
     openGraph: {
       siteName: site.name,
-      locale: en ? "en_GB" : "fr_SN",
+      locale: ogLocales[locale],
       type: "website",
       ...(site.shareImage
         ? { images: [{ url: site.shareImage, width: 1200, height: 630 }] }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, type ImpactIndicator } from "@/config/site";
+import { impactLabel, site, type ImpactIndicator } from "@/config/site";
 import { domainHref, type Programme } from "@/content/programmes";
 import type { Article } from "@/content/actualites";
 import { formatDate, formatNumber } from "@/lib/format";
@@ -12,9 +12,9 @@ import { ProgrammeVisual } from "./fiches";
 export async function Breadcrumbs({ items }: { items: { href?: string; label: string }[] }) {
   const { t } = await i18n();
   return (
-    <nav className="breadcrumbs" aria-label={t("Fil d'Ariane", "Breadcrumb")}>
+    <nav className="breadcrumbs" aria-label={t("Fil d'Ariane", "Breadcrumb", "Ruta de navegación", "Percorso di navigazione")}>
       <ol>
-        <li><Link href="/">{t("Accueil", "Home")}</Link></li>
+        <li><Link href="/">{t("Accueil", "Home", "Inicio", "Home")}</Link></li>
         {items.map((it, i) => (
           <li key={i}>
             {it.href && i < items.length - 1 ? <Link href={it.href}>{it.label}</Link> : <span aria-current="page">{it.label}</span>}
@@ -73,10 +73,10 @@ export async function ImpactStats({ items }: { items: ImpactIndicator[] }) {
               {s.suffix ?? ""}
             </span>
           ) : (
-            <span className="stat-pending">{t("Données à renseigner", "Figures to come")}</span>
+            <span className="stat-pending">{t("Données à renseigner", "Figures to come", "Datos pendientes", "Dati da inserire")}</span>
           )}
-          <span className="stat-label">{locale === "en" && s.labelEn ? s.labelEn : s.label}</span>
-          {s.value !== null && s.source ? <span className="stat-source">{t("Source :", "Source:")} {s.source}</span> : null}
+          <span className="stat-label">{impactLabel(s, locale)}</span>
+          {s.value !== null && s.source ? <span className="stat-source">{t("Source :", "Source:", "Fuente:", "Fonte:")} {s.source}</span> : null}
         </li>
       ))}
     </ul>
@@ -99,7 +99,7 @@ export async function ProgrammeCard({ programme }: { programme: Programme }) {
       <h3><Link href={domainHref(programme)}>{programme.title}</Link></h3>
       <p>{programme.summary}</p>
       <div className="card-foot">
-        <span className="link-arrow" aria-hidden="true">{t("Découvrir", "Discover")}</span>
+        <span className="link-arrow" aria-hidden="true">{t("Découvrir", "Discover", "Descubrir", "Scopri")}</span>
       </div>
     </article>
   );
@@ -113,11 +113,11 @@ export async function NewsCard({ article }: { article: Article }) {
         {article.image ? (
           <Picture image={article.image} caption={false} />
         ) : (
-          <MediaSlot label={t("Image de l'article à fournir", "Article image to come")} ratio="16 / 9" />
+          <MediaSlot label={t("Image de l'article à fournir", "Article image to come", "Imagen del artículo pendiente", "Immagine dell'articolo da fornire")} ratio="16 / 9" />
         )}
       </div>
       <div className="row-wrap">
-        {article.isExample ? <ExampleBadge label={t("Exemple fictif", "Fictional example")} /> : null}
+        {article.isExample ? <ExampleBadge label={t("Exemple fictif", "Fictional example", "Ejemplo ficticio", "Esempio fittizio")} /> : null}
         <span className="badge">{article.categoryLabel}</span>
       </div>
       <h3><Link href={`/actualites/${article.slug}`}>{article.title}</Link></h3>
@@ -132,18 +132,18 @@ export async function DonateBand({ title, text }: { title?: string; text?: strin
   return (
     <div className="cta-band reveal">
       <div>
-        <h2>{title ?? t("Soutenez Horizon Solidaire", "Support Horizon Solidaire")}</h2>
+        <h2>{title ?? t("Soutenez Horizon Solidaire", "Support Horizon Solidaire", "Apoye a Horizon Solidaire", "Sostieni Horizon Solidaire")}</h2>
         <p>
           {text ??
             t(
               "Chaque contribution, même modeste, aide une famille, un enfant ou une communauté. Les dons sont suivis à part des ventes et servent uniquement aux actions d'Horizon Solidaire.",
-              "Every contribution, however small, helps a family, a child or a community. Donations are tracked separately from sales and are used only for Horizon Solidaire actions.",
+              "Every contribution, however small, helps a family, a child or a community. Donations are tracked separately from sales and are used only for Horizon Solidaire actions.", "Cada contribución, por pequeña que sea, ayuda a una familia, a un niño o a una comunidad. Las donaciones se siguen aparte de las ventas y se destinan únicamente a las acciones de Horizon Solidaire.", "Ogni contributo, anche piccolo, aiuta una famiglia, un bambino o una comunità. Le donazioni sono seguite separatamente dalle vendite e servono unicamente alle azioni di Horizon Solidaire.",
             )}
         </p>
       </div>
       <div className="cta-actions">
-        <Link href="/faire-un-don" className="btn btn-sun"><Icon name="heart" />{t("Faire un don", "Donate")}</Link>
-        <Link href="/transparence" className="btn btn-light">{t("Comment les dons sont suivis", "How donations are tracked")}</Link>
+        <Link href="/faire-un-don" className="btn btn-sun"><Icon name="heart" />{t("Faire un don", "Donate", "Hacer una donación", "Fai una donazione")}</Link>
+        <Link href="/transparence" className="btn btn-light">{t("Comment les dons sont suivis", "How donations are tracked", "Cómo se hace el seguimiento de las donaciones", "Come vengono seguite le donazioni")}</Link>
       </div>
     </div>
   );
