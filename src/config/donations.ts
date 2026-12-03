@@ -37,10 +37,12 @@ export const bankAccount = {
 export const internationalTransfer = {
   /**
    * Frais prélevés par Coris Bank à la réception d'un virement venant de l'étranger, tels que communiqués par la
-   * banque (ex. { fr: "Environ 5 000 FCFA par virement reçu", en: "About 5,000 FCFA per transfer received" }).
+   * banque, dans les quatre langues du site (ex. { fr: "Environ 5 000 FCFA par virement reçu",
+   * en: "About 5,000 FCFA per transfer received", es: "Unos 5 000 FCFA por transferencia recibida",
+   * it: "Circa 5 000 FCFA per bonifico ricevuto" }).
    * Tant que la valeur est null, le site indique seulement que des frais peuvent s'appliquer, sans montant.
    */
-  receivingFees: null as { fr: string; en: string } | null,
+  receivingFees: null as { fr: string; en: string; es: string; it: string } | null,
 };
 
 /** Le bloc « Virement international (SWIFT) » peut-il être affiché ? */

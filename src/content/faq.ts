@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n";
+
 /**
  * Questions fréquentes. Les réponses restent générales et ne promettent rien
  * qui n'ait été vérifié (prix, délais, livraison). À relire par l'exploitant.
@@ -79,6 +81,86 @@ export const faqEn: { question: string; answer: string }[] = [
   },
 ];
 
-export function getFaq(locale: "fr" | "en") {
-  return (locale === "en" ? faqEn : faq).map((q) => ({ ...q }));
+/** Version espagnole (même ordre que la version française). */
+export const faqEs: { question: string; answer: string }[] = [
+  {
+    question: "¿Cómo puedo comprar sus productos o ganado?",
+    answer:
+      "Escríbanos mediante el formulario de contacto (opción «Pedido o consulta de precio») o llámenos. Le responderemos con la disponibilidad del momento y los precios.",
+  },
+  {
+    question: "¿Se puede pagar en el sitio?",
+    answer:
+      "No. El sitio no ofrece ningún pago en línea y nunca le pide sus datos bancarios. Las ventas se abonan directamente a la empresa.",
+  },
+  {
+    question: "¿Qué es Horizon Solidaire?",
+    answer:
+      "Es el programa de acción social de 1782 Agro Business: ayuda a familias necesitadas, a huérfanos y a niños, reparto de alimentos, acciones educativas y sanitarias. No es una fundación registrada. Cada acción se presenta en la página «Horizon Solidaire» con su lugar, sus fechas y, una vez validado, su presupuesto.",
+  },
+  {
+    question: "¿Cómo puedo hacer una donación?",
+    answer:
+      "Desde la página «Hacer una donación»: elija un importe y una campaña y haga la transferencia a la cuenta indicada (Wave y Orange Money llegarán pronto). Indique la referencia que se le da para que su donación quede bien identificada. El propio sitio no cobra nada.",
+  },
+  {
+    question: "¿Se mezcla mi donación con las ventas?",
+    answer:
+      "No. Las donaciones llegan a la cuenta de la empresa, pero cada una se anota aparte en un registro de donaciones, con su referencia. Se destinan únicamente a las acciones de Horizon Solidaire y nunca se contabilizan como ventas.",
+  },
+  {
+    question: "¿Recibiré un recibo fiscal?",
+    answer:
+      "No. Horizon Solidaire es una iniciativa de 1782 Agro Business, empresa individual, y no es ni una asociación ni una fundación registrada: una donación no da derecho a ningún recibo fiscal ni ventaja fiscal. Previa solicitud, podemos entregarle un simple certificado de recepción.",
+  },
+  {
+    question: "Mi organización desea colaborar con ustedes. ¿Qué debo hacer?",
+    answer:
+      "Preséntenos su organización y su idea de colaboración mediante el formulario de colaboración. Nos pondremos en contacto con usted para hablarlo.",
+  },
+];
+
+/** Version italienne (même ordre que la version française). */
+export const faqIt: { question: string; answer: string }[] = [
+  {
+    question: "Come posso acquistare i vostri prodotti o il bestiame?",
+    answer:
+      "Scrivici tramite il modulo di contatto (scegli «Ordine o richiesta di prezzo») oppure chiamaci. Ti risponderemo con le disponibilità del momento e i prezzi.",
+  },
+  {
+    question: "Si può pagare sul sito?",
+    answer:
+      "No. Il sito non offre alcun pagamento online e non chiede mai le tue coordinate bancarie. Le vendite si regolano direttamente con l'impresa.",
+  },
+  {
+    question: "Che cos'è Horizon Solidaire?",
+    answer:
+      "È il programma di azioni sociali di 1782 Agro Business: aiuto alle famiglie bisognose, agli orfani e ai bambini, distribuzione di generi alimentari, azioni educative e sanitarie. Non è una fondazione registrata. Ogni azione è presentata nella pagina «Horizon Solidaire» con il luogo, le date e, una volta convalidato, il budget.",
+  },
+  {
+    question: "Come posso fare una donazione?",
+    answer:
+      "Dalla pagina «Fai una donazione»: scegli un importo e una campagna, poi effettua il bonifico sul conto indicato (Wave e Orange Money arriveranno presto). Indica il riferimento fornito affinché la tua donazione sia identificata correttamente. Il sito non incassa nulla direttamente.",
+  },
+  {
+    question: "La mia donazione viene mescolata con le vendite?",
+    answer:
+      "No. Le donazioni arrivano sul conto dell'impresa, ma ognuna è registrata a parte in un registro delle donazioni, con il suo riferimento. Servono unicamente alle azioni di Horizon Solidaire e non sono mai conteggiate come vendite.",
+  },
+  {
+    question: "Riceverò una ricevuta fiscale?",
+    answer:
+      "No. Horizon Solidaire è un'iniziativa di 1782 Agro Business, impresa individuale, e non è né un'associazione né una fondazione registrata: una donazione non dà diritto ad alcuna ricevuta fiscale né ad alcun beneficio fiscale. Su richiesta possiamo rilasciarti una semplice attestazione di ricevimento.",
+  },
+  {
+    question: "La mia organizzazione vorrebbe lavorare con voi. Cosa fare?",
+    answer:
+      "Presentaci la tua organizzazione e la tua idea di collaborazione tramite il modulo di partnership. Ti ricontatteremo per parlarne.",
+  },
+];
+
+const faqByLocale: Record<Locale, { question: string; answer: string }[]> = { fr: faq, en: faqEn, es: faqEs, it: faqIt };
+
+export function getFaq(locale: Locale) {
+  return faqByLocale[locale].map((q) => ({ ...q }));
 }

@@ -6,6 +6,8 @@
  * Toute valeur laissée à `null` (ou tableau vide) est masquée.
  */
 
+import type { Locale } from "@/i18n";
+
 export type SocialLink = { label: string; url: string };
 
 /** Réseaux sociaux affichés sur le site. `url: null` = non affiché (ne jamais inventer d'adresse). */
@@ -14,8 +16,10 @@ export type SocialNetwork = "facebook" | "instagram" | "tiktok" | "whatsapp";
 export type ImpactIndicator = {
   /** Libellé affiché, ex. « Élèves accompagnés » */
   label: string;
-  /** Libellé en anglais */
+  /** Libellés en anglais, espagnol et italien */
   labelEn?: string;
+  labelEs?: string;
+  labelIt?: string;
   /** Valeur vérifiée (nombre). `null` = « Données à renseigner ». */
   value: number | null;
   /** Suffixe éventuel, ex. « + » ou « % » */
@@ -49,6 +53,20 @@ export const site = {
     description:
       "1782 Agro Business is a Senegalese sole proprietorship committed to economic and social development: farming, livestock, building work and the Horizon Solidaire social action programme.",
   },
+  /** Versions espagnoles. */
+  es: {
+    motto: "Emprender, invertir y actuar por el desarrollo",
+    country: "Senegal",
+    description:
+      "1782 Agro Business es una empresa individual senegalesa comprometida con el desarrollo económico y social: agricultura, ganadería, construcción y el programa de acción social Horizon Solidaire.",
+  },
+  /** Versions italiennes. */
+  it: {
+    motto: "Intraprendere, investire e agire per lo sviluppo",
+    country: "Senegal",
+    description:
+      "1782 Agro Business è un'impresa individuale senegalese impegnata nello sviluppo economico e sociale: agricoltura, allevamento, edilizia e il programma di azioni sociali Horizon Solidaire.",
+  },
 
   /**
    * Programme d'actions sociales porté par l'entreprise. ATTENTION : Horizon Solidaire n'est PAS une fondation
@@ -58,6 +76,8 @@ export const site = {
     name: "Horizon Solidaire",
     tagline: "Agir ensemble pour un Sénégal plus solidaire",
     taglineEn: "Acting together for a more caring Senegal",
+    taglineEs: "Actuar juntos por un Senegal más solidario",
+    taglineIt: "Agire insieme per un Senegal più solidale",
     emblem: { src: "/images/logo/embleme-horizon-solidaire.png", width: 256, height: 256 },
   },
 
@@ -136,9 +156,9 @@ export const site = {
    */
   showImpactWhenEmpty: false,
   impact: [
-    { label: "Hectares cultivés", labelEn: "Hectares farmed", value: null },
-    { label: "Têtes de bétail", labelEn: "Head of livestock", value: null },
-    { label: "Actions solidaires menées", labelEn: "Solidarity actions carried out", value: null },
+    { label: "Hectares cultivés", labelEn: "Hectares farmed", labelEs: "Hectáreas cultivadas", labelIt: "Ettari coltivati", value: null },
+    { label: "Têtes de bétail", labelEn: "Head of livestock", labelEs: "Cabezas de ganado", labelIt: "Capi di bestiame", value: null },
+    { label: "Actions solidaires menées", labelEn: "Solidarity actions carried out", labelEs: "Acciones solidarias realizadas", labelIt: "Azioni solidali svolte", value: null },
   ] as ImpactIndicator[],
 
   /**
@@ -150,11 +170,33 @@ export const site = {
 } as const;
 
 export const navigation = [
-  { href: "/", label: "Accueil", en: "Home" },
-  { href: "/qui-sommes-nous", label: "À propos", en: "About" },
-  { href: "/nos-activites", label: "Nos activités", en: "What we do" },
-  { href: "/horizon-solidaire", label: "Horizon Solidaire", en: "Horizon Solidaire" },
-  { href: "/activites", label: "Réalisations", en: "Achievements" },
-  { href: "/partenaires", label: "Partenaires", en: "Partners" },
-  { href: "/contact", label: "Contact", en: "Contact" },
+  { href: "/", label: "Accueil", en: "Home", es: "Inicio", it: "Home" },
+  { href: "/qui-sommes-nous", label: "À propos", en: "About", es: "Quiénes somos", it: "Chi siamo" },
+  { href: "/nos-activites", label: "Nos activités", en: "What we do", es: "Actividades", it: "Attività" },
+  { href: "/horizon-solidaire", label: "Horizon Solidaire", en: "Horizon Solidaire", es: "Horizon Solidaire", it: "Horizon Solidaire" },
+  { href: "/activites", label: "Réalisations", en: "Achievements", es: "Realizaciones", it: "Realizzazioni" },
+  { href: "/partenaires", label: "Partenaires", en: "Partners", es: "Socios", it: "Partner" },
+  { href: "/contact", label: "Contact", en: "Contact", es: "Contacto", it: "Contatti" },
 ] as const;
+
+/** Devise, pays et présentation du site dans la langue du visiteur. */
+export function siteText(locale: Locale) {
+  return locale === "fr" ? { motto: site.motto, country: site.country, description: site.description } : site[locale];
+}
+
+/** Slogan d'Horizon Solidaire dans la langue du visiteur. */
+export function programmeTagline(locale: Locale) {
+  const p = site.programme;
+  return { fr: p.tagline, en: p.taglineEn, es: p.taglineEs, it: p.taglineIt }[locale];
+}
+
+/** Libellé d'un lien du menu dans la langue du visiteur. */
+export function navLabel(item: (typeof navigation)[number], locale: Locale) {
+  return locale === "fr" ? item.label : item[locale];
+}
+
+/** Libellé d'un indicateur dans la langue du visiteur (français à défaut). */
+export function impactLabel(s: ImpactIndicator, locale: Locale) {
+  const v = { fr: s.label, en: s.labelEn, es: s.labelEs, it: s.labelIt }[locale];
+  return v || s.label;
+}

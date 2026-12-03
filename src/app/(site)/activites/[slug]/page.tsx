@@ -20,7 +20,7 @@ export default async function FichePage({ params }: { params: Promise<{ slug: st
   const { locale, t } = await i18n();
   return (
     <>
-      <PageHero title={fiche.title} eyebrow={ficheTypeLabel(fiche.type, locale)} lead={fiche.summary} crumbs={[{ href: "/activites", label: t("Activités et campagnes", "Activities and campaigns") }, { label: fiche.title }]}>
+      <PageHero title={fiche.title} eyebrow={ficheTypeLabel(fiche.type, locale)} lead={fiche.summary} crumbs={[{ href: "/activites", label: t("Activités et campagnes", "Activities and campaigns", "Actividades y campañas", "Attività e campagne") }, { label: fiche.title }]}>
         <div className="row-wrap mt-2"><TimingBadge fiche={fiche} /></div>
       </PageHero>
       <FicheDetail fiche={fiche} />

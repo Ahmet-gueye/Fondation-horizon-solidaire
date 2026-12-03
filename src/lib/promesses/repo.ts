@@ -21,9 +21,8 @@ export function availableMethods(): PledgeMethod[] {
 
 /** Choix proposés au public : besoins prioritaires, campagnes publiées, domaines d'Horizon Solidaire. */
 export async function publicAllocationOptions(locale: Locale = "fr") {
-  const en = locale === "en";
   const options: { value: string; label: string; group: "general" | "campagne" | "domaine" }[] = [
-    { value: "general", label: en ? "Where it is most needed (Horizon Solidaire)" : "Là où le besoin est le plus grand (Horizon Solidaire)", group: "general" },
+    { value: "general", label: { fr: "Là où le besoin est le plus grand (Horizon Solidaire)", en: "Where it is most needed (Horizon Solidaire)", es: "Donde más se necesita (Horizon Solidaire)", it: "Dove c'è più bisogno (Horizon Solidaire)" }[locale], group: "general" },
   ];
   try {
     for (const f of await listPublicFiches()) if (f.type === "campagne" && f.slug) options.push({ value: `campagne:${f.slug}`, label: f.title, group: "campagne" });

@@ -7,9 +7,17 @@
  * et inscrit dans le registre des dons (`/admin/dons`).
  */
 
+import type { Locale } from "@/i18n";
+
 export const pledgeMethods = { virement: "Virement bancaire", wave: "Wave", orange_money: "Orange Money" } as const;
 export type PledgeMethod = keyof typeof pledgeMethods;
 export const pledgeMethodsEn: Record<PledgeMethod, string> = { virement: "Bank transfer", wave: "Wave", orange_money: "Orange Money" };
+export const pledgeMethodsByLocale: Record<Locale, Record<PledgeMethod, string>> = {
+  fr: pledgeMethods,
+  en: pledgeMethodsEn,
+  es: { virement: "Transferencia bancaria", wave: "Wave", orange_money: "Orange Money" },
+  it: { virement: "Bonifico bancario", wave: "Wave", orange_money: "Orange Money" },
+};
 
 export const pledgeStatuses = { en_attente: "En attente du versement", recu: "Versement reçu", sans_suite: "Sans suite" } as const;
 export type PledgeStatus = keyof typeof pledgeStatuses;

@@ -228,8 +228,10 @@ export const programmes: Programme[] = [
   },
 ];
 
+type ProgrammeText = Pick<Programme, "title" | "shortTitle" | "summary" | "objective" | "audiences"> & { services?: string[] };
+
 /** Traductions anglaises des textes de présentation. */
-const programmesEn: Record<string, Pick<Programme, "title" | "shortTitle" | "summary" | "objective" | "audiences"> & { services?: string[] }> = {
+const programmesEn: Record<string, ProgrammeText> = {
   cultures: {
     title: "Crops",
     shortTitle: "Crops",
@@ -328,10 +330,212 @@ const programmesEn: Record<string, Pick<Programme, "title" | "shortTitle" | "sum
   },
 };
 
+/** Traductions espagnoles des textes de présentation. */
+const programmesEs: Record<string, ProgrammeText> = {
+  cultures: {
+    title: "Cultivos",
+    shortTitle: "Cultivos",
+    summary: "Cultivos de temporada, trabajados en el campo y después cosechados y puestos a la venta.",
+    objective:
+      "Producir y vender cosechas de calidad, al ritmo de las estaciones. Los cultivos, las superficies y los periodos de cosecha se detallarán aquí a partir de la información de la explotación.",
+    audiences: [],
+  },
+  maraichage: {
+    title: "Horticultura",
+    shortTitle: "Hortalizas",
+    summary: "Hortalizas cultivadas en huerta, cosechadas frescas para particulares y revendedores.",
+    objective:
+      "Suministrar hortalizas frescas, cosechadas en su punto. Las hortalizas disponibles y las temporadas de venta se detallarán aquí a partir de la información de la explotación.",
+    audiences: [],
+  },
+  elevage: {
+    title: "Ganadería y venta de ganado",
+    shortTitle: "Ganado",
+    summary: "Una ganadería atendida a diario y la venta de ganado, por encargo o según disponibilidad.",
+    objective:
+      "Criar y vender ganado sano. Las especies, la disponibilidad y las condiciones de venta se comunican previa solicitud: contáctenos para conocer los animales disponibles.",
+    audiences: [],
+  },
+  "autres-activites": {
+    title: "Otras actividades agrícolas",
+    shortTitle: "Otras actividades",
+    summary: "Actividades complementarias de la explotación, que se presentarán aquí a medida que se pongan en marcha.",
+    objective: "Diversificar la explotación con otras actividades agrícolas. Cada una se presentará aquí en cuanto se ponga en marcha.",
+    audiences: [],
+  },
+  batiment: {
+    title: "Construcción y obras",
+    shortTitle: "Construcción",
+    summary: "Albañilería, electricidad, carpintería, fontanería y otras obras de construcción, con presupuesto previo.",
+    objective:
+      "Realizar obras de construcción, reforma y mantenimiento para particulares y profesionales. Las zonas de intervención y las referencias de obras se presentarán aquí a partir de la información de la empresa. Para cualquier proyecto, pida un presupuesto.",
+    audiences: [],
+    services: ["Albañilería", "Electricidad", "Carpintería", "Fontanería", "Otras obras de construcción"],
+  },
+  "aide-familles": {
+    title: "Ayuda a familias necesitadas",
+    shortTitle: "Familias necesitadas",
+    summary: "Apoyar a las familias a las que les falta lo esencial, en colaboración con los enlaces locales.",
+    objective: "Prestar una ayuda concreta y digna a los hogares en dificultad, según las necesidades detectadas sobre el terreno.",
+    audiences: [],
+  },
+  orphelins: {
+    title: "Asistencia a huérfanos",
+    shortTitle: "Huérfanos",
+    summary: "Acompañar a los huérfanos y a las familias o centros que los acogen.",
+    objective: "Contribuir a cubrir las necesidades básicas de los huérfanos, junto con las familias de acogida y los centros que se ocupan de ellos.",
+    audiences: [],
+  },
+  enfance: {
+    title: "Apoyo a la infancia",
+    shortTitle: "Infancia",
+    summary: "Contribuir al bienestar de los niños: necesidades básicas, escolarización, ocio.",
+    objective: "Ayudar a los niños a crecer en buenas condiciones, respetando su dignidad y su vida privada.",
+    audiences: [],
+  },
+  "denrees-alimentaires": {
+    title: "Reparto de alimentos",
+    shortTitle: "Alimentos",
+    summary: "Repartir alimentos entre los hogares que los necesitan, sobre todo en épocas difíciles.",
+    objective: "Organizar repartos de alimentos, preparados y supervisados con los enlaces locales.",
+    audiences: [],
+  },
+  "personnes-en-difficulte": {
+    title: "Apoyo a personas en dificultad",
+    shortTitle: "Personas en dificultad",
+    summary: "Respaldar a las personas aisladas, enfermas, mayores o con discapacidad.",
+    objective: "Prestar una ayuda adaptada a las personas que atraviesan un momento difícil.",
+    audiences: [],
+  },
+  education: {
+    title: "Acciones educativas",
+    shortTitle: "Educación",
+    summary: "Favorecer el acceso a la escuela y a la formación: material escolar, refuerzo escolar, sensibilización.",
+    objective: "Ayudar a los niños y a los jóvenes a aprender en mejores condiciones.",
+    audiences: [],
+  },
+  sante: {
+    title: "Acciones sanitarias",
+    shortTitle: "Salud",
+    summary: "Acercar la atención sanitaria y la prevención a las familias, con los centros de salud.",
+    objective: "Contribuir al acceso a la atención básica y a la información sanitaria, junto con los profesionales de la salud.",
+    audiences: [],
+  },
+  "communautes-vulnerables": {
+    title: "Acompañamiento de comunidades vulnerables",
+    shortTitle: "Comunidades",
+    summary: "Apoyar proyectos útiles impulsados junto con las propias comunidades.",
+    objective: "Acompañar a las comunidades vulnerables en proyectos diseñados y seguidos con sus habitantes.",
+    audiences: [],
+  },
+};
+
+/** Traductions italiennes des textes de présentation. */
+const programmesIt: Record<string, ProgrammeText> = {
+  cultures: {
+    title: "Coltivazioni",
+    shortTitle: "Coltivazioni",
+    summary: "Coltivazioni di stagione, lavorate nei campi, poi raccolte e messe in vendita.",
+    objective:
+      "Produrre e vendere raccolti di qualità, al ritmo delle stagioni. Le colture praticate, le superfici e i periodi di raccolta saranno indicati qui sulla base delle informazioni dell'azienda agricola.",
+    audiences: [],
+  },
+  maraichage: {
+    title: "Orticoltura",
+    shortTitle: "Ortaggi",
+    summary: "Ortaggi coltivati nell'orto, raccolti freschi per privati e rivenditori.",
+    objective:
+      "Fornire ortaggi freschi, raccolti al momento giusto. Gli ortaggi disponibili e le stagioni di vendita saranno indicati qui sulla base delle informazioni dell'azienda agricola.",
+    audiences: [],
+  },
+  elevage: {
+    title: "Allevamento e vendita di bestiame",
+    shortTitle: "Bestiame",
+    summary: "Un allevamento seguito ogni giorno e la vendita di bestiame, su richiesta o in base alle disponibilità.",
+    objective:
+      "Allevare e vendere bestiame in buona salute. Specie, disponibilità e condizioni di vendita sono comunicate su richiesta: contattaci per conoscere gli animali disponibili.",
+    audiences: [],
+  },
+  "autres-activites": {
+    title: "Altre attività agricole",
+    shortTitle: "Altre attività",
+    summary: "Attività complementari dell'azienda agricola, presentate qui man mano che vengono avviate.",
+    objective: "Diversificare l'azienda agricola con altre attività. Ognuna sarà presentata qui non appena sarà avviata.",
+    audiences: [],
+  },
+  batiment: {
+    title: "Edilizia e lavori",
+    shortTitle: "Edilizia",
+    summary: "Muratura, impianti elettrici, falegnameria, idraulica e altri lavori edili, su preventivo.",
+    objective:
+      "Realizzare lavori di costruzione, ristrutturazione e manutenzione per privati e professionisti. Le zone di intervento e le referenze dei cantieri saranno presentate qui sulla base delle informazioni dell'impresa. Per qualsiasi progetto, richiedi un preventivo.",
+    audiences: [],
+    services: ["Muratura", "Impianti elettrici", "Falegnameria", "Idraulica", "Altri lavori edili"],
+  },
+  "aide-familles": {
+    title: "Aiuto alle famiglie bisognose",
+    shortTitle: "Famiglie bisognose",
+    summary: "Sostenere le famiglie a cui manca l'essenziale, in collaborazione con i referenti locali.",
+    objective: "Offrire un aiuto concreto e dignitoso alle famiglie in difficoltà, in base ai bisogni individuati sul posto.",
+    audiences: [],
+  },
+  orphelins: {
+    title: "Assistenza agli orfani",
+    shortTitle: "Orfani",
+    summary: "Accompagnare gli orfani e le famiglie o le strutture che li accolgono.",
+    objective: "Contribuire ai bisogni essenziali degli orfani, insieme alle famiglie affidatarie e alle strutture che se ne occupano.",
+    audiences: [],
+  },
+  enfance: {
+    title: "Sostegno ai bambini",
+    shortTitle: "Bambini",
+    summary: "Contribuire al benessere dei bambini: bisogni di base, scuola, tempo libero.",
+    objective: "Aiutare i bambini a crescere in buone condizioni, nel rispetto della loro dignità e della loro vita privata.",
+    audiences: [],
+  },
+  "denrees-alimentaires": {
+    title: "Distribuzione di generi alimentari",
+    shortTitle: "Generi alimentari",
+    summary: "Distribuire generi alimentari alle famiglie che ne hanno bisogno, soprattutto nei periodi difficili.",
+    objective: "Organizzare distribuzioni di generi alimentari, preparate e seguite con i referenti locali.",
+    audiences: [],
+  },
+  "personnes-en-difficulte": {
+    title: "Sostegno alle persone in difficoltà",
+    shortTitle: "Persone in difficoltà",
+    summary: "Stare accanto alle persone sole, malate, anziane o con disabilità.",
+    objective: "Offrire un aiuto adeguato alle persone che attraversano un momento difficile.",
+    audiences: [],
+  },
+  education: {
+    title: "Azioni educative",
+    shortTitle: "Istruzione",
+    summary: "Favorire l'accesso alla scuola e alla formazione: materiale scolastico, sostegno allo studio, sensibilizzazione.",
+    objective: "Aiutare bambini e ragazzi a imparare in condizioni migliori.",
+    audiences: [],
+  },
+  sante: {
+    title: "Azioni sanitarie",
+    shortTitle: "Salute",
+    summary: "Avvicinare cure e prevenzione alle famiglie, insieme alle strutture sanitarie.",
+    objective: "Contribuire all'accesso alle cure di base e all'informazione sanitaria, insieme ai professionisti della salute.",
+    audiences: [],
+  },
+  "communautes-vulnerables": {
+    title: "Accompagnamento delle comunità vulnerabili",
+    shortTitle: "Comunità",
+    summary: "Sostenere progetti utili realizzati insieme alle comunità stesse.",
+    objective: "Accompagnare le comunità vulnerabili in progetti ideati e seguiti con i loro abitanti.",
+    audiences: [],
+  },
+};
+
+const programmeTranslations: Record<Exclude<Locale, "fr">, Record<string, ProgrammeText>> = { en: programmesEn, es: programmesEs, it: programmesIt };
+
 function localize(p: Programme, locale: Locale): Programme {
-  if (locale !== "en") return p;
-  const en = programmesEn[p.slug];
-  return { ...p, ...(en ?? {}), cover: p.cover ? localizeImage(p.cover, locale) : null, illustrations: p.illustrations.map((i) => localizeImage(i, locale)) };
+  if (locale === "fr") return p;
+  const text = programmeTranslations[locale][p.slug];
+  return { ...p, ...(text ?? {}), cover: p.cover ? localizeImage(p.cover, locale) : null, illustrations: p.illustrations.map((i) => localizeImage(i, locale)) };
 }
 
 /** Tous les domaines publics (activités + actions solidaires), utilisés pour classer les fiches. */

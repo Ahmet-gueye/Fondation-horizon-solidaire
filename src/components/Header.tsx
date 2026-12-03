@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navigation, site } from "@/config/site";
+import { navLabel, navigation, site, siteText } from "@/config/site";
 import { locales, makeT, type Locale, type T } from "@/i18n";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
@@ -37,11 +37,11 @@ function LanguageSwitcher({ locale, t }: { locale: Locale; t: T }) {
 
   return (
     <details className="lang" ref={ref}>
-      <summary aria-label={`${t("Langue", "Language")} : ${locales.find((l) => l.code === locale)?.label}`}>
+      <summary aria-label={`${t("Langue", "Language", "Idioma", "Lingua")} : ${locales.find((l) => l.code === locale)?.label}`}>
         <Icon name="globe" />
         {locales.find((l) => l.code === locale)?.short}
       </summary>
-      <ul className="lang-menu" aria-label={t("Langue", "Language")}>
+      <ul className="lang-menu" aria-label={t("Langue", "Language", "Idioma", "Lingua")}>
         {locales.map((l) => (
           <li key={l.code}>
             {l.code === locale ? (
@@ -102,20 +102,20 @@ export function Header({ locale }: { locale: Locale }) {
   return (
     <header className="site-header" data-scrolled={scrolled}>
       <div className="container header-inner">
-        <Link href="/" className="brand" aria-label={`${site.name}, ${t("retour à l'accueil", "back to home page")}`}>
+        <Link href="/" className="brand" aria-label={`${site.name}, ${t("retour à l'accueil", "back to home page", "volver al inicio", "torna alla home")}`}>
           <Logo />
           <span className="brand-name">
             <strong>{site.name}</strong>
-            <small>{locale === "en" ? site.en.motto : site.motto}</small>
+            <small>{siteText(locale).motto}</small>
           </span>
         </Link>
 
-        <nav className="main-nav" aria-label={t("Navigation principale", "Main navigation")}>
+        <nav className="main-nav" aria-label={t("Navigation principale", "Main navigation", "Navegación principal", "Navigazione principale")}>
           <ul>
             {navigation.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} aria-current={isActive(pathname, item.href) ? "page" : undefined}>
-                  {locale === "en" ? item.en : item.label}
+                  {navLabel(item, locale)}
                 </Link>
               </li>
             ))}
@@ -126,7 +126,7 @@ export function Header({ locale }: { locale: Locale }) {
           <LanguageSwitcher locale={locale} t={t} />
           <Link href="/faire-un-don" className="btn btn-sun btn-sm header-donate">
             <Icon name="heart" />
-            {t("Faire un don", "Donate")}
+            {t("Faire un don", "Donate", "Hacer una donación", "Fai una donazione")}
           </Link>
           <button
             ref={toggleRef}
@@ -137,39 +137,39 @@ export function Header({ locale }: { locale: Locale }) {
             onClick={() => setOpen((v) => !v)}
           >
             <Icon name={open ? "close" : "menu"} />
-            <span className="visually-hidden">{open ? t("Fermer le menu", "Close menu") : t("Menu", "Menu")}</span>
+            <span className="visually-hidden">{open ? t("Fermer le menu", "Close menu", "Cerrar el menú", "Chiudi il menu") : t("Menu", "Menu", "Menú", "Menu")}</span>
           </button>
         </div>
       </div>
 
       <div id="menu-mobile" className="mobile-panel" hidden={!open}>
-        <nav aria-label={t("Navigation mobile", "Mobile navigation")}>
+        <nav aria-label={t("Navigation mobile", "Mobile navigation", "Navegación móvil", "Navigazione mobile")}>
           <ul>
             {navigation.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} aria-current={isActive(pathname, item.href) ? "page" : undefined}>
-                  {locale === "en" ? item.en : item.label}
+                  {navLabel(item, locale)}
                 </Link>
               </li>
             ))}
             <li>
               <Link href="/engagez-vous" aria-current={isActive(pathname, "/engagez-vous") ? "page" : undefined}>
-                {t("Partenariats et bénévolat", "Partnerships and volunteering")}
+                {t("Partenariats et bénévolat", "Partnerships and volunteering", "Colaboraciones y voluntariado", "Partnership e volontariato")}
               </Link>
             </li>
           </ul>
         </nav>
         <Link href="/faire-un-don" className="btn btn-sun btn-block">
           <Icon name="heart" />
-          {t("Faire un don", "Donate")}
+          {t("Faire un don", "Donate", "Hacer una donación", "Fai una donazione")}
         </Link>
         <Link href="/contact?type=commande" className="btn btn-outline btn-block mt-2">
           <Icon name="mail" />
-          {t("Commander ou demander un prix", "Order or ask for a price")}
+          {t("Commander ou demander un prix", "Order or ask for a price", "Hacer un pedido o pedir un precio", "Ordina o chiedi un prezzo")}
         </Link>
         <Link href="/contact?type=devis" className="btn btn-outline btn-block mt-2">
           <Icon name="batiment" />
-          {t("Devis travaux du bâtiment", "Quote for building work")}
+          {t("Devis travaux du bâtiment", "Quote for building work", "Presupuesto de obras de construcción", "Preventivo per lavori edili")}
         </Link>
       </div>
     </header>

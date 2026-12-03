@@ -58,20 +58,21 @@ const items: GalleryItem[] = [
 
 export const galleryCategories: GalleryCategory[] = ["Éducation", "Santé", "Solidarité", "Événements"];
 
-const categoryEn: Record<GalleryCategory, string> = { "Éducation": "Education", "Santé": "Health", "Solidarité": "Solidarity", "Événements": "Events" };
+const categoryLabels: Record<Exclude<Locale, "fr">, Record<GalleryCategory, string>> = {
+  en: { "Éducation": "Education", "Santé": "Health", "Solidarité": "Solidarity", "Événements": "Events" },
+  es: { "Éducation": "Educación", "Santé": "Salud", "Solidarité": "Solidaridad", "Événements": "Eventos" },
+  it: { "Éducation": "Istruzione", "Santé": "Salute", "Solidarité": "Solidarietà", "Événements": "Eventi" },
+};
 export function galleryCategoryLabel(c: GalleryCategory, locale: Locale) {
-  return locale === "en" ? categoryEn[c] : c;
+  return locale === "fr" ? c : categoryLabels[locale][c];
 }
 
 export function getGalleryItems(locale: Locale = "fr") {
   return items
     .filter((i) => (i.isExample ? site.showExamples : i.consent && i.src))
     .map((i) => {
-      if (locale !== "en") return i;
+      if (locale === "fr") return i;
       const alt = localizeImage({ alt: i.alt }, locale).alt;
-      if (i.id === "video-presentation") {
-        return { ...i, alt: "Presentation video of Fondation Horizon Solidaire", caption: "Presentation video of the foundation: mission, values, programmes and how to get involved (animation, in French)" };
-      }
       const caption = i.caption === i.alt ? alt : i.caption;
       return { ...i, alt, caption };
     });

@@ -28,33 +28,33 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const { locale, t } = await i18n();
   const a = getArticle(slug, locale);
   if (!a) notFound();
-  const inFrench = locale === "en" && !a.en;
+  const inFrench = locale !== "fr" && !a.translations?.[locale];
   return (
     <>
-      <PageHero title={a.title} eyebrow={a.categoryLabel} crumbs={[{ href: "/actualites", label: t("Actualités", "News") }, { label: a.title }]}>
+      <PageHero title={a.title} eyebrow={a.categoryLabel} crumbs={[{ href: "/actualites", label: t("Actualités", "News", "Noticias", "Notizie") }, { label: a.title }]}>
         <div className="row-wrap">
-          {a.isExample ? <ExampleBadge label={t("Exemple fictif", "Fictional example")} /> : null}
+          {a.isExample ? <ExampleBadge label={t("Exemple fictif", "Fictional example", "Ejemplo ficticio", "Esempio fittizio")} /> : null}
           <span className="meta"><Icon name="calendar" /><time dateTime={a.date}>{formatDate(a.date, locale)}</time></span>
         </div>
       </PageHero>
       <article className="section">
         <div className="container prose" lang={inFrench ? "fr" : undefined}>
           {a.isExample ? (
-            <Notice tone="warn" title={t("Article fictif", "Fictional article")}>
-              <p>{t("Ce contenu est une démonstration à remplacer par une actualité réelle.", "This content is a demonstration, to be replaced by real news.")}</p>
+            <Notice tone="warn" title={t("Article fictif", "Fictional article", "Artículo ficticio", "Articolo fittizio")}>
+              <p>{t("Ce contenu est une démonstration à remplacer par une actualité réelle.", "This content is a demonstration, to be replaced by real news.", "Este contenido es una demostración que se sustituirá por una noticia real.", "Questo contenuto è una dimostrazione da sostituire con una notizia reale.")}</p>
             </Notice>
           ) : null}
-          {inFrench ? <Notice tone="info"><p lang="en">This article is only available in French.</p></Notice> : null}
+          {inFrench ? <Notice tone="info"><p lang={locale}>{t("", "This article is only available in French.", "Este artículo solo está disponible en francés.", "Questo articolo è disponibile solo in francese.")}</p></Notice> : null}
           <div className="mt-3">
             {a.image ? (
               <div className="rounded-media"><Picture image={a.image} eager /></div>
             ) : (
-              <MediaSlot label={t("Image de l'article à fournir", "Article image to come")} ratio="16 / 9" />
+              <MediaSlot label={t("Image de l'article à fournir", "Article image to come", "Imagen del artículo pendiente", "Immagine dell'articolo da fornire")} ratio="16 / 9" />
             )}
           </div>
           <p className="lead mt-3">{a.summary}</p>
           {a.body.map((para, i) => <p key={i}>{para}</p>)}
-          <p className="mt-4"><Link href="/actualites" className="link-arrow">{t("Toutes les actualités", "All news")}</Link></p>
+          <p className="mt-4"><Link href="/actualites" className="link-arrow">{t("Toutes les actualités", "All news", "Todas las noticias", "Tutte le notizie")}</Link></p>
         </div>
       </article>
       <section className="section-tight"><div className="container"><DonateBand /></div></section>

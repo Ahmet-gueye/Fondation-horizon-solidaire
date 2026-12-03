@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n";
+
 /**
  * Images d'illustration libres de droits, hébergées sur le site (`public/images/illustrations/`).
  * Licences : Unsplash (https://unsplash.com/license) et Pexels (https://www.pexels.com/license/) :
@@ -170,7 +172,64 @@ const altEn: Record<string, string> = {
   "Jeunes plants en culture hors-sol sous éclairage": "Young plants grown hydroponically under lights",
 };
 
+/** Textes alternatifs en espagnol. */
+const altEs: Record<string, string> = {
+  "Femmes vendant fruits, légumes et céréales sur un marché au Sénégal": "Mujeres vendiendo fruta, verdura y cereales en un mercado de Senegal",
+  "Habitants d'un village sénégalais portant des bassines entre les cases": "Habitantes de un pueblo senegalés llevando barreños entre las chozas",
+  "Travailleurs récoltant le sel au bord du lac Rose": "Trabajadores recogiendo sal a orillas del lago Rosa",
+  "Hommes et femmes réunis lors d'une rencontre communautaire": "Hombres y mujeres reunidos en un encuentro comunitario",
+  "Femmes cultivant leur parcelle au milieu des palmiers": "Mujeres cultivando su parcela entre palmeras",
+  "Une élève trace des lignes à la règle dans son cahier": "Una alumna traza líneas con una regla en su cuaderno",
+  "Un formateur anime une séance devant une salle d'apprenants": "Un formador dirige una sesión ante una sala de alumnos",
+  "Un soignant souriant tend son stéthoscope": "Un sanitario sonriente muestra su estetoscopio",
+  "Jeunes adultes célébrant avec des drapeaux du Sénégal": "Jóvenes celebrando con banderas de Senegal",
+  "Pêcheurs ramenant leur pirogue sur la plage": "Pescadores subiendo su piragua a la playa",
+  "Plage animée au pied des maisons colorées": "Playa animada al pie de casas de colores",
+  "Charrette tirée par un cheval dans une rue de Rufisque": "Carro tirado por un caballo en una calle de Rufisque",
+  "Éleveur avec une chèvre et des moutons, vaches dans l'enclos": "Ganadero con una cabra y ovejas, vacas en el corral",
+  "Chèvres au cornadis": "Cabras en el comedero",
+  "Vaches mangeant du foin": "Vacas comiendo heno",
+  "Portrait d'une poule rousse": "Retrato de una gallina rojiza",
+  "Maraîcher récoltant des salades, tomates sur tuteurs à l'arrière": "Horticultor recogiendo lechugas, con tomateras entutoradas al fondo",
+  "Panier de tomates, poivrons, aubergines et carottes au bord des planches de salades": "Cesta de tomates, pimientos, berenjenas y zanahorias junto a los bancales de lechugas",
+  "Vue d'ensemble d'une ferme : enclos de moutons, chèvres et poules, serres et parcelles maraîchères": "Vista general de una granja: corrales de ovejas, cabras y gallinas, invernaderos y parcelas de hortalizas",
+  "Champ cultivé en rangs": "Campo cultivado en hileras",
+  "Jeunes plants alignés sous une serre tunnel": "Plantones alineados bajo un invernadero de túnel",
+  "Plants de tomates en pots avec goutte-à-goutte": "Tomateras en macetas con riego por goteo",
+  "Jeunes plants en culture hors-sol sous éclairage": "Plantones en cultivo sin suelo bajo iluminación",
+};
+
+/** Textes alternatifs en italien. */
+const altIt: Record<string, string> = {
+  "Femmes vendant fruits, légumes et céréales sur un marché au Sénégal": "Donne che vendono frutta, verdura e cereali in un mercato in Senegal",
+  "Habitants d'un village sénégalais portant des bassines entre les cases": "Abitanti di un villaggio senegalese che portano delle bacinelle tra le capanne",
+  "Travailleurs récoltant le sel au bord du lac Rose": "Lavoratori che raccolgono il sale sulle rive del Lago Rosa",
+  "Hommes et femmes réunis lors d'une rencontre communautaire": "Uomini e donne riuniti durante un incontro comunitario",
+  "Femmes cultivant leur parcelle au milieu des palmiers": "Donne che coltivano il loro appezzamento tra le palme",
+  "Une élève trace des lignes à la règle dans son cahier": "Un'alunna traccia delle linee con il righello sul quaderno",
+  "Un formateur anime une séance devant une salle d'apprenants": "Un formatore tiene una lezione davanti a un'aula di allievi",
+  "Un soignant souriant tend son stéthoscope": "Un operatore sanitario sorridente porge il suo stetoscopio",
+  "Jeunes adultes célébrant avec des drapeaux du Sénégal": "Giovani che festeggiano con le bandiere del Senegal",
+  "Pêcheurs ramenant leur pirogue sur la plage": "Pescatori che riportano la piroga sulla spiaggia",
+  "Plage animée au pied des maisons colorées": "Spiaggia animata ai piedi di case colorate",
+  "Charrette tirée par un cheval dans une rue de Rufisque": "Carretto trainato da un cavallo in una strada di Rufisque",
+  "Éleveur avec une chèvre et des moutons, vaches dans l'enclos": "Allevatore con una capra e delle pecore, mucche nel recinto",
+  "Chèvres au cornadis": "Capre alla rastrelliera",
+  "Vaches mangeant du foin": "Mucche che mangiano fieno",
+  "Portrait d'une poule rousse": "Ritratto di una gallina rossa",
+  "Maraîcher récoltant des salades, tomates sur tuteurs à l'arrière": "Orticoltore che raccoglie insalata, con pomodori sui tutori sullo sfondo",
+  "Panier de tomates, poivrons, aubergines et carottes au bord des planches de salades": "Cesto di pomodori, peperoni, melanzane e carote accanto alle aiuole di insalata",
+  "Vue d'ensemble d'une ferme : enclos de moutons, chèvres et poules, serres et parcelles maraîchères": "Veduta d'insieme di una fattoria: recinti di pecore, capre e galline, serre e orti",
+  "Champ cultivé en rangs": "Campo coltivato a filari",
+  "Jeunes plants alignés sous une serre tunnel": "Giovani piantine allineate sotto una serra a tunnel",
+  "Plants de tomates en pots avec goutte-à-goutte": "Piante di pomodoro in vaso con irrigazione a goccia",
+  "Jeunes plants en culture hors-sol sous éclairage": "Giovani piantine in coltura fuori suolo sotto illuminazione",
+};
+
+const altByLocale: Record<Exclude<Locale, "fr">, Record<string, string>> = { en: altEn, es: altEs, it: altIt };
+
 /** Traduit le texte alternatif d'une image d'illustration. */
-export function localizeImage<I extends { alt: string }>(img: I, locale: "fr" | "en"): I {
-  return locale === "en" && altEn[img.alt] ? { ...img, alt: altEn[img.alt] } : img;
+export function localizeImage<I extends { alt: string }>(img: I, locale: Locale): I {
+  const alt = locale === "fr" ? undefined : altByLocale[locale][img.alt];
+  return alt ? { ...img, alt } : img;
 }

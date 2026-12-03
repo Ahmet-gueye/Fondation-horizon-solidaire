@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/config/site";
+import { ogLocales, type Locale } from "@/i18n";
 
 /** Construit les métadonnées d'une page (titre, description, Open Graph, URL canonique). */
 export function pageMetadata({
@@ -13,7 +14,7 @@ export function pageMetadata({
   description: string;
   path: string;
   noIndex?: boolean;
-  locale?: "fr" | "en";
+  locale?: Locale;
 }): Metadata {
   return {
     title,
@@ -24,7 +25,7 @@ export function pageMetadata({
       description,
       url: path,
       siteName: site.name,
-      locale: locale === "en" ? "en_GB" : "fr_SN",
+      locale: ogLocales[locale],
       type: "website",
       ...(site.shareImage ? { images: [{ url: site.shareImage, width: 1200, height: 630 }] } : {}),
     },

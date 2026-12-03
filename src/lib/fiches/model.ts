@@ -3,6 +3,8 @@
  * Module PUR partagé entre le navigateur (formulaire) et le serveur (validation qui fait foi).
  */
 
+import type { Locale } from "@/i18n";
+
 export const ficheTypes = {
   activite: "Activité",
   evenement: "Événement",
@@ -11,6 +13,13 @@ export const ficheTypes = {
 } as const;
 export type FicheType = keyof typeof ficheTypes;
 export const ficheTypesEn: Record<FicheType, string> = { activite: "Activity", evenement: "Event", projet: "Project", campagne: "Campaign" };
+/** Types de fiche dans chaque langue du site public. */
+export const ficheTypesByLocale: Record<Locale, Record<FicheType, string>> = {
+  fr: ficheTypes,
+  en: ficheTypesEn,
+  es: { activite: "Actividad", evenement: "Evento", projet: "Proyecto", campagne: "Campaña" },
+  it: { activite: "Attività", evenement: "Evento", projet: "Progetto", campagne: "Campagna" },
+};
 
 export const ficheStatuses = {
   brouillon: "Brouillon",
@@ -21,6 +30,12 @@ export const ficheStatuses = {
 } as const;
 export type FicheStatus = keyof typeof ficheStatuses;
 export const ficheStatusesEn: Record<FicheStatus, string> = { brouillon: "Draft", planifie: "Planned", en_cours: "In progress", termine: "Completed", archive: "Archived" };
+export const ficheStatusesByLocale: Record<Locale, Record<FicheStatus, string>> = {
+  fr: ficheStatuses,
+  en: ficheStatusesEn,
+  es: { brouillon: "Borrador", planifie: "Previsto", en_cours: "En curso", termine: "Terminado", archive: "Archivado" },
+  it: { brouillon: "Bozza", planifie: "In programma", en_cours: "In corso", termine: "Concluso", archive: "Archiviato" },
+};
 /** Statuts qu'on choisit dans le formulaire (l'archivage passe par une action dédiée). */
 export const editableStatuses: FicheStatus[] = ["brouillon", "planifie", "en_cours", "termine"];
 /** Statuts compatibles avec une publication. */
@@ -35,6 +50,12 @@ export const ctaKinds = {
 } as const;
 export type CtaKind = keyof typeof ctaKinds;
 export const ctaKindsEn: Record<CtaKind, string> = { aucun: "No button", participer: "Take part", benevole: "Become a volunteer", en_savoir_plus: "Find out more", soutenir: "Support the campaign" };
+export const ctaKindsByLocale: Record<Locale, Record<CtaKind, string>> = {
+  fr: ctaKinds,
+  en: ctaKindsEn,
+  es: { aucun: "Sin botón", participer: "Participar", benevole: "Hacerse voluntario", en_savoir_plus: "Más información", soutenir: "Apoyar la campaña" },
+  it: { aucun: "Nessun pulsante", participer: "Partecipa", benevole: "Diventa volontario", en_savoir_plus: "Scopri di più", soutenir: "Sostieni la campagna" },
+};
 
 /** Les 14 régions administratives du Sénégal. */
 export const senegalRegions = [
@@ -210,6 +231,6 @@ export function ctaHref(f: Pick<FicheData, "cta" | "title"> & { slug?: string })
   }
 }
 
-export function ctaLabel(f: Pick<FicheData, "cta">, locale: "fr" | "en" = "fr") {
-  return f.cta.label.trim() || (locale === "en" ? ctaKindsEn : ctaKinds)[f.cta.kind];
+export function ctaLabel(f: Pick<FicheData, "cta">, locale: Locale = "fr") {
+  return f.cta.label.trim() || ctaKindsByLocale[locale][f.cta.kind];
 }
