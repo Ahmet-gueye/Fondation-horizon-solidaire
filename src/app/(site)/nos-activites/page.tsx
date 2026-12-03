@@ -15,8 +15,8 @@ export async function generateMetadata() {
   return pageMetadata({
     title: t("Nos activités", "What we do", "Nuestras actividades", "Le nostre attività"),
     description: t(
-      "Cultures, culture maraîchère, élevage et vente de bétail, bâtiment (maçonnerie, électricité, menuiserie, plomberie) : les activités de 1782 Agro Business au Sénégal.",
-      "Crops, market gardening, livestock farming and sales, building work (masonry, electrical, carpentry, plumbing): the activities of 1782 Agro Business in Senegal.", "Cultivos, horticultura, ganadería y venta de ganado, construcción (albañilería, electricidad, carpintería, fontanería): las actividades de 1782 Agro Business en Senegal.", "Coltivazioni, orticoltura, allevamento e vendita di bestiame, edilizia (muratura, impianti elettrici, falegnameria, idraulica): le attività di 1782 Agro Business in Senegal.",
+      "Cultures, culture maraîchère, élevage et vente de bétail, exportation de produits halieutiques, bâtiment (maçonnerie, électricité, menuiserie, plomberie) : les activités de 1782 Agro Business au Sénégal.",
+      "Crops, market gardening, livestock farming and sales, seafood exports, building work (masonry, electrical, carpentry, plumbing): the activities of 1782 Agro Business in Senegal.", "Cultivos, horticultura, ganadería y venta de ganado, exportación de productos pesqueros, construcción (albañilería, electricidad, carpintería, fontanería): las actividades de 1782 Agro Business en Senegal.", "Coltivazioni, orticoltura, allevamento e vendita di bestiame, esportazione di prodotti ittici, edilizia (muratura, impianti elettrici, falegnameria, idraulica): le attività di 1782 Agro Business in Senegal.",
     ),
     path: "/nos-activites",
     locale,
@@ -39,8 +39,8 @@ export default async function ActivitiesPage() {
         title={t("Nos activités", "What we do", "Nuestras actividades", "Le nostre attività")}
         eyebrow={t("L'entreprise", "The company", "La empresa", "L'impresa")}
         lead={t(
-          "1782 Agro Business travaille la terre, élève du bétail et réalise des travaux du bâtiment. Découvrez chaque activité et contactez-nous pour connaître les produits disponibles ou demander un devis.",
-          "1782 Agro Business farms the land, raises livestock and carries out building work. Discover each activity and contact us to find out what is available or to request a quote.", "1782 Agro Business trabaja la tierra, cría ganado y realiza obras de construcción. Descubra cada actividad y contáctenos para conocer los productos disponibles o pedir un presupuesto.", "1782 Agro Business lavora la terra, alleva bestiame e realizza lavori edili. Scopri ogni attività e contattaci per conoscere i prodotti disponibili o richiedere un preventivo.",
+          "1782 Agro Business travaille la terre, élève du bétail, exporte des produits halieutiques et réalise des travaux du bâtiment. Découvrez chaque activité et contactez-nous pour connaître les produits disponibles ou demander un devis.",
+          "1782 Agro Business farms the land, raises livestock, exports seafood products and carries out building work. Discover each activity and contact us to find out what is available or to request a quote.", "1782 Agro Business trabaja la tierra, cría ganado, exporta productos pesqueros y realiza obras de construcción. Descubra cada actividad y contáctenos para conocer los productos disponibles o pedir un presupuesto.", "1782 Agro Business lavora la terra, alleva bestiame, esporta prodotti ittici e realizza lavori edili. Scopri ogni attività e contattaci per conoscere i prodotti disponibili o richiedere un preventivo.",
         )}
         crumbs={[{ label: t("Nos activités", "What we do", "Nuestras actividades", "Le nostre attività") }]}
       />
@@ -87,7 +87,7 @@ export default async function ActivitiesPage() {
           <div className="cta-band reveal">
             <div>
               <h2>{t("Un besoin, une commande, un chantier ?", "An order or a building project?", "¿Una necesidad, un pedido, una obra?", "Un'esigenza, un ordine, un cantiere?")}</h2>
-              <p>{t("Récoltes, légumes, bétail ou travaux du bâtiment : dites-nous ce que vous cherchez, nous vous répondons avec les disponibilités, les prix ou un devis.", "Harvests, vegetables, livestock or building work: tell us what you are looking for and we will reply with availability, prices or a quote.", "Cosechas, hortalizas, ganado u obras de construcción: díganos qué busca y le responderemos con la disponibilidad, los precios o un presupuesto.", "Raccolti, ortaggi, bestiame o lavori edili: dicci cosa cerchi, ti risponderemo con le disponibilità, i prezzi o un preventivo.")}</p>
+              <p>{t("Récoltes, légumes, bétail, produits halieutiques ou travaux du bâtiment : dites-nous ce que vous cherchez, nous vous répondons avec les disponibilités, les prix ou un devis.", "Harvests, vegetables, livestock, seafood or building work: tell us what you are looking for and we will reply with availability, prices or a quote.", "Cosechas, hortalizas, ganado, productos pesqueros u obras de construcción: díganos qué busca y le responderemos con la disponibilidad, los precios o un presupuesto.", "Raccolti, ortaggi, bestiame, prodotti ittici o lavori edili: dicci cosa cerchi, ti risponderemo con le disponibilità, i prezzi o un preventivo.")}</p>
             </div>
             <div className="cta-actions">
               <Link href="/contact?type=commande" className="btn btn-sun"><Icon name="mail" />{t("Demander un prix", "Ask for a price", "Pedir un precio", "Chiedi un prezzo")}</Link>

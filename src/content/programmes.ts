@@ -93,6 +93,20 @@ export const programmes: Programme[] = [
     confirmed: true,
   },
   {
+    slug: "produits-halieutiques",
+    kind: "metier",
+    title: "Exportation de produits halieutiques",
+    shortTitle: "Produits halieutiques",
+    icon: "poisson",
+    accent: "blue",
+    summary: "Commercialisation et exportation de produits de la pêche et de la mer, sur demande.",
+    objective:
+      "Proposer des produits de la pêche et de la mer aux acheteurs, au Sénégal et à l'export. Les produits disponibles, les conditionnements, les destinations et les conditions de vente seront précisés ici à partir des informations de l'entreprise. Pour toute demande, contactez-nous.",
+    ...empty,
+    cover: stock.pecheurs,
+    confirmed: true,
+  },
+  {
     slug: "autres-activites",
     kind: "metier",
     title: "Autres activités agricoles",
@@ -118,8 +132,9 @@ export const programmes: Programme[] = [
       "Réaliser des travaux de construction, de rénovation et d'entretien pour les particuliers et les professionnels. Les zones d'intervention et les références de chantiers seront présentées ici à partir des informations de l'entreprise. Pour tout projet, demandez un devis.",
     ...empty,
     services: ["Maçonnerie", "Électricité", "Menuiserie", "Plomberie", "Autres travaux du bâtiment"],
-    // Pas encore de photo de chantier : visuel à icône.
-    cover: null,
+    // Visuels d'illustration transmis par l'entreprise (pas des photos de chantiers réalisés).
+    cover: visuels.batimentMacon,
+    illustrations: [visuels.batimentMenuisier, visuels.batimentPlombiers, visuels.batimentElectricien, visuels.batimentCarreleur],
     confirmed: true,
   },
   {
@@ -256,6 +271,14 @@ const programmesEn: Record<string, ProgrammeText> = {
       "Raising and selling healthy livestock. Species, availability and terms of sale are given on request: contact us to find out which animals are available.",
     audiences: [],
   },
+  "produits-halieutiques": {
+    title: "Seafood exports",
+    shortTitle: "Seafood products",
+    summary: "Marketing and export of fish and seafood products, on request.",
+    objective:
+      "Offering fish and seafood products to buyers, in Senegal and abroad. The products available, packaging, destinations and terms of sale will be listed here from the company's own information. For any enquiry, contact us.",
+    audiences: [],
+  },
   "autres-activites": {
     title: "Other farming activities",
     shortTitle: "Other activities",
@@ -356,6 +379,14 @@ const programmesEs: Record<string, ProgrammeText> = {
       "Criar y vender ganado sano. Las especies, la disponibilidad y las condiciones de venta se comunican previa solicitud: contáctenos para conocer los animales disponibles.",
     audiences: [],
   },
+  "produits-halieutiques": {
+    title: "Exportación de productos pesqueros",
+    shortTitle: "Productos pesqueros",
+    summary: "Comercialización y exportación de productos de la pesca y del mar, bajo pedido.",
+    objective:
+      "Ofrecer productos de la pesca y del mar a los compradores, en Senegal y para la exportación. Los productos disponibles, los envases, los destinos y las condiciones de venta se precisarán aquí a partir de la información de la empresa. Para cualquier consulta, contáctenos.",
+    audiences: [],
+  },
   "autres-activites": {
     title: "Otras actividades agrícolas",
     shortTitle: "Otras actividades",
@@ -454,6 +485,14 @@ const programmesIt: Record<string, ProgrammeText> = {
     summary: "Un allevamento seguito ogni giorno e la vendita di bestiame, su richiesta o in base alle disponibilità.",
     objective:
       "Allevare e vendere bestiame in buona salute. Specie, disponibilità e condizioni di vendita sono comunicate su richiesta: contattaci per conoscere gli animali disponibili.",
+    audiences: [],
+  },
+  "produits-halieutiques": {
+    title: "Esportazione di prodotti ittici",
+    shortTitle: "Prodotti ittici",
+    summary: "Commercializzazione ed esportazione di prodotti della pesca e del mare, su richiesta.",
+    objective:
+      "Offrire prodotti della pesca e del mare agli acquirenti, in Senegal e all'estero. I prodotti disponibili, i confezionamenti, le destinazioni e le condizioni di vendita saranno indicati qui sulla base delle informazioni dell'impresa. Per qualsiasi richiesta, contattaci.",
     audiences: [],
   },
   "autres-activites": {
