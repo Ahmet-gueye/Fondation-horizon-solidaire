@@ -96,30 +96,6 @@ export default async function DonatePage({ searchParams }: { searchParams: Promi
           </div>
 
           <aside className="stack">
-            <div className="summary">
-              <h2 style={{ fontSize: "1.2rem" }}>{t("Bénéficiaire des dons", "Who receives donations")}</h2>
-              <p className="small">
-                {t(
-                  `Les contributions sont reçues par ${site.officialName}, entreprise individuelle, qui porte le programme Horizon Solidaire. Horizon Solidaire n'est pas une fondation enregistrée.`,
-                  `Contributions are received by ${site.officialName}, a sole proprietorship, which runs the Horizon Solidaire programme. Horizon Solidaire is not a registered foundation.`,
-                )}
-              </p>
-              {ready ? (
-                <dl className="info-list">
-                  {bank.map((r) => (
-                    <div key={r.label}>
-                      <dt>{r.label}</dt>
-                      <dd className="row-wrap" style={{ justifyContent: "space-between" }}>
-                        <span style={{ fontFamily: r.copy ? "ui-monospace, monospace" : undefined, overflowWrap: "anywhere", fontWeight: r.copy ? 700 : undefined }}>{r.value}</span>
-                        {r.copy ? <CopyButton value={r.value.replace(/\s/g, "")} label={t("Copier", "Copy")} copiedLabel={t("Copié", "Copied")} /> : null}
-                      </dd>
-                    </div>
-                  ))}
-                  <div><dt>{t("Devise", "Currency")}</dt><dd>{bankAccount.currency}</dd></div>
-                </dl>
-              ) : null}
-            </div>
-
             {swiftReady ? (
               <section className="summary" id="virement-international" aria-labelledby="virement-international-titre">
                 <h2 id="virement-international-titre" style={{ fontSize: "1.2rem" }}>{t("Virement international (SWIFT)", "International transfer (SWIFT)")}</h2>
