@@ -138,9 +138,14 @@ export function DonEditor({
           </>
         ) : null}
       </div>
-      <Field label="Libellé ou référence du virement" hint="Recopiez exactement ce qui apparaît sur le relevé (ex. « VIR DON EDUCATION - A. DIOP »)" error={errors.bankReference} required>
+      <Field label="Libellé ou référence du virement" hint="Recopiez exactement ce qui apparaît sur le relevé. Le site demande aux donateurs le motif « DON HS + nom » (ex. « VIR DON HS AWA DIOP »)." error={errors.bankReference} required>
         {(id, d) => <input id={id} value={v.bankReference} onChange={(e) => set("bankReference")(e.target.value)} aria-invalid={Boolean(errors.bankReference)} aria-describedby={d} />}
       </Field>
+      {v.bankReference.trim().length >= 2 && !/\bDON\b/i.test(v.bankReference) ? (
+        <div className="notice notice-warn" role="status">
+          <p className="mb-0">Ce libellé ne contient pas le mot « DON ». Ne l'enregistrez comme don que si le donateur l'a confirmé par écrit (e-mail, message), et joignez cette confirmation comme justificatif ou précisez-la dans la note. Sinon, il s'agit peut-être d'un paiement de vente.</p>
+        </div>
+      ) : null}
       <Field label="Affectation" hint="D'après le motif du virement. Sans motif précis : besoins prioritaires." error={errors.allocation}>
         {(id, d) => (
           <select id={id} value={v.allocation} onChange={(e) => set("allocation")(e.target.value)} aria-describedby={d}>
