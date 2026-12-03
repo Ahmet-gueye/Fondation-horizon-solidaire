@@ -4,7 +4,7 @@ import { DonationForm } from "@/components/DonationForm";
 import { Icon } from "@/components/Icon";
 import { EmailLinks, Notice } from "@/components/Markers";
 import { PageHero } from "@/components/ui";
-import { bankAccount, bankAccountReady, mobileMoney, suggestedAmounts } from "@/config/donations";
+import { bankAccount, bankAccountReady, internationalTransfer, internationalTransferReady, mobileMoney, suggestedAmounts } from "@/config/donations";
 import { site } from "@/config/site";
 import { i18n } from "@/i18n/server";
 import { availableMethods, publicAllocationOptions } from "@/lib/promesses/repo";
@@ -52,6 +52,15 @@ export default async function DonatePage({ searchParams }: { searchParams: Promi
     { label: "BIC / SWIFT", value: bankAccount.bic, copy: true },
   ].filter((r): r is { label: string; value: string; copy: boolean } => Boolean(r.value));
   const phone = site.contact.phone;
+  const swiftReady = ready && internationalTransferReady();
+  const swift = [
+    { label: t("Bénéficiaire", "Beneficiary"), value: bankAccount.holder, copy: true, compact: false },
+    { label: t("Banque du bénéficiaire", "Beneficiary bank"), value: [bankAccount.bank, bankAccount.branch].filter(Boolean).join(", "), copy: false, compact: false },
+    { label: "IBAN", value: bankAccount.iban, copy: true, compact: true },
+    { label: "BIC / SWIFT", value: bankAccount.bic, copy: true, compact: true },
+    { label: t("Devise du compte", "Account currency"), value: bankAccount.currency, copy: false, compact: false },
+  ].filter((r): r is { label: string; value: string; copy: boolean; compact: boolean } => Boolean(r.value));
+  const fees = internationalTransfer.receivingFees;
 
   return (
     <>
@@ -110,6 +119,45 @@ export default async function DonatePage({ searchParams }: { searchParams: Promi
                 </dl>
               ) : null}
             </div>
+
+            {swiftReady ? (
+              <section className="summary" id="virement-international" aria-labelledby="virement-international-titre">
+                <h2 id="virement-international-titre" style={{ fontSize: "1.2rem" }}>{t("Virement international (SWIFT)", "International transfer (SWIFT)")}</h2>
+                <p className="small">
+                  {t(
+                    "Vous donnez depuis l'étranger ? Demandez à votre banque un virement international (SWIFT) vers le compte ci-dessous.",
+                    "Giving from abroad? Ask your bank for an international (SWIFT) transfer to the account below.",
+                  )}
+                </p>
+                <dl className="info-list">
+                  {swift.map((r) => (
+                    <div key={r.label}>
+                      <dt>{r.label}</dt>
+                      <dd className="row-wrap" style={{ justifyContent: "space-between" }}>
+                        <span style={{ fontFamily: r.copy ? "ui-monospace, monospace" : undefined, overflowWrap: "anywhere", fontWeight: r.copy ? 700 : undefined }}>{r.value}</span>
+                        {r.copy ? <CopyButton value={r.compact ? r.value.replace(/\s/g, "") : r.value} label={t("Copier", "Copy")} copiedLabel={t("Copié", "Copied")} /> : null}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <ul className="small mt-2">
+                  <li>{t("Délai : en général 1 à 5 jours ouvrés avant que le don arrive sur le compte.", "Timing: usually 1 to 5 business days before the donation reaches the account.")}</li>
+                  <li>
+                    {t(
+                      "Frais : votre banque et les banques intermédiaires peuvent prélever des frais, et le montant est converti en francs CFA (XOF). Ce mode convient surtout aux dons importants.",
+                      "Fees: your bank and intermediary banks may charge fees, and the amount is converted into CFA francs (XOF). This option is best suited to larger donations.",
+                    )}
+                    {fees ? ` ${t("Frais de réception de notre banque :", "Our bank's receiving fees:")} ${fees[locale]}.` : null}
+                  </li>
+                  <li>
+                    {t(
+                      "Référence du virement : indiquez le motif donné après le formulaire, ou à défaut votre nom, pour que votre don soit bien enregistré au registre des dons.",
+                      "Transfer reference: give the reference shown after the form, or otherwise your name, so that your donation is properly recorded in the donation register.",
+                    )}
+                  </li>
+                </ul>
+              </section>
+            ) : null}
 
             <Notice tone="info" title={t("Dons et ventes : séparés", "Donations and sales are kept apart")}>
               <p className="mb-0">{t("Les dons arrivent sur le compte de l'entreprise, mais chacun est enregistré à part dans le registre des dons et sert uniquement à Horizon Solidaire.", "Donations arrive in the business account, but each one is recorded separately in the donation register and is used only for Horizon Solidaire.")}</p>

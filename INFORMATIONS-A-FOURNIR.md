@@ -45,7 +45,8 @@ des personnes reconnaissables. Elles s'ajoutent aux fiches dans `/admin` ou dans
 
 ## 6. Horizon Solidaire et dons
 
-- ✅ Compte Coris Bank publié sur la page « Faire un don » (`src/config/donations.ts`)
+- ✅ Compte Coris Bank publié sur la page « Faire un don » (`src/config/donations.ts`), avec un bloc « Virement international (SWIFT) »
+- Frais de réception que Coris Bank prélève sur un virement venant de l'étranger (à demander à l'agence) → `internationalTransfer.receivingFees` dans `src/config/donations.ts`
 - Numéros **Wave** et **Orange Money** de l'entreprise (et nom affiché du compte) → `mobileMoney` dans `src/config/donations.ts`. Un paiement automatique par API demandera les identifiants marchands
 - Premières campagnes (objectif de collecte, dates, lieux, photos) à publier dans `/admin` (type « campagne »)
 - Bilans des dons, une fois vérifiés → `src/content/rapports.ts`
