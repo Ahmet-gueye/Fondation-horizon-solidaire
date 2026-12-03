@@ -711,3 +711,11 @@ fieldset[disabled] { opacity: .75; }
 
 .partner-strip { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .partner-strip li { padding: 12px 20px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; }
+
+/* Motif de virement obligatoire (« DON HS + nom ») sur la page Faire un don */
+.donation-reference {
+  border: 2px solid var(--gold-600); border-radius: var(--radius-sm); padding: 12px 14px;
+  background: var(--green-50); display: grid; gap: 8px;
+}
+.donation-reference-value { font-family: ui-monospace, monospace; font-weight: 700; font-size: 1.1rem; overflow-wrap: anywhere; }
+.donation-reference-value em { font-family: inherit; font-weight: 400; font-style: normal; font-size: .95rem; }

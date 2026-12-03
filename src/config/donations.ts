@@ -67,5 +67,12 @@ export const mobileMoney = {
   orange_money: { label: "Orange Money", number: null as string | null, accountName: "1782 Agro Business" },
 };
 
+/**
+ * Motif de virement à indiquer par chaque donateur : « DON HS » (Horizon Solidaire) suivi de son nom.
+ * C'est ce motif, recopié dans le registre « Dons reçus », qui distingue un don d'un paiement de vente sur le relevé.
+ * Court exprès : certaines banques limitent la référence d'un virement international à 35 caractères.
+ */
+export const donationReferencePrefix = "DON HS";
+
 /** Montants proposés sur la page « Faire un don » (FCFA). */
 export const suggestedAmounts = [1000, 2500, 5000, 10000, 25000];

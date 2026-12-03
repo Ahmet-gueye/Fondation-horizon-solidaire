@@ -3,7 +3,7 @@ import { CopyButton } from "@/components/CopyButton";
 import { Icon } from "@/components/Icon";
 import { EmailLinks, Notice } from "@/components/Markers";
 import { PageHero } from "@/components/ui";
-import { bankAccount, bankAccountReady, internationalTransfer, internationalTransferReady } from "@/config/donations";
+import { bankAccount, bankAccountReady, donationReferencePrefix, internationalTransfer, internationalTransferReady } from "@/config/donations";
 import { site } from "@/config/site";
 import { i18n } from "@/i18n/server";
 import { pageMetadata } from "@/lib/seo";
@@ -84,13 +84,8 @@ export default async function DonatePage() {
                     </div>
                   ))}
                 </dl>
+                <DonationReference t={t} />
                 <ul className="small mt-2">
-                  <li>
-                    {t(
-                      "Motif du virement : indiquez votre nom et, si vous le souhaitez, la campagne que vous soutenez (par exemple « DON Horizon Solidaire, Prénom Nom »). Sans précision, le don va aux besoins prioritaires.",
-                      "Transfer reference: give your name and, if you wish, the campaign you are supporting (for example “DON Horizon Solidaire, First Last”). Without further detail, the donation goes to the most urgent needs.", "Concepto de la transferencia: indique su nombre y, si lo desea, la campaña que apoya (por ejemplo, «DON Horizon Solidaire, Nombre Apellido»). Sin más precisión, la donación se destina a las necesidades prioritarias.", "Causale del bonifico: indica il tuo nome e, se vuoi, la campagna che sostieni (per esempio «DON Horizon Solidaire, Nome Cognome»). Senza altre indicazioni, la donazione va ai bisogni prioritari.",
-                    )}
-                  </li>
                   <li>
                     {t(
                       "Vous souhaitez une attestation de réception ? Écrivez-nous après votre virement en indiquant la date et le montant.",
@@ -126,6 +121,7 @@ export default async function DonatePage() {
                     </div>
                   ))}
                 </dl>
+                <DonationReference t={t} />
                 <ul className="small mt-2">
                   <li>{t("Délai : en général 1 à 5 jours ouvrés avant que le don arrive sur le compte.", "Timing: usually 1 to 5 business days before the donation reaches the account.", "Plazo: por lo general, de 1 a 5 días hábiles hasta que la donación llega a la cuenta.", "Tempi: in genere da 1 a 5 giorni lavorativi prima che la donazione arrivi sul conto.")}</li>
                   <li>
@@ -135,12 +131,6 @@ export default async function DonatePage() {
                     )}
                     {fees ? ` ${t("Frais de réception de notre banque :", "Our bank's receiving fees:", "Comisiones de recepción de nuestro banco:", "Commissioni di ricezione della nostra banca:")} ${fees[locale]}.` : null}
                   </li>
-                  <li>
-                    {t(
-                      "Référence du virement : indiquez votre nom (et, si vous le souhaitez, la campagne soutenue) pour que votre don soit bien enregistré au registre des dons.",
-                      "Transfer reference: give your name (and, if you wish, the campaign you are supporting) so that your donation is properly recorded in the donation register.", "Referencia de la transferencia: indique su nombre (y, si lo desea, la campaña que apoya) para que su donación quede bien anotada en el registro de donaciones.", "Causale del bonifico: indica il tuo nome (e, se vuoi, la campagna che sostieni) affinché la tua donazione venga registrata correttamente nel registro delle donazioni.",
-                    )}
-                  </li>
                 </ul>
               </section>
             ) : null}
@@ -148,8 +138,15 @@ export default async function DonatePage() {
 
           <aside className="stack">
 
-            <Notice tone="info" title={t("Dons et ventes : séparés", "Donations and sales are kept apart", "Donaciones y ventas: por separado", "Donazioni e vendite: separate")}>
-              <p className="mb-0">{t("Les dons arrivent sur le compte de l'entreprise, mais chacun est enregistré à part dans le registre des dons et sert uniquement à Horizon Solidaire.", "Donations arrive in the business account, but each one is recorded separately in the donation register and is used only for Horizon Solidaire.", "Las donaciones llegan a la cuenta de la empresa, pero cada una se anota aparte en el registro de donaciones y se destina únicamente a Horizon Solidaire.", "Le donazioni arrivano sul conto dell'impresa, ma ognuna è registrata a parte nel registro delle donazioni e serve unicamente a Horizon Solidaire.")}</p>
+            <Notice tone="info" title={t("Tout versement fait ici est un don", "Every payment made here is a donation", "Todo ingreso hecho aquí es una donación", "Ogni versamento fatto qui è una donazione")}>
+              <p>{t(
+                "Tout versement fait sur ce compte à partir de cette page, avec le motif « DON HS », est enregistré comme un don : volontaire, sans contrepartie (ni produit, ni service, ni intérêt) et définitif. Il n'est ni une vente, ni un prêt, ni un investissement, ni un acompte.",
+                "Any payment made to this account from this page, with the reference “DON HS”, is recorded as a donation: voluntary, with nothing in return (no product, service or interest) and final. It is not a sale, a loan, an investment or a deposit.", "Todo ingreso hecho en esta cuenta desde esta página, con el concepto «DON HS», se registra como una donación: voluntaria, sin contrapartida (ni producto, ni servicio, ni intereses) y definitiva. No es una venta, ni un préstamo, ni una inversión, ni un anticipo.", "Ogni versamento fatto su questo conto da questa pagina, con la causale «DON HS», è registrato come donazione: volontaria, senza contropartita (né prodotti, né servizi, né interessi) e definitiva. Non è una vendita, né un prestito, né un investimento, né un acconto.",
+              )}</p>
+              <p className="mb-0">{t(
+                "Les dons arrivent sur le compte de l'entreprise, mais chacun est inscrit à part, avec son motif, dans le registre des dons. Il n'est jamais compté comme une vente et sert uniquement à Horizon Solidaire. Seul un virement fait par erreur (montant ou compte erroné, doublon) peut être restitué, sur demande écrite.",
+                "Donations arrive in the business account, but each one is entered separately, with its reference, in the donation register. It is never counted as a sale and is used only for Horizon Solidaire. Only a transfer made by mistake (wrong amount or account, duplicate) can be returned, on written request.", "Las donaciones llegan a la cuenta de la empresa, pero cada una se anota aparte, con su concepto, en el registro de donaciones. Nunca se contabiliza como venta y se destina únicamente a Horizon Solidaire. Solo una transferencia hecha por error (importe o cuenta equivocados, duplicado) puede devolverse, previa solicitud por escrito.", "Le donazioni arrivano sul conto dell'impresa, ma ognuna è annotata a parte, con la sua causale, nel registro delle donazioni. Non viene mai conteggiata come vendita e serve unicamente a Horizon Solidaire. Solo un bonifico fatto per errore (importo o conto sbagliato, doppione) può essere restituito, su richiesta scritta.",
+              )}</p>
             </Notice>
             <Notice tone="warn" title={t("Pas de reçu fiscal", "No tax receipt", "Sin recibo fiscal", "Nessuna ricevuta fiscale")}>
               <p className="mb-0">{t("Un don à une entreprise individuelle ne donne droit à aucun reçu fiscal ni avantage fiscal. Sur demande, une attestation de réception vous est remise.", "A donation to a sole proprietorship does not entitle you to a tax receipt or any tax benefit. On request, you receive a confirmation of receipt.", "Una donación a una empresa individual no da derecho a ningún recibo fiscal ni ventaja fiscal. Previa solicitud, se le entrega un certificado de recepción.", "Una donazione a un'impresa individuale non dà diritto ad alcuna ricevuta fiscale né ad alcun beneficio fiscale. Su richiesta ti viene rilasciata un'attestazione di ricevimento.")}</p>
@@ -169,5 +166,28 @@ export default async function DonatePage() {
         </div>
       </section>
     </>
+  );
+}
+
+type T = (fr: string, en: string, es: string, it: string) => string;
+
+/** Motif obligatoire « DON HS + nom » : c'est lui qui distingue un don d'un paiement de vente sur le relevé bancaire. */
+function DonationReference({ t }: { t: T }) {
+  return (
+    <div className="donation-reference mt-2">
+      <p className="mb-0"><strong>{t("Motif du virement (obligatoire)", "Transfer reference (required)", "Concepto de la transferencia (obligatorio)", "Causale del bonifico (obbligatoria)")}</strong></p>
+      <div className="row-wrap" style={{ justifyContent: "space-between" }}>
+        <span className="donation-reference-value">
+          {donationReferencePrefix} <em>{t("+ votre nom", "+ your name", "+ su nombre", "+ il tuo nome")}</em>
+        </span>
+        <CopyButton value={`${donationReferencePrefix} `} label={t("Copier", "Copy", "Copiar", "Copia")} copiedLabel={t("Copié", "Copied", "Copiado", "Copiato")} />
+      </div>
+      <p className="small mb-0">
+        {t(
+          `Exemple : « ${donationReferencePrefix} Awa Diop ». Cette mention identifie votre versement comme un don sur notre relevé. Sans elle, nous ne pouvons pas le distinguer d'un paiement : écrivez-nous alors avec la date et le montant pour qu'il soit enregistré comme don.`,
+          `Example: “${donationReferencePrefix} Awa Diop”. This reference identifies your payment as a donation on our statement. Without it, we cannot tell it apart from a payment: in that case, write to us with the date and amount so that it is recorded as a donation.`, `Ejemplo: «${donationReferencePrefix} Awa Diop». Esta mención identifica su ingreso como una donación en nuestro extracto. Sin ella, no podemos distinguirlo de un pago: en ese caso, escríbanos indicando la fecha y el importe para que se registre como donación.`, `Esempio: «${donationReferencePrefix} Awa Diop». Questa dicitura identifica il tuo versamento come donazione sul nostro estratto conto. Senza di essa non possiamo distinguerlo da un pagamento: in tal caso scrivici indicando la data e l'importo, così verrà registrato come donazione.`,
+        )}
+      </p>
+    </div>
   );
 }
