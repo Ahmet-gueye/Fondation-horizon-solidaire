@@ -29,6 +29,25 @@ export const bankAccount = {
   currency: "XOF (FCFA)",
 };
 
+/**
+ * Virement international (SWIFT), pour les donateurs à l'étranger. Le bloc « Virement international » de la page
+ * « Faire un don » réutilise `bankAccount` (titulaire, banque, IBAN, BIC, devise) et ne s'affiche que si l'IBAN
+ * ET le code BIC/SWIFT sont renseignés. Aucun champ vide n'est montré.
+ */
+export const internationalTransfer = {
+  /**
+   * Frais prélevés par Coris Bank à la réception d'un virement venant de l'étranger, tels que communiqués par la
+   * banque (ex. { fr: "Environ 5 000 FCFA par virement reçu", en: "About 5,000 FCFA per transfer received" }).
+   * Tant que la valeur est null, le site indique seulement que des frais peuvent s'appliquer, sans montant.
+   */
+  receivingFees: null as { fr: string; en: string } | null,
+};
+
+/** Le bloc « Virement international (SWIFT) » peut-il être affiché ? */
+export function internationalTransferReady() {
+  return Boolean(bankAccount.holder && bankAccount.bank && bankAccount.iban && bankAccount.bic);
+}
+
 /** Le compte est-il prêt à être affiché ? */
 export function bankAccountReady() {
   return Boolean(bankAccount.holder && bankAccount.bank && (bankAccount.rib || bankAccount.iban));

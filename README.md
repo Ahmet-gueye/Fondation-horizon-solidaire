@@ -301,6 +301,11 @@ remis par la banque :
 | `iban` | IBAN, pour les virements depuis l'étranger (facultatif) |
 | `bic` | code BIC / SWIFT (facultatif, utile depuis l'étranger) |
 
+**Virement international (SWIFT).** Quand l'IBAN et le BIC sont renseignés, la page « Faire un don » affiche un
+bloc « Virement international (SWIFT) » (bénéficiaire, banque, IBAN, BIC, devise, délai, frais, référence à
+indiquer), en français et en anglais. Les frais de réception prélevés par Coris Bank se renseignent dans
+`internationalTransfer.receivingFees` (même fichier) ; tant qu'ils valent `null`, aucun montant n'est affiché.
+
 `foundersAccount: true` indique que le compte n'est pas encore au nom de la fondation (fondation en cours de
 création, compte de l'entreprise du fondateur) : la page « Nous soutenir » et les conditions de don le disent
 clairement. Le passer à `false` en changeant les coordonnées dès l'ouverture d'un compte au nom de la fondation.
