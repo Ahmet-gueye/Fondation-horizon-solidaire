@@ -58,11 +58,11 @@ export default async function HomePage() {
         <div className="container">
           <SectionHead
             eyebrow={t("Nos activités", "What we do", "Nuestras actividades", "Le nostre attività")}
-            title={t("Agriculture, élevage et bâtiment", "Farming, livestock and building work", "Agricultura, ganadería y construcción", "Agricoltura, allevamento ed edilizia")}
+            title={t("Agriculture, élevage, pêche et bâtiment", "Farming, livestock, seafood and building work", "Agricultura, ganadería, pesca y construcción", "Agricoltura, allevamento, pesca ed edilizia")}
             id="activites-title"
             lead={t(
-              "Cultures, maraîchage, élevage et vente de bétail, travaux du bâtiment : nos secteurs d'activité, ouverts aux partenariats et aux investissements.",
-              "Crops, market gardening, livestock farming and sales, building work: our business sectors, open to partnerships and investment.", "Cultivos, horticultura, ganadería y venta de ganado, obras de construcción: nuestros sectores de actividad, abiertos a colaboraciones e inversiones.", "Coltivazioni, orticoltura, allevamento e vendita di bestiame, lavori edili: i nostri settori di attività, aperti a partnership e investimenti.",
+              "Cultures, maraîchage, élevage et vente de bétail, exportation de produits halieutiques, travaux du bâtiment : nos secteurs d'activité, ouverts aux partenariats et aux investissements.",
+              "Crops, market gardening, livestock farming and sales, seafood exports, building work: our business sectors, open to partnerships and investment.", "Cultivos, horticultura, ganadería y venta de ganado, exportación de productos pesqueros, obras de construcción: nuestros sectores de actividad, abiertos a colaboraciones e inversiones.", "Coltivazioni, orticoltura, allevamento e vendita di bestiame, esportazione di prodotti ittici, lavori edili: i nostri settori di attività, aperti a partnership e investimenti.",
             )}
           />
           <div className="grid grid-3">

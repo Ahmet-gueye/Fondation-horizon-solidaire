@@ -140,6 +140,11 @@ export const visuels = {
   culturesSerre: { src: `${act}/cultures-serre-tunnel.webp`, alt: "Jeunes plants alignés sous une serre tunnel", author: fourni },
   culturesPlants: { src: `${act}/cultures-plants-tomates.webp`, alt: "Plants de tomates en pots avec goutte-à-goutte", author: fourni },
   culturesHorsSol: { src: `${act}/cultures-hors-sol.webp`, alt: "Jeunes plants en culture hors-sol sous éclairage", author: fourni },
+  batimentMacon: { src: `${act}/batiment-macon.webp`, alt: "Maçon en tenue de sécurité posant des parpaings sur un chantier", author: fourni },
+  batimentMenuisier: { src: `${act}/batiment-menuisier.webp`, alt: "Menuisier fixant les étagères d'un placard en bois", author: fourni },
+  batimentPlombiers: { src: `${act}/batiment-plombiers.webp`, alt: "Trois plombiers raccordant des tuyaux d'eau", author: fourni },
+  batimentElectricien: { src: `${act}/batiment-electricien.webp`, alt: "Électricien câblant un tableau électrique", author: fourni },
+  batimentCarreleur: { src: `${act}/batiment-carreleur.webp`, alt: "Carreleur posant de grands carreaux sur une terrasse", author: fourni },
 } satisfies Record<string, StockImage>;
 
 /** Grande photo de la page d'accueil. */
@@ -170,6 +175,11 @@ const altEn: Record<string, string> = {
   "Jeunes plants alignés sous une serre tunnel": "Young plants in rows under a polytunnel",
   "Plants de tomates en pots avec goutte-à-goutte": "Potted tomato plants with drip irrigation",
   "Jeunes plants en culture hors-sol sous éclairage": "Young plants grown hydroponically under lights",
+  "Maçon en tenue de sécurité posant des parpaings sur un chantier": "Mason in safety gear laying concrete blocks on a building site",
+  "Menuisier fixant les étagères d'un placard en bois": "Carpenter fitting the shelves of a wooden wardrobe",
+  "Trois plombiers raccordant des tuyaux d'eau": "Three plumbers connecting water pipes",
+  "Électricien câblant un tableau électrique": "Electrician wiring a distribution board",
+  "Carreleur posant de grands carreaux sur une terrasse": "Tiler laying large tiles on a terrace",
 };
 
 /** Textes alternatifs en espagnol. */
@@ -197,6 +207,11 @@ const altEs: Record<string, string> = {
   "Jeunes plants alignés sous une serre tunnel": "Plantones alineados bajo un invernadero de túnel",
   "Plants de tomates en pots avec goutte-à-goutte": "Tomateras en macetas con riego por goteo",
   "Jeunes plants en culture hors-sol sous éclairage": "Plantones en cultivo sin suelo bajo iluminación",
+  "Maçon en tenue de sécurité posant des parpaings sur un chantier": "Albañil con equipo de seguridad colocando bloques de hormigón en una obra",
+  "Menuisier fixant les étagères d'un placard en bois": "Carpintero montando los estantes de un armario de madera",
+  "Trois plombiers raccordant des tuyaux d'eau": "Tres fontaneros conectando tuberías de agua",
+  "Électricien câblant un tableau électrique": "Electricista cableando un cuadro eléctrico",
+  "Carreleur posant de grands carreaux sur une terrasse": "Solador colocando baldosas grandes en una terraza",
 };
 
 /** Textes alternatifs en italien. */
@@ -224,6 +239,11 @@ const altIt: Record<string, string> = {
   "Jeunes plants alignés sous une serre tunnel": "Giovani piantine allineate sotto una serra a tunnel",
   "Plants de tomates en pots avec goutte-à-goutte": "Piante di pomodoro in vaso con irrigazione a goccia",
   "Jeunes plants en culture hors-sol sous éclairage": "Giovani piantine in coltura fuori suolo sotto illuminazione",
+  "Maçon en tenue de sécurité posant des parpaings sur un chantier": "Muratore con dispositivi di sicurezza che posa blocchi di cemento in un cantiere",
+  "Menuisier fixant les étagères d'un placard en bois": "Falegname che monta i ripiani di un armadio in legno",
+  "Trois plombiers raccordant des tuyaux d'eau": "Tre idraulici che collegano dei tubi dell'acqua",
+  "Électricien câblant un tableau électrique": "Elettricista che cabla un quadro elettrico",
+  "Carreleur posant de grands carreaux sur une terrasse": "Piastrellista che posa grandi piastrelle su una terrazza",
 };
 
 const altByLocale: Record<Exclude<Locale, "fr">, Record<string, string>> = { en: altEn, es: altEs, it: altIt };
