@@ -44,14 +44,20 @@ export default async function DonatePage() {
   const intl = internationalAccount();
   const usdAccount = usdAccountReady();
   const usd = t("USD (dollar américain)", "USD (US dollar)", "USD (dólar estadounidense)", "USD (dollaro statunitense)");
+  const bankPlace = [intl.branch, t("Sénégal", "Senegal", "Senegal", "Senegal")].filter(Boolean).join(", ");
   const swift = [
-    { label: t("Bénéficiaire", "Beneficiary", "Beneficiario", "Beneficiario"), value: intl.holder, copy: true, compact: false },
-    { label: t("Banque du bénéficiaire", "Beneficiary bank", "Banco del beneficiario", "Banca del beneficiario"), value: [intl.bank, intl.branch].filter(Boolean).join(", "), copy: false, compact: false },
-    { label: "IBAN", value: intl.iban, copy: true, compact: true },
-    { label: "BIC / SWIFT", value: intl.bic, copy: true, compact: true },
-    { label: t("Devise du virement", "Transfer currency", "Moneda de la transferencia", "Valuta del bonifico"), value: internationalTransfer.currency === "USD" ? usd : internationalTransfer.currency, copy: false, compact: false },
-    { label: t("Devise du compte", "Account currency", "Moneda de la cuenta", "Valuta del conto"), value: usdAccount ? usd : intl.accountCurrency, copy: false, compact: false },
-  ].filter((r): r is { label: string; value: string; copy: boolean; compact: boolean } => Boolean(r.value));
+    { label: t("Bénéficiaire", "Beneficiary", "Beneficiario", "Beneficiario"), value: intl.holder, mono: false },
+    { label: "IBAN", value: intl.iban, mono: true, copyValue: intl.iban?.replace(/\s/g, "") },
+    { label: t("Code BIC / SWIFT", "BIC / SWIFT code", "Código BIC / SWIFT", "Codice BIC / SWIFT"), value: intl.bic, mono: true },
+    { label: t("Banque", "Bank", "Banco", "Banca"), value: intl.bank, mono: false },
+    { label: t("Ville et pays de la banque", "Bank city and country", "Ciudad y país del banco", "Città e paese della banca"), value: bankPlace, mono: false },
+    { label: t("Devise", "Currency", "Moneda", "Valuta"), value: internationalTransfer.currency === "USD" ? usd : internationalTransfer.currency, mono: false, copyValue: internationalTransfer.currency },
+  ]
+    .filter((r) => Boolean(r.value))
+    .map((r) => ({ label: r.label, value: r.value as string, mono: r.mono, copyValue: (r.copyValue ?? r.value) as string }));
+  const reference = `${donationReferencePrefix} ${t("+ votre nom", "+ your name", "+ su nombre", "+ il tuo nome")}`;
+  const sep = locale === "fr" ? " : " : ": ";
+  const copyAll = [...swift.map((r) => `${r.label}${sep}${r.copyValue}`), `${t("Motif", "Reference", "Concepto", "Causale")}${sep}${reference}`].join("\n");
   const fees = internationalTransfer.receivingFees;
 
   return (
@@ -107,46 +113,99 @@ export default async function DonatePage() {
             )}
             {swiftReady ? (
               <section className="summary" id="virement-international" aria-labelledby="virement-international-titre">
-                <h2 id="virement-international-titre" style={{ fontSize: "1.2rem" }}>{t("Virement international (SWIFT)", "International transfer (SWIFT)", "Transferencia internacional (SWIFT)", "Bonifico internazionale (SWIFT)")}</h2>
+                <h2 id="virement-international-titre" style={{ fontSize: "1.2rem" }}>{t("Donner depuis l'étranger", "Giving from abroad", "Donar desde el extranjero", "Donare dall'estero")}</h2>
                 <p className="small">
                   {t(
-                    "Vous donnez depuis l'étranger ? Demandez à votre banque un virement international (SWIFT) en dollars américains (USD) vers le compte ci-dessous.",
-                    "Giving from abroad? Ask your bank for an international (SWIFT) transfer in US dollars (USD) to the account below.", "¿Dona desde el extranjero? Pida a su banco una transferencia internacional (SWIFT) en dólares estadounidenses (USD) a la cuenta indicada a continuación.", "Doni dall'estero? Chiedi alla tua banca un bonifico internazionale (SWIFT) in dollari statunitensi (USD) verso il conto indicato qui sotto.",
+                    "C'est un virement bancaire ordinaire vers l'étranger, en dollars (USD), à faire en 3 étapes. Le code BIC (aussi appelé SWIFT) est simplement l'identifiant de notre banque : votre banque vous le demandera avec l'IBAN.",
+                    "It is an ordinary bank transfer abroad, in US dollars (USD), done in 3 steps. The BIC code (also called SWIFT) is simply our bank's identifier: your bank will ask for it along with the IBAN.",
+                    "Es una transferencia bancaria normal al extranjero, en dólares (USD), en 3 pasos. El código BIC (también llamado SWIFT) es simplemente el identificador de nuestro banco: su banco se lo pedirá junto con el IBAN.",
+                    "È un normale bonifico bancario verso l'estero, in dollari (USD), da fare in 3 passaggi. Il codice BIC (detto anche SWIFT) è semplicemente l'identificativo della nostra banca: la tua banca te lo chiederà insieme all'IBAN.",
                   )}
                 </p>
-                <dl className="info-list">
-                  {swift.map((r) => (
-                    <div key={r.label}>
-                      <dt>{r.label}</dt>
-                      <dd className="row-wrap" style={{ justifyContent: "space-between" }}>
-                        <span style={{ fontFamily: r.copy ? "ui-monospace, monospace" : undefined, overflowWrap: "anywhere", fontWeight: r.copy ? 700 : undefined }}>{r.value}</span>
-                        {r.copy ? <CopyButton value={r.compact ? r.value.replace(/\s/g, "") : r.value} label={t("Copier", "Copy", "Copiar", "Copia")} copiedLabel={t("Copié", "Copied", "Copiado", "Copiato")} /> : null}
-                      </dd>
+                <ol className="steps transfer-steps">
+                  <li>
+                    <h3>{t("Ouvrez votre banque", "Open your bank", "Abra su banco", "Apri la tua banca")}</h3>
+                    <p>{t(
+                      "Dans l'application ou le site de votre banque (ou en agence), choisissez « Virement international » ou « Virement vers l'étranger ».",
+                      "In your bank's app or website (or at a branch), choose “International transfer” or “Transfer abroad”.",
+                      "En la aplicación o la web de su banco (o en una oficina), elija «Transferencia internacional» o «Transferencia al extranjero».",
+                      "Nell'app o sul sito della tua banca (o in filiale), scegli «Bonifico internazionale» o «Bonifico verso l'estero».",
+                    )}</p>
+                  </li>
+                  <li>
+                    <h3>{t("Copiez nos coordonnées", "Copy our details", "Copie nuestros datos", "Copia i nostri dati")}</h3>
+                    <p>{t(
+                      "Touchez « Copier » à côté de chaque information et collez-la dans le champ correspondant, ou utilisez « Tout copier ».",
+                      "Tap “Copy” next to each item and paste it into the matching field, or use “Copy all”.",
+                      "Pulse «Copiar» junto a cada dato y péguelo en el campo correspondiente, o use «Copiar todo».",
+                      "Tocca «Copia» accanto a ogni dato e incollalo nel campo corrispondente, oppure usa «Copia tutto».",
+                    )}</p>
+                    <dl className="info-list mt-2">
+                      {swift.map((r) => (
+                        <div key={r.label}>
+                          <dt>{r.label}</dt>
+                          <dd className="row-wrap" style={{ justifyContent: "space-between" }}>
+                            <span style={{ fontFamily: r.mono ? "ui-monospace, monospace" : undefined, overflowWrap: "anywhere", fontWeight: 700 }}>{r.value}</span>
+                            <CopyButton value={r.copyValue} label={t("Copier", "Copy", "Copiar", "Copia")} copiedLabel={t("Copié", "Copied", "Copiado", "Copiato")} />
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <div className="mt-2">
+                      <CopyButton className="btn btn-sm" value={copyAll} label={t("Tout copier", "Copy all", "Copiar todo", "Copia tutto")} copiedLabel={t("Tout est copié", "All copied", "Todo copiado", "Tutto copiato")} />
                     </div>
-                  ))}
-                </dl>
-                <DonationReference t={t} />
-                <ul className="small mt-2">
-                  <li>{t("Délai : en général 1 à 5 jours ouvrés avant que le don arrive sur le compte.", "Timing: usually 1 to 5 business days before the donation reaches the account.", "Plazo: por lo general, de 1 a 5 días hábiles hasta que la donación llega a la cuenta.", "Tempi: in genere da 1 a 5 giorni lavorativi prima che la donazione arrivi sul conto.")}</li>
-                  <li>
-                    {usdAccount
-                      ? t(
-                          "Frais : votre banque et les banques intermédiaires peuvent prélever des frais. Le don est reçu en dollars sur notre compte en USD. Ce mode convient surtout aux dons importants.",
-                          "Fees: your bank and intermediary banks may charge fees. The donation is received in dollars on our USD account. This option is best suited to larger donations.", "Comisiones: su banco y los bancos intermediarios pueden cobrar comisiones. La donación se recibe en dólares en nuestra cuenta en USD. Esta opción es más adecuada para donaciones importantes.", "Commissioni: la tua banca e le banche intermediarie possono applicare delle commissioni. La donazione viene ricevuta in dollari sul nostro conto in USD. Questa modalità è adatta soprattutto alle donazioni importanti.",
-                        )
-                      : t(
-                          "Frais : votre banque et les banques intermédiaires peuvent prélever des frais. Le compte étant tenu en francs CFA (XOF), notre banque convertit les dollars reçus. Ce mode convient surtout aux dons importants.",
-                          "Fees: your bank and intermediary banks may charge fees. As the account is held in CFA francs (XOF), our bank converts the dollars received. This option is best suited to larger donations.", "Comisiones: su banco y los bancos intermediarios pueden cobrar comisiones. Como la cuenta está en francos CFA (XOF), nuestro banco convierte los dólares recibidos. Esta opción es más adecuada para donaciones importantes.", "Commissioni: la tua banca e le banche intermediarie possono applicare delle commissioni. Poiché il conto è in franchi CFA (XOF), la nostra banca converte i dollari ricevuti. Questa modalità è adatta soprattutto alle donazioni importanti.",
-                        )}
-                    {fees ? ` ${t("Frais de réception de notre banque :", "Our bank's receiving fees:", "Comisiones de recepción de nuestro banco:", "Commissioni di ricezione della nostra banca:")} ${fees[locale]}.` : null}
                   </li>
                   <li>
-                    {t(
-                      "Don important : prévenez-nous avant votre virement. Pour les montants élevés, votre banque et la nôtre peuvent demander des justificatifs (identité, origine des fonds) avant de créditer le don.",
-                      "Large donation: let us know before your transfer. For large amounts, your bank and ours may ask for supporting documents (identity, source of funds) before crediting the donation.", "Donación importante: avísenos antes de su transferencia. Para importes elevados, su banco y el nuestro pueden solicitar justificantes (identidad, origen de los fondos) antes de abonar la donación.", "Donazione importante: avvisaci prima del bonifico. Per importi elevati, la tua banca e la nostra possono chiedere dei documenti (identità, provenienza dei fondi) prima di accreditare la donazione.",
-                    )}
+                    <h3>{t("Envoyez en dollars avec le motif", "Send in dollars with the reference", "Envíe en dólares con el concepto", "Invia in dollari con la causale")}</h3>
+                    <p>{t(
+                      "Choisissez la devise USD, indiquez le montant de votre choix, écrivez le motif ci-dessous, puis validez.",
+                      "Choose USD as the currency, enter the amount of your choice, type the reference below, then confirm.",
+                      "Elija la moneda USD, indique el importe que desee, escriba el concepto indicado abajo y confirme.",
+                      "Scegli la valuta USD, indica l'importo che preferisci, scrivi la causale qui sotto e conferma.",
+                    )}</p>
+                    <DonationReference t={t} />
                   </li>
-                </ul>
+                </ol>
+                <details className="transfer-help mt-2">
+                  <summary>{t("Votre banque vous pose une autre question ?", "Is your bank asking something else?", "¿Su banco le pide otro dato?", "La tua banca ti chiede altro?")}</summary>
+                  <ul className="small">
+                    <li>{t(
+                      "Qui paie les frais ? Choisissez « frais partagés » (SHA), l'option habituelle.",
+                      "Who pays the fees? Choose “shared fees” (SHA), the usual option.",
+                      "¿Quién paga las comisiones? Elija «gastos compartidos» (SHA), la opción habitual.",
+                      "Chi paga le commissioni? Scegli «spese condivise» (SHA), l'opzione abituale.",
+                    )}</li>
+                    <li>{t(
+                      "Banque intermédiaire : laissez ce champ vide, sauf si votre banque l'exige. Dans ce cas, écrivez-nous.",
+                      "Intermediary bank: leave this field empty unless your bank requires it. If so, write to us.",
+                      "Banco intermediario: deje este campo vacío, salvo que su banco lo exija. En ese caso, escríbanos.",
+                      "Banca intermediaria: lascia vuoto questo campo, a meno che la tua banca non lo richieda. In quel caso, scrivici.",
+                    )}</li>
+                    <li>{t("Délai : en général 1 à 5 jours ouvrés avant que le don arrive sur le compte.", "Timing: usually 1 to 5 business days before the donation reaches the account.", "Plazo: por lo general, de 1 a 5 días hábiles hasta que la donación llega a la cuenta.", "Tempi: in genere da 1 a 5 giorni lavorativi prima che la donazione arrivi sul conto.")}</li>
+                    <li>
+                      {usdAccount
+                        ? t(
+                            "Frais : votre banque et les banques intermédiaires peuvent prélever des frais. Le don est reçu en dollars sur notre compte en USD.",
+                            "Fees: your bank and intermediary banks may charge fees. The donation is received in dollars on our USD account.", "Comisiones: su banco y los bancos intermediarios pueden cobrar comisiones. La donación se recibe en dólares en nuestra cuenta en USD.", "Commissioni: la tua banca e le banche intermediarie possono applicare delle commissioni. La donazione viene ricevuta in dollari sul nostro conto in USD.",
+                          )
+                        : t(
+                            "Frais : votre banque et les banques intermédiaires peuvent prélever des frais. Le compte étant tenu en francs CFA (XOF), notre banque convertit les dollars reçus.",
+                            "Fees: your bank and intermediary banks may charge fees. As the account is held in CFA francs (XOF), our bank converts the dollars received.", "Comisiones: su banco y los bancos intermediarios pueden cobrar comisiones. Como la cuenta está en francos CFA (XOF), nuestro banco convierte los dólares recibidos.", "Commissioni: la tua banca e le banche intermediarie possono applicare delle commissioni. Poiché il conto è in franchi CFA (XOF), la nostra banca converte i dollari ricevuti.",
+                          )}
+                      {fees ? ` ${t("Frais de réception de notre banque :", "Our bank's receiving fees:", "Comisiones de recepción de nuestro banco:", "Commissioni di ricezione della nostra banca:")} ${fees[locale]}.` : null}
+                    </li>
+                    <li>
+                      {t(
+                        "Don important : prévenez-nous avant votre virement. Pour les montants élevés, votre banque et la nôtre peuvent demander des justificatifs (identité, origine des fonds) avant de créditer le don.",
+                        "Large donation: let us know before your transfer. For large amounts, your bank and ours may ask for supporting documents (identity, source of funds) before crediting the donation.", "Donación importante: avísenos antes de su transferencia. Para importes elevados, su banco y el nuestro pueden solicitar justificantes (identidad, origen de los fondos) antes de abonar la donación.", "Donazione importante: avvisaci prima del bonifico. Per importi elevati, la tua banca e la nostra possono chiedere dei documenti (identità, provenienza dei fondi) prima di accreditare la donazione.",
+                      )}
+                    </li>
+                  </ul>
+                </details>
+                <p className="small mt-2 mb-0">
+                  {t("Besoin d'aide ? Écrivez-nous ou appelez-nous, nous vous guidons pas à pas.", "Need help? Write to us or call us, we will guide you step by step.", "¿Necesita ayuda? Escríbanos o llámenos, le guiamos paso a paso.", "Hai bisogno di aiuto? Scrivici o chiamaci, ti guidiamo passo dopo passo.")}
+                  {phone ? <> <a href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</a></> : null}
+                </p>
               </section>
             ) : null}
           </div>

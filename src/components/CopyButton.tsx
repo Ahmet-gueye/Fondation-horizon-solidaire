@@ -4,12 +4,12 @@ import { useState } from "react";
 import { Icon } from "./Icon";
 
 /** Bouton « Copier » pour un numéro de compte ou une référence. */
-export function CopyButton({ value, label, copiedLabel }: { value: string; label: string; copiedLabel: string }) {
+export function CopyButton({ value, label, copiedLabel, className = "btn btn-outline btn-sm" }: { value: string; label: string; copiedLabel: string; className?: string }) {
   const [done, setDone] = useState(false);
   return (
     <button
       type="button"
-      className="btn btn-outline btn-sm"
+      className={className}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(value);

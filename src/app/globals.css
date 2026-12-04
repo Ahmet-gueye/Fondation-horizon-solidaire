@@ -719,3 +719,15 @@ fieldset[disabled] { opacity: .75; }
 }
 .donation-reference-value { font-family: ui-monospace, monospace; font-weight: 700; font-size: 1.1rem; overflow-wrap: anywhere; }
 .donation-reference-value em { font-family: inherit; font-weight: 400; font-style: normal; font-size: .95rem; }
+
+/* Parcours « Donner depuis l'étranger » en 3 étapes (page Faire un don) */
+.transfer-steps > li { padding: 16px 16px 16px 64px; }
+.transfer-steps > li::before { left: 14px; top: 16px; width: 36px; height: 36px; }
+.transfer-steps .info-list > div { padding: 10px 14px; grid-template-columns: 1fr; gap: 2px; display: grid; border-bottom: 1px solid var(--line); }
+.transfer-steps .info-list dd { text-align: left; }
+@media (max-width: 520px) {
+  .transfer-steps > li { padding: 60px 14px 14px; }
+}
+.transfer-help { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 14px; background: var(--surface); }
+.transfer-help summary { cursor: pointer; font-weight: 700; }
+.transfer-help ul { margin: 10px 0 0; }
