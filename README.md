@@ -294,6 +294,14 @@ affiche le compte bancaire de la fondation, avec des boutons pour copier le RIB 
 à indiquer (par exemple `DON EDUCATION - VOTRE NOM`) et un bouton « J'ai fait un virement » qui ouvre le
 formulaire de contact. Depuis une fiche « Soutenir la campagne » ou un programme, le motif est pré-rempli.
 
+**Liens directs à partager** (même adresse dans les 4 langues, défilement doux sous l'en-tête) :
+
+- `/faire-un-don#depuis-letranger` : bloc « Donner depuis l'étranger » ;
+- `/faire-un-don#depuis-le-senegal` : bloc « Donner depuis le Sénégal » ;
+- pour imposer une langue : `/langue/en?retour=/faire-un-don%23depuis-letranger` (`fr`, `en`, `es` ou `it`).
+
+Les anciennes ancres `#virement-international` et `#virement` restent valables.
+
 **Renseigner les coordonnées** : ouvrir `src/config/donations.ts` et remplir, en recopiant exactement le RIB
 remis par la banque :
 
