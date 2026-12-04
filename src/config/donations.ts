@@ -36,6 +36,23 @@ export const bankAccount = {
  */
 export const internationalTransfer = {
   /**
+   * Devise demandée aux donateurs de l'étranger : dollar américain. Le donateur envoie le virement en USD.
+   * Tant que `usdAccount` est vide, les fonds arrivent sur le compte en XOF ci-dessus et la banque les convertit
+   * en francs CFA à la réception (le registre garde alors le montant en USD + le montant crédité en FCFA).
+   */
+  currency: "USD" as const,
+  /**
+   * Compte en dollars ouvert chez la banque, s'il existe. À remplir UNIQUEMENT avec les coordonnées écrites
+   * fournies par la banque (jamais devinées). Quand `iban` et `bic` sont renseignés, le bloc « Virement
+   * international » affiche ce compte à la place du compte en XOF et n'annonce plus de conversion.
+   */
+  usdAccount: {
+    holder: null as string | null,
+    bank: null as string | null,
+    iban: null as string | null,
+    bic: null as string | null,
+  },
+  /**
    * Frais prélevés par Coris Bank à la réception d'un virement venant de l'étranger, tels que communiqués par la
    * banque, dans les quatre langues du site (ex. { fr: "Environ 5 000 FCFA par virement reçu",
    * en: "About 5,000 FCFA per transfer received", es: "Unos 5 000 FCFA por transferencia recibida",
@@ -47,8 +64,25 @@ export const internationalTransfer = {
 
 /** Le bloc « Virement international (SWIFT) » peut-il être affiché ? */
 export function internationalTransferReady() {
-  return Boolean(bankAccount.holder && bankAccount.bank && bankAccount.iban && bankAccount.bic);
+  const a = internationalAccount();
+  return Boolean(a.holder && a.bank && a.iban && a.bic);
 }
+
+/** Le compte en dollars est-il renseigné ? Sinon les virements en USD arrivent sur le compte en XOF (conversion). */
+export function usdAccountReady() {
+  const u = internationalTransfer.usdAccount;
+  return Boolean(u.iban && u.bic);
+}
+
+/** Compte affiché pour les virements internationaux : le compte en USD s'il existe, sinon le compte en XOF. */
+export function internationalAccount() {
+  const u = internationalTransfer.usdAccount;
+  if (usdAccountReady()) {
+    return { holder: u.holder ?? bankAccount.holder, bank: u.bank ?? bankAccount.bank, branch: bankAccount.branch, iban: u.iban, bic: u.bic, accountCurrency: "USD" };
+  }
+  return { holder: bankAccount.holder, bank: bankAccount.bank, branch: bankAccount.branch, iban: bankAccount.iban, bic: bankAccount.bic, accountCurrency: bankAccount.currency };
+}
+
 
 /** Le compte est-il prêt à être affiché ? */
 export function bankAccountReady() {

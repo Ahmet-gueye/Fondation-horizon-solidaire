@@ -23,7 +23,7 @@ export const faq: { question: string; answer: string }[] = [
   {
     question: "Comment faire un don ?",
     answer:
-      "Par virement bancaire sur le compte indiqué sur la page « Faire un don », depuis le Sénégal ou depuis l'étranger (virement SWIFT). Indiquez votre nom et, si vous le souhaitez, la campagne soutenue dans le motif du virement pour que votre don soit bien identifié. Le site n'encaisse rien lui-même.",
+      "Par virement bancaire sur le compte indiqué sur la page « Faire un don », depuis le Sénégal ou depuis l'étranger (virement SWIFT en dollars américains, USD). Indiquez votre nom et, si vous le souhaitez, la campagne soutenue dans le motif du virement pour que votre don soit bien identifié. Le site n'encaisse rien lui-même.",
   },
   {
     question: "Mon don est-il mélangé avec les ventes ?",
@@ -62,7 +62,7 @@ export const faqEn: { question: string; answer: string }[] = [
   {
     question: "How can I donate?",
     answer:
-      "By bank transfer to the account shown on the “Donate” page, from Senegal or from abroad (SWIFT transfer). Put your name and, if you wish, the campaign you are supporting in the transfer reference so your donation can be identified. The website itself collects no money.",
+      "By bank transfer to the account shown on the “Donate” page, from Senegal or from abroad (SWIFT transfer in US dollars, USD). Put your name and, if you wish, the campaign you are supporting in the transfer reference so your donation can be identified. The website itself collects no money.",
   },
   {
     question: "Is my donation mixed with sales?",
@@ -101,7 +101,7 @@ export const faqEs: { question: string; answer: string }[] = [
   {
     question: "¿Cómo puedo hacer una donación?",
     answer:
-      "Por transferencia bancaria a la cuenta indicada en la página «Hacer una donación», desde Senegal o desde el extranjero (transferencia SWIFT). Indique su nombre y, si lo desea, la campaña que apoya en el concepto de la transferencia para que su donación quede bien identificada. El propio sitio no cobra nada.",
+      "Por transferencia bancaria a la cuenta indicada en la página «Hacer una donación», desde Senegal o desde el extranjero (transferencia SWIFT en dólares estadounidenses, USD). Indique su nombre y, si lo desea, la campaña que apoya en el concepto de la transferencia para que su donación quede bien identificada. El propio sitio no cobra nada.",
   },
   {
     question: "¿Se mezcla mi donación con las ventas?",
@@ -140,7 +140,7 @@ export const faqIt: { question: string; answer: string }[] = [
   {
     question: "Come posso fare una donazione?",
     answer:
-      "Con un bonifico bancario sul conto indicato nella pagina «Fai una donazione», dal Senegal o dall'estero (bonifico SWIFT). Indica il tuo nome e, se vuoi, la campagna che sostieni nella causale del bonifico affinché la tua donazione sia identificata correttamente. Il sito non incassa nulla direttamente.",
+      "Con un bonifico bancario sul conto indicato nella pagina «Fai una donazione», dal Senegal o dall'estero (bonifico SWIFT in dollari statunitensi, USD). Indica il tuo nome e, se vuoi, la campagna che sostieni nella causale del bonifico affinché la tua donazione sia identificata correttamente. Il sito non incassa nulla direttamente.",
   },
   {
     question: "La mia donazione viene mescolata con le vendite?",

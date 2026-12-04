@@ -7,7 +7,22 @@
  * annulé avec un motif (il reste alors visible, barré). Chaque étape est tracée.
  */
 
-export const donCurrencies = ["XOF", "EUR", "USD", "CAD", "GBP"] as const;
+/** XOF (FCFA) pour les virements depuis le Sénégal, USD pour les virements internationaux. */
+export const donCurrencies = ["XOF", "USD", "EUR", "CAD", "GBP"] as const;
+
+/**
+ * Plafond de saisie d'un don, dans la devise du virement : 10 milliards inclus (ex. 10 000 000 000 USD).
+ * Ce plafond ne concerne que le registre du site. Les limites réelles de réception et les contrôles de
+ * conformité (origine des fonds) sont ceux de la banque.
+ */
+export const MAX_DON_AMOUNT = 10_000_000_000;
+
+/**
+ * Plafond de la contre-valeur créditée en FCFA : 10 000 milliards, de quoi couvrir 10 milliards de dollars
+ * convertis (environ 5 600 à 6 500 milliards de FCFA selon le cours). Reste très en dessous de la limite
+ * des entiers exacts en JavaScript (Number.MAX_SAFE_INTEGER, environ 9 × 10^15), totaux compris.
+ */
+export const MAX_DON_AMOUNT_XOF = 10_000_000_000_000;
 export type DonCurrency = (typeof donCurrencies)[number];
 
 export const donorKinds = { particulier: "Particulier", organisation: "Organisation / entreprise", anonyme: "Anonyme" } as const;
@@ -57,7 +72,8 @@ function text(value: unknown, max: number) {
 
 function int(value: unknown): number | null {
   const n = typeof value === "number" ? value : typeof value === "string" ? Number(value.replace(/[\s  ]/g, "")) : NaN;
-  return Number.isInteger(n) ? n : null;
+  // Entier exact uniquement : refuse les nombres trop grands pour être stockés sans arrondi.
+  return Number.isSafeInteger(n) ? n : null;
 }
 
 /** Validation serveur (seule à faire foi). `today` est injecté pour les tests. */
@@ -74,7 +90,7 @@ export function validateDonInput(body: unknown, today = new Date().toISOString()
 
   const amount = int(b.amount);
   if (amount === null || amount <= 0) errors.amount = "Indiquez un montant entier supérieur à 0.";
-  else if (amount > 10_000_000_000) errors.amount = "Montant trop élevé : vérifiez la saisie.";
+  else if (amount > MAX_DON_AMOUNT) errors.amount = "Montant trop élevé : 10 000 000 000 maximum. Vérifiez la saisie.";
 
   const currency = donCurrencies.includes(b.currency as DonCurrency) ? (b.currency as DonCurrency) : null;
   if (!currency) errors.currency = "Choisissez la devise.";
@@ -85,6 +101,7 @@ export function validateDonInput(body: unknown, today = new Date().toISOString()
     if (raw !== null && raw !== undefined && raw !== "") {
       amountXof = int(raw);
       if (amountXof === null || amountXof <= 0) errors.amountXof = "Montant en FCFA invalide.";
+      else if (amountXof > MAX_DON_AMOUNT_XOF) errors.amountXof = "Montant en FCFA trop élevé : vérifiez la saisie.";
     }
   }
 
