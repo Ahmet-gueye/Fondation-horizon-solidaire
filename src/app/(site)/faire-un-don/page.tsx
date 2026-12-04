@@ -75,7 +75,9 @@ export default async function DonatePage() {
         <div className="container donate-layout">
           <div className="stack">
             {swiftReady ? (
-              <section className="summary" id="virement-international" aria-labelledby="virement-international-titre">
+              <section className="summary" id="depuis-letranger" aria-labelledby="virement-international-titre">
+                {/* Ancienne ancre, gardée pour les liens déjà partagés. */}
+                <span id="virement-international" aria-hidden="true" />
                 <h2 id="virement-international-titre" style={{ fontSize: "1.2rem" }}>{t("Donner depuis l'étranger", "Giving from abroad", "Donar desde el extranjero", "Donare dall'estero")}</h2>
                 <p className="small">
                   {t(
@@ -172,7 +174,9 @@ export default async function DonatePage() {
               </section>
             ) : null}
             {ready ? (
-              <section className="summary" id="virement" aria-labelledby="virement-titre">
+              <section className="summary" id="depuis-le-senegal" aria-labelledby="virement-titre">
+                {/* Ancienne ancre, gardée pour les liens déjà partagés. */}
+                <span id="virement" aria-hidden="true" />
                 <h2 id="virement-titre" style={{ fontSize: "1.2rem" }}>{t("Donner depuis le Sénégal", "Giving from Senegal", "Donar desde Senegal", "Donare dal Senegal")}</h2>
                 <p className="small">
                   {t(
