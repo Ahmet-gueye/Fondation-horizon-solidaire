@@ -74,43 +74,6 @@ export default async function DonatePage() {
       <section className="section">
         <div className="container donate-layout">
           <div className="stack">
-            {ready ? (
-              <section className="summary" id="virement" aria-labelledby="virement-titre">
-                <h2 id="virement-titre" style={{ fontSize: "1.2rem" }}>{t("Virement bancaire", "Bank transfer", "Transferencia bancaria", "Bonifico bancario")}</h2>
-                <p className="small">
-                  {t(
-                    "Depuis le Sénégal, faites un virement du montant de votre choix vers le compte ci-dessous.",
-                    "From Senegal, transfer the amount of your choice to the account below.", "Desde Senegal, haga una transferencia por el importe que desee a la cuenta indicada a continuación.", "Dal Senegal, fai un bonifico dell'importo che preferisci sul conto qui sotto.",
-                  )}
-                </p>
-                <dl className="info-list">
-                  {bank.map((r) => (
-                    <div key={r.label}>
-                      <dt>{r.label}</dt>
-                      <dd className="row-wrap" style={{ justifyContent: "space-between" }}>
-                        <span style={{ fontFamily: r.copy ? "ui-monospace, monospace" : undefined, overflowWrap: "anywhere", fontWeight: r.copy ? 700 : undefined }}>{r.value}</span>
-                        {r.copy ? <CopyButton value={r.value} label={t("Copier", "Copy", "Copiar", "Copia")} copiedLabel={t("Copié", "Copied", "Copiado", "Copiato")} /> : null}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                <DonationReference t={t} />
-                <ul className="small mt-2">
-                  <li>
-                    {t(
-                      "Vous souhaitez une attestation de réception ? Écrivez-nous après votre virement en indiquant la date et le montant.",
-                      "Would you like a confirmation of receipt? Write to us after your transfer with the date and amount.", "¿Desea un certificado de recepción? Escríbanos después de su transferencia indicando la fecha y el importe.", "Vuoi un'attestazione di ricevimento? Scrivici dopo il bonifico indicando la data e l'importo.",
-                    )}
-                  </li>
-                </ul>
-              </section>
-            ) : (
-              <div className="card">
-                <h2 style={{ fontSize: "1.35rem" }}>{t("Les coordonnées de paiement arrivent bientôt", "Payment details coming soon", "Los datos de pago estarán disponibles pronto", "Le coordinate di pagamento arriveranno presto")}</h2>
-                <p>{t("Écrivez-nous pour nous faire part de votre souhait de soutien, et nous vous recontacterons.", "Write to us to let us know you would like to help, and we will get back to you.", "Escríbanos para contarnos su deseo de colaborar y nos pondremos en contacto con usted.", "Scrivici per farci sapere che vuoi sostenerci: ti ricontatteremo.")}</p>
-                <Link href="/contact?type=projet" className="btn"><Icon name="mail" />{t("Nous écrire", "Write to us", "Escribirnos", "Scrivici")}</Link>
-              </div>
-            )}
             {swiftReady ? (
               <section className="summary" id="virement-international" aria-labelledby="virement-international-titre">
                 <h2 id="virement-international-titre" style={{ fontSize: "1.2rem" }}>{t("Donner depuis l'étranger", "Giving from abroad", "Donar desde el extranjero", "Donare dall'estero")}</h2>
@@ -208,6 +171,43 @@ export default async function DonatePage() {
                 </p>
               </section>
             ) : null}
+            {ready ? (
+              <section className="summary" id="virement" aria-labelledby="virement-titre">
+                <h2 id="virement-titre" style={{ fontSize: "1.2rem" }}>{t("Donner depuis le Sénégal", "Giving from Senegal", "Donar desde Senegal", "Donare dal Senegal")}</h2>
+                <p className="small">
+                  {t(
+                    "Depuis le Sénégal, faites un virement du montant de votre choix vers le compte ci-dessous.",
+                    "From Senegal, transfer the amount of your choice to the account below.", "Desde Senegal, haga una transferencia por el importe que desee a la cuenta indicada a continuación.", "Dal Senegal, fai un bonifico dell'importo che preferisci sul conto qui sotto.",
+                  )}
+                </p>
+                <dl className="info-list">
+                  {bank.map((r) => (
+                    <div key={r.label}>
+                      <dt>{r.label}</dt>
+                      <dd className="row-wrap" style={{ justifyContent: "space-between" }}>
+                        <span style={{ fontFamily: r.copy ? "ui-monospace, monospace" : undefined, overflowWrap: "anywhere", fontWeight: r.copy ? 700 : undefined }}>{r.value}</span>
+                        {r.copy ? <CopyButton value={r.value} label={t("Copier", "Copy", "Copiar", "Copia")} copiedLabel={t("Copié", "Copied", "Copiado", "Copiato")} /> : null}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <DonationReference t={t} />
+                <ul className="small mt-2">
+                  <li>
+                    {t(
+                      "Vous souhaitez une attestation de réception ? Écrivez-nous après votre virement en indiquant la date et le montant.",
+                      "Would you like a confirmation of receipt? Write to us after your transfer with the date and amount.", "¿Desea un certificado de recepción? Escríbanos después de su transferencia indicando la fecha y el importe.", "Vuoi un'attestazione di ricevimento? Scrivici dopo il bonifico indicando la data e l'importo.",
+                    )}
+                  </li>
+                </ul>
+              </section>
+            ) : (
+              <div className="card">
+                <h2 style={{ fontSize: "1.35rem" }}>{t("Les coordonnées de paiement arrivent bientôt", "Payment details coming soon", "Los datos de pago estarán disponibles pronto", "Le coordinate di pagamento arriveranno presto")}</h2>
+                <p>{t("Écrivez-nous pour nous faire part de votre souhait de soutien, et nous vous recontacterons.", "Write to us to let us know you would like to help, and we will get back to you.", "Escríbanos para contarnos su deseo de colaborar y nos pondremos en contacto con usted.", "Scrivici per farci sapere che vuoi sostenerci: ti ricontatteremo.")}</p>
+                <Link href="/contact?type=projet" className="btn"><Icon name="mail" />{t("Nous écrire", "Write to us", "Escribirnos", "Scrivici")}</Link>
+              </div>
+            )}
           </div>
 
           <aside className="stack">
