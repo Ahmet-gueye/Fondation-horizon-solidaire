@@ -103,13 +103,13 @@ export function DonEditor({
         <Field label="Date du virement" hint="Date de crédit sur le relevé" error={errors.receivedOn} required>
           {(id, d) => <input id={id} type="date" max={today} value={v.receivedOn} onChange={(e) => set("receivedOn")(e.target.value)} aria-invalid={Boolean(errors.receivedOn)} aria-describedby={d} required />}
         </Field>
-        <Field label="Montant reçu" hint="Nombre entier, sans espace" error={errors.amount} required>
+        <Field label="Montant reçu" hint="Nombre entier dans la devise du virement, espaces acceptés (ex. 10 000 000 000). Maximum : 10 milliards." error={errors.amount} required>
           {(id, d) => <input id={id} inputMode="numeric" value={v.amount} onChange={(e) => set("amount")(e.target.value)} aria-invalid={Boolean(errors.amount)} aria-describedby={d} required />}
         </Field>
-        <Field label="Devise" error={errors.currency} required>
+        <Field label="Devise" hint="XOF pour un virement depuis le Sénégal, USD pour un virement international" error={errors.currency} required>
           {(id) => (
             <select id={id} value={v.currency} onChange={(e) => set("currency")(e.target.value as Values["currency"])}>
-              {donCurrencies.map((c) => <option key={c} value={c}>{c === "XOF" ? "XOF (FCFA)" : c}</option>)}
+              {donCurrencies.map((c) => <option key={c} value={c}>{c === "XOF" ? "XOF (FCFA)" : c === "USD" ? "USD (dollar américain)" : c}</option>)}
             </select>
           )}
         </Field>
